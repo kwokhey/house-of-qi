@@ -372,6 +372,25 @@
 
   /* ---------- adjust a photo: zoom, drag into place, rotate; saved as a square like the shop shows it ---------- */
   const angles = (i) => { try { return JSON.parse(i.gallery || "[]").filter((p) => p && p.k); } catch { return []; } };
+  /* Open a photo file as a bitmap. iPhone photos are often HEIC, which Chrome and most browsers
+     can't open: those are converted to JPG first (self-hosted converter, loaded only when needed). */
+  const HEIC = "/assets/vendor/heic-to-1.6.7-csp.min.js"; // heic-to (LGPL-3.0), CSP-safe build, unmodified
+  async function openPhotoFile(f) {
+    try { return await createImageBitmap(f); } catch {}
+    const heic = /hei[cf]/i.test(f.type || "") || /\.(heic|heif)$/i.test(f.name || "");
+    if (heic) {
+      toast("Converting iPhone photo (HEIC)…");
+      const { heicTo } = await import(HEIC);
+      return await createImageBitmap(await heicTo({ blob: f, type: "image/jpeg", quality: 0.92 }));
+    }
+    // last try: let the browser's image loader read it
+    const url = URL.createObjectURL(f);
+    try {
+      const img = new Image(); img.src = url; await img.decode();
+      return await createImageBitmap(img);
+    } finally { URL.revokeObjectURL(url); }
+  }
+
   async function adjustPhoto(i, src, slot) {
     let bmp, orig = null;
     try {
@@ -380,14 +399,14 @@
         const o = await fetch(`/api/admin/image?id=${encodeURIComponent(i.id)}&orig=1${slot && slot !== "new" ? `&k=${encodeURIComponent(slot)}` : ""}`, { credentials: "same-origin", cache: "no-store" });
         bmp = await createImageBitmap(o.ok ? await o.blob() : await (await fetch(src, { cache: "no-store" })).blob());
       } else {
-        bmp = await createImageBitmap(src);
+        bmp = await openPhotoFile(src);
         // keep the whole photo (up to 2000px) for later adjustments
         const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height)), oc = document.createElement("canvas");
         oc.width = Math.round(bmp.width * k); oc.height = Math.round(bmp.height * k); oc.getContext("2d").drawImage(bmp, 0, 0, oc.width, oc.height);
         let q = 0.85; orig = oc.toDataURL("image/jpeg", q);
         while (orig.length > 2_400_000 && q > 0.5) { q -= 0.08; orig = oc.toDataURL("image/jpeg", q); }
       }
-    } catch { toast("Couldn't open that photo. Try a JPG or PNG."); return; }
+    } catch (e) { console.error("photo open", e); toast("Couldn't open that photo. Please choose a JPG or PNG (on iPhone: Settings → Camera → Formats → Most Compatible)."); return; }
     let d = $("#sCrop");
     if (!d) { d = document.createElement("dialog"); d.id = "sCrop"; d.className = "sheet-d crop-d"; document.body.appendChild(d); }
     d.innerHTML = `<div class="ed"><div class="ed-h"><b>Adjust photo</b><button type="button" class="link" data-x>Cancel</button></div>
