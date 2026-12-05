@@ -49,6 +49,21 @@ export async function onRequestGet({ request, env }) {
         orders.sort((a, b) => b.created - a.created);
       } catch (e) { console.error("orders (earlier account)", e.message); }
     }
+    // early pre-orders (before 24 Nov) didn't save the piece's ID: find it by name, preferring pre-order pieces
+    if (hasDB(env) && orders.some((o) => o.items.some((it) => !it.id))) {
+      try {
+        const D = await db(env), cache = {};
+        for (const o of orders) for (const it of o.items) {
+          if (it.id) continue;
+          const name = String(it.name || "").replace(/ · Pre-order 50% deposit$/, "").trim();
+          if (!(name in cache)) {
+            const r = await D.prepare("SELECT id FROM items WHERE TRIM(stone || ' ' || type) = ? ORDER BY preorder DESC LIMIT 1").bind(name).first();
+            cache[name] = r ? r.id : "";
+          }
+          if (cache[name]) it.id = cache[name];
+        }
+      } catch (e) { console.error("order item ids", e.message); }
+    }
     const last = list.data[list.data.length - 1];
     return json({ orders, more: list.has_more, next: last ? last.id : null, mode: env.STRIPE_SECRET_KEY.includes("_test_") ? "test" : "live" });
   } catch (e) {
