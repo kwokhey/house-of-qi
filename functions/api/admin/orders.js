@@ -23,7 +23,7 @@ export async function onRequestGet({ request, env }) {
   p.append("expand[]", "data.payment_intent.latest_charge");
   if (/^cs_(test|live)_[A-Za-z0-9]+$/.test(after)) p.set("starting_after", after);
 
-  try { await syncSales(env); } catch (e) { console.error("sync", e.message); }
+  if (!after) { try { await syncSales(env); } catch (e) { console.error("sync", e.message); } } // only on the first page (keeps "Load older" quick)
   const hiddenBefore = hasDB(env) ? Number(await getSetting(await db(env), "orders_hidden_before")) || 0 : 0;
   const hiddenIds = new Set(hasDB(env) ? await hiddenList(env) : []);
   try {

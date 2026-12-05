@@ -111,10 +111,15 @@ function render() {
   $("#more").hidden = !NEXT;
 }
 
+let LOADING_MORE = false;
 async function load(more = false) {
+  if (more && LOADING_MORE) return; // a second tap while older orders are still loading would add them twice
+  const btn = $("#more");
+  if (more) { LOADING_MORE = true; if (btn) { btn.disabled = true; btn.dataset.t = btn.dataset.t || btn.textContent; btn.textContent = "Loading…"; } }
   try {
     const d = await api("/api/admin/orders" + (more && NEXT ? `?after=${encodeURIComponent(NEXT)}` : ""));
-    ORDERS = more ? ORDERS.concat(d.orders) : d.orders;
+    const seen = new Set();
+    ORDERS = (more ? ORDERS.concat(d.orders) : d.orders).filter((o) => { const k = o.sessionId || o.orderNo; if (seen.has(k)) return false; seen.add(k); return true; });
     ORDERS.sort((a, b) => b.created - a.created); // two Stripe accounts: keep newest first
     NEXT = d.more ? d.next : null;
     $("#mode").hidden = d.mode !== "test";
@@ -122,6 +127,7 @@ async function load(more = false) {
     if (!$("#stockView").hidden || !$("#marketingView").hidden) return render();
     show("ordersView"); render();
   } catch (e) { toast(e.message); }
+  finally { if (more) { LOADING_MORE = false; if (btn) { btn.disabled = false; btn.textContent = btn.dataset.t || "Load older orders"; } } }
 }
 
 async function setStatus(art, status, undo) {
