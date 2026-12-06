@@ -51,7 +51,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 Jost,system
 .f-rt.rtc .lf{min-width:0;flex:none;width:calc(var(--w) - 2.4mm - 3mm - 14mm);display:flex;flex-direction:column;gap:.1mm}
 .f-rt.rtc.two .nm{white-space:normal;line-height:2.75mm;height:5.5mm;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .f-rt.rtc.two .dt{line-height:2.4mm}
-.f-rt.rtc.two .lf{margin-top:0}
+.f-rt.rtc.two .lf{margin-top:0;position:relative}
+/* long names take 2 lines: the size · ID line moves under the price, so the tag is no taller than a 1-line tag */
+.f-rt.rtc.two .head>.pr{margin-top:-2.6mm}
+.f-rt.rtc.two .dt{position:absolute;left:calc(100% + 3mm);top:3.5mm;width:14.5mm;font-size:1.75mm;line-height:2mm}
 .f-rt.rtc .head>.pr{width:14mm;text-align:left;flex:none;align-self:center;margin-top:0}
 .f-rt.rtc .nm{font:600 2.7mm/1.05 Jost,Arial,sans-serif;height:3mm;line-height:3mm;-webkit-line-clamp:1;white-space:nowrap;overflow:hidden;text-overflow:clip;display:block}
 .f-rt.rtc .row{align-items:center;justify-content:space-between}
