@@ -126,7 +126,7 @@ body.a4 .tag{box-shadow:none;outline:.2mm dashed #bbb;outline-offset:-.1mm}
   <span id="dbSize" class="dbs" hidden>
     <label>Total length (mm)<input type="number" id="dbL" min="30" max="120" step="1" value="72"></label>
     <label>Height (mm)<input type="number" id="dbH" min="8" max="30" step="0.5" value="13"></label>
-    <label class="rtOnly">Move down (mm, 0 = middle)<input type="number" id="offY" min="-5" max="5" step="0.5" value="0"></label>
+    <label class="rtOnly">Move down (mm, 6 = middle)<input type="number" id="offY" min="-5" max="10" step="0.5" value="6"></label>
     <label class="rtOnly">Move right (mm)<input type="number" id="offX" min="-5" max="8" step="0.5" value="1.5"></label>
     <label><span id="dbELbl">Each end (mm)</span><input type="number" id="dbE" min="10" max="50" step="1" value="25"></label>
   </span>
@@ -163,7 +163,7 @@ body.a4 .tag{box-shadow:none;outline:.2mm dashed #bbb;outline-offset:-.1mm}
   const shown = () => { const q = ($("#find").value || "").trim().toLowerCase(); if (!q) return ITEMS;
     const w = q.split(/\s+/); return ALL.filter((i) => { const t = [i.id, i.stone, i.variant, i.type, i.size_mm && i.size_mm + "mm", i.collection].join(" ").toLowerCase(); return w.every((x) => t.includes(x)); }); };
   const settings = () => { try { return JSON.parse(localStorage.getItem("hq-tags") || "{}"); } catch { return {}; } };
-  const keep = () => { try { localStorage.setItem("hq-tags", JSON.stringify({ fmt: $("#fmt").value, qty: $("#qty").value, qr: $("#qrOn").checked, pr: $("#prOn").checked, L: $("#dbL").value, X: $("#offX").value, Yc: $("#offY").value, H: $("#dbH").value, E: $("#dbE").value })); } catch {} };
+  const keep = () => { try { localStorage.setItem("hq-tags", JSON.stringify({ fmt: $("#fmt").value, qty: $("#qty").value, qr: $("#qrOn").checked, pr: $("#prOn").checked, L: $("#dbL").value, X: $("#offX").value, Yc6: $("#offY").value, H: $("#dbH").value, E: $("#dbE").value })); } catch {} };
 
   function tagHTML(i, f, o) {
     const size = i.size_mm ? `${+i.size_mm} mm` : "";
@@ -220,7 +220,7 @@ body.a4 .tag{box-shadow:none;outline:.2mm dashed #bbb;outline-offset:-.1mm}
     o.E = f === "rtzd" ? Math.min(num("#dbE", 50, 15, 90), o.L - 10) : Math.min(num("#dbE", 25, 10, 50), (o.L - 6) / 2);
     $("#dbSize").hidden = f !== "db" && f !== "rtzd";
     document.querySelectorAll(".rtOnly").forEach((x) => (x.hidden = f !== "rtzd"));
-    const off = (k, d) => { const v = parseFloat($(k).value); return Math.min(8, Math.max(-5, isNaN(v) ? d : v)); }; o.Y = off("#offY", 0); o.X = off("#offX", 1.5);
+    const off = (k, d) => { const v = parseFloat($(k).value); return Math.min(10, Math.max(-5, isNaN(v) ? d : v)); }; o.Y = off("#offY", 6); o.X = off("#offX", 1.5);
     $("#dbELbl").textContent = f === "rtzd" ? "Panel length (mm)" : "Each end (mm)";
     const noQR = f === "db" || f === "zd104" || f === "rtzd" || !!FMT[f].rt;
     $("#qrOn").disabled = noQR;
@@ -248,7 +248,7 @@ body.a4 .tag{box-shadow:none;outline:.2mm dashed #bbb;outline-offset:-.1mm}
     ITEMS = want.length ? want.map((id) => by[id]).filter(Boolean) : d.items.filter((i) => i.published && i.stock > 0);
     const s = settings();
     if (s.fmt) $("#fmt").value = s.fmt; if (s.qty) $("#qty").value = s.qty;
-    if (s.X != null) $("#offX").value = s.X; if (s.Yc != null) $("#offY").value = s.Yc; // (older "Y" was measured from the top: not reused) if (s.L) $("#dbL").value = s.L; if (s.H) $("#dbH").value = s.H; if (s.E) $("#dbE").value = s.E;
+    if (s.X != null) $("#offX").value = s.X; if (s.Yc6 != null) $("#offY").value = s.Yc6; // (older "Y" was measured from the top: not reused) if (s.L) $("#dbL").value = s.L; if (s.H) $("#dbH").value = s.H; if (s.E) $("#dbE").value = s.E;
     if (s.qr === false) $("#qrOn").checked = false; if (s.pr === false) $("#prOn").checked = false;
     render();
   }
