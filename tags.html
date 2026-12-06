@@ -44,6 +44,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 Jost,system
 /* wrap-around (rat-tail) bracelet tag: printed head + long blank tail */
 .f-rt{width:calc(var(--w) + var(--t));height:var(--h);display:flex;align-items:center;background:transparent;box-shadow:none}
 .f-rt .head>*{transform:translate(var(--dx,0),var(--dy,0))}
+/* on screen, show the tag as it looks on the sticker (text centred); "Move down" only shifts the printout to suit the printer */
+@media screen{.f-rt .head>*{transform:translate(var(--dx,0),0)}}
 /* compact 2-line layout for the ZD421 wrap-around tag: name, then size · ID with the price on the right */
 .f-rt.rtc .head{flex-direction:row;align-items:center;justify-content:flex-start;gap:3mm;padding:0 .8mm 0 1.6mm}
 .f-rt.rtc .lf{min-width:0;flex:none;width:calc(var(--w) - 2.4mm - 3mm - 14mm);display:flex;flex-direction:column;gap:.1mm}
