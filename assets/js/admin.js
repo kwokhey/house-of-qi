@@ -1,3 +1,4 @@
+function linkOld(o) { return o.balanceStatus === "requested" && o.balanceAt && Date.now() - o.balanceAt > 23 * 3600e3; } // Stripe links last 24 h
 /* House of Qi · order page. Orders come from Stripe; progress is saved back to Stripe. */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -76,9 +77,9 @@ function card(o) {
   }
   const po = o.preorder ? `<div class="po-box${due ? "" : " paid"}">
       <b>Pre-order</b> · deposit ${RM(o.total)} paid · balance ${RM(o.balance)}${o.balanceShip ? ` (incl. delivery ${RM(o.balanceShip)})` : ""}
-      <span class="po-st">${o.balanceStatus === "paid" ? `Balance paid${o.balancePaidAt ? ` · ${when(o.balancePaidAt)}` : ""}` : o.balanceStatus === "requested" ? `Link sent${o.balanceAt ? ` · ${when(o.balanceAt)}` : ""} · waiting for payment` : "Balance not requested yet"}</span>
+      <span class="po-st">${o.balanceStatus === "paid" ? `Balance paid${o.balancePaidAt ? ` · ${when(o.balancePaidAt)}` : ""}` : o.balanceStatus === "requested" ? `Link sent${o.balanceAt ? ` · ${when(o.balanceAt)}` : ""} · ${linkOld(o) ? "<b class=\"exp\">link expired, not paid yet</b>" : "waiting for payment"}` : "Balance not requested yet"}</span>
       ${due ? `<div class="po-act"><button class="btn gold sm" data-bal="1">${o.balanceStatus === "requested" ? "Send a new balance link" : "Request balance"}</button>
-        ${o.balanceUrl ? `<button class="link" data-copy="${esc(o.balanceUrl)}">Copy payment link</button>` : ""}</div>
+        ${o.balanceUrl ? `<button class="link" data-paycopy="1">${linkOld(o) ? "Copy a new payment link" : "Copy payment link"}</button>` : ""}</div>
         <small>Press when the piece is ready. The customer gets an email with a payment link (valid 24 hours), and you can WhatsApp it too.</small>` : ""}
     </div>` : "";
   if (o.refunded) act = `<p class="sent refunded">Refunded ${RM(o.refunded)}${o.refundedAt ? ` · ${when(o.refundedAt)}` : ""}</p>`;
@@ -152,6 +153,22 @@ async function setStatus(art, status, undo) {
   } catch (e) { toast(e.message); art.querySelectorAll("button").forEach((b) => (b.disabled = false)); }
 }
 
+/* copy the balance link; an expired one (older than 24 h) is replaced by a fresh link first, without emailing */
+async function copyPayLink(art, btn) {
+  const o = ORDERS.find((x) => x.paymentIntent === art.dataset.pi);
+  if (!o) return;
+  btn.disabled = true;
+  try {
+    if (linkOld(o)) {
+      const d = await api("/api/admin/balance", { method: "POST", body: JSON.stringify({ sessionId: o.sessionId, quiet: true }) });
+      o.balanceUrl = d.url; o.balanceAt = Date.now();
+    }
+    await navigator.clipboard.writeText(o.balanceUrl);
+    render();
+    toast("Payment link copied (valid 24 hours)");
+  } catch (e) { toast(e.message || "Couldn't copy"); btn.disabled = false; }
+}
+
 async function requestBalance(art, btn) {
   const o = ORDERS.find((x) => x.paymentIntent === art.dataset.pi);
   if (!o) return;
@@ -171,6 +188,8 @@ document.addEventListener("click", async (e) => {
   if (tb) { openTab(tb.dataset.tab); return; }
   const f = e.target.closest("#filters button");
   if (f) { FILTER = f.dataset.f; render(); return; }
+  const pc = e.target.closest("[data-paycopy]");
+  if (pc) { copyPayLink(pc.closest("[data-pi]"), pc); return; }
   const c = e.target.closest("[data-copy]");
   if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast("Copied"); } catch { toast("Couldn't copy. Select the text instead."); } return; }
   const bal = e.target.closest("[data-bal]");

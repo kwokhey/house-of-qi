@@ -36,7 +36,8 @@
     } catch (e) { PRE = PRE || []; toast(e.message); }
     preLoading = false; render();
   }
-  const preState = (o) => o.balanceStatus === "paid" ? ["paid", "Balance paid"] : o.balanceStatus === "requested" ? ["due", "Link sent"] : ["due", "Waiting for stock"];
+  const linkOld = (o) => o.balanceStatus === "requested" && o.balanceAt && Date.now() - o.balanceAt > 23 * 3600e3; // Stripe links last 24 h
+  const preState = (o) => o.balanceStatus === "paid" ? ["paid", "Balance paid"] : o.balanceStatus === "requested" ? ["due", linkOld(o) ? "Link expired" : "Link sent"] : ["due", "Waiting for stock"];
   const waText = (o, url) => `Hi ${(o.name || "").split(" ")[0] || "there"}, good news from House of Qi! Your pre-order ${o.orderNo} (${o.items.map((i) => i.name).join(", ")}) has arrived. Please pay the balance of ${money(o.balance)}${o.balanceShip ? ` (includes ${money(o.balanceShip)} delivery)` : ""}${url ? ` here: ${url}` : ". We'll send you the payment link shortly"}. Thank you!`;
   function renderPre(q) {
     if (!PRE) { $("#invSum").textContent = ""; $("#invList").innerHTML = '<p class="muted">Loading pre-orders…</p>'; loadPre(); return; }
@@ -55,7 +56,7 @@
             <button type="button" class="btn gold sm" data-req>${o.balanceStatus === "requested" ? "Send a new payment link" : "Arrived · email payment link"}</button>
             ${ph ? `<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(waText(o, o.balanceUrl))}">WhatsApp customer</a>` : ""}
             ${o.email ? `<a class="btn ghost sm" href="mailto:${esc(o.email)}?subject=${encodeURIComponent(`Your House of Qi pre-order ${o.orderNo}`)}&body=${encodeURIComponent(waText(o, o.balanceUrl))}">Write email</a>` : ""}
-            ${o.balanceUrl ? `<button type="button" class="link" data-copy="${esc(o.balanceUrl)}">Copy payment link</button>` : ""}</div>`}</div>
+            ${o.balanceUrl ? `<button type="button" class="link" data-copy="1">${linkOld(o) ? "Copy a new payment link" : "Copy payment link"}</button>` : ""}</div>`}</div>
         <div class="inv-c"><b>${money(o.balance)}</b><em class="inv-tag ${st[0]}">${st[1]}</em></div>
       </article>`; }).join("") : `<p class="muted">${src.length ? "No pre-orders match." : 'No pre-orders yet. They appear here when a customer pays the 50% deposit online. <button type="button" class="link" id="preShowS">Show a sample</button>'}</p>`;
     if ($("#preShowS")) $("#preShowS").onclick = () => { SAMPLE = true; render(); };
@@ -74,7 +75,16 @@
         } catch (e) { toast(e.message); b.disabled = false; }
       };
       const c = el.querySelector("[data-copy]");
-      if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(c.dataset.copy); toast("Payment link copied"); } catch { toast("Couldn't copy"); } };
+      if (c) c.onclick = async () => {
+        c.disabled = true;
+        try {
+          if (linkOld(o)) { // expired (24 h): make a fresh link first, no email
+            const d = await api("/api/admin/balance", { method: "POST", body: JSON.stringify({ sessionId: o.sessionId, quiet: true }) });
+            o.balanceUrl = d.url; o.balanceAt = Date.now();
+          }
+          await navigator.clipboard.writeText(o.balanceUrl); render(); toast("Payment link copied (valid 24 hours)");
+        } catch (e) { toast(e.message || "Couldn't copy"); c.disabled = false; }
+      };
     });
   }
 

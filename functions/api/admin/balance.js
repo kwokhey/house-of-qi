@@ -51,7 +51,7 @@ export async function onRequestPost({ request, env }) {
   try { await stripe(env, `payment_intents/${pi.id}`, { method: "POST", params: u }); } catch (e) { console.error("balance meta", e.message); }
 
   let emailed = false;
-  if (c.email && env.RESEND_API_KEY) {
+  if (!b.quiet && c.email && env.RESEND_API_KEY) { // quiet: just make a fresh link to copy (no email)
     try {
       const m = balanceEmail({ name: c.name || "", orderNo, balance, ship, url: bs.url });
       const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
