@@ -686,12 +686,28 @@
         { header: "Date", width: 12 }, { header: "Invoice", width: 11 }, { header: "Item ID", width: 14 }, { header: "Item", width: 30 }, { header: "Details", width: 18 },
         { header: "Qty", width: 6 }, { header: "Price each", width: 12 }, { header: "Amount", width: 12 }, { header: "Cost each", width: 11 }, { header: "Profit", width: 12 },
         { header: "Channel", width: 14 }, { header: "Note", width: 34 },
-        { header: "Seller", width: 24 }, { header: "Commission", width: 12 }, { header: "Profit after commission", width: 14 },
+        { header: "Seller", width: 30 }, { header: "Commission", width: 13 }, { header: "Profit after commission", width: 22 },
       ];
       head(ws2);
       for (const x of data.offline) ws2.addRow([day(x.date), x.invoice, x.itemId, x.item, x.details, x.qty, x.price, x.amount, x.cost, x.profit, x.channel, x.note, x.seller || "", x.commission || 0, x.profitAfter ?? x.profit]);
       const t2 = ws2.addRow(["Total", "", "", "", "", S.offline.pieces, "", S.offline.gross, "", S.offline.profit, "", "", "", S.offline.commission || 0, S.offline.profitAfter ?? S.offline.profit]); t2.font = { bold: true };
       ["G", "H", "I", "J", "N", "O"].forEach((c) => (ws2.getColumn(c).numFmt = RMF));
+      // commission summary under the offline sales: one line per seller, then profit after commission
+      const offC = (data.commission || []).filter((c) => c.where === "Offline");
+      if (offC.length) {
+        ws2.addRow([]);
+        const hh = ws2.addRow(["Seller commission", "", "", "", "", "Pieces", "", "Sales", "", "Commission"]); hh.font = { bold: true };
+        hh.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF0E0D3" } };
+        const by = {};
+        for (const c of offC) { const k = `${c.seller} (${c.code}, ${c.rate})`; by[k] = by[k] || { p: 0, a: 0, c: 0, paid: true }; by[k].p += c.pieces || 0; by[k].a += c.amount; by[k].c += c.commission; if (c.paid !== "Paid") by[k].paid = false; }
+        for (const [k, v] of Object.entries(by)) {
+          const r = ws2.addRow([k, "", "", v.paid ? "Paid" : "Not paid yet", "", v.p, "", v.a, "", v.c]);
+          r.getCell(8).numFmt = RMF; r.getCell(10).numFmt = RMF;
+        }
+        const pf = ws2.addRow(["Offline profit", "", "", "", "", "", "", "", "", S.offline.profit]); pf.getCell(10).numFmt = RMF;
+        const lc = ws2.addRow(["Less seller commission", "", "", "", "", "", "", "", "", -(S.offline.commission || 0)]); lc.getCell(10).numFmt = RMF;
+        const pa2 = ws2.addRow(["Offline profit after commission", "", "", "", "", "", "", "", "", S.offline.profitAfter ?? S.offline.profit]); pa2.getCell(10).numFmt = RMF; pa2.font = { bold: true };
+      }
 
       const blob = new Blob([await wb.xlsx.writeBuffer()], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
       const a = document.createElement("a");
