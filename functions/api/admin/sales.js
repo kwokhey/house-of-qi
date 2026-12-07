@@ -95,13 +95,36 @@ export async function onRequestGet({ request, env }) {
     });
   }
 
+  /* ---------- seller (affiliate) commission ---------- */
+  let commission = [];
+  if (D) {
+    try {
+      const { results } = await D.prepare(
+        `SELECT s.ref, s.order_no, s.channel, s.detail, s.pieces, s.amount, s.commission, s.paid_at, s.created_at,
+                a.name, a.code, a.comm_kind, a.comm_value, m.invoice, m.item_id
+         FROM aff_sales s JOIN affiliates a ON a.id = s.aff_id
+         LEFT JOIN movements m ON s.ref LIKE 'mv-%' AND m.id = CAST(SUBSTR(s.ref, 4) AS INTEGER)
+         WHERE s.created_at >= ? AND s.created_at < ? ORDER BY a.name, s.created_at`
+      ).bind(from, to).all();
+      commission = results.map((r) => ({
+        date: r.created_at, seller: r.name, code: r.code,
+        rate: r.comm_kind === "percent" ? `${+r.comm_value}%` : `RM${(+r.comm_value).toFixed(2)} each`,
+        where: r.ref.startsWith("mv-") ? "Offline" : "Website", ref: r.invoice || r.order_no || "", itemId: r.item_id || "",
+        detail: r.detail || "", pieces: r.pieces || 0, amount: r2(r.amount), commission: r2(r.commission), paid: r.paid_at ? "Paid" : "Not paid yet",
+      }));
+    } catch (e) { console.error("sales commission", e.message); }
+  }
+
   const sum = (a, k) => r2(a.reduce((t, x) => t + (x[k] || 0), 0));
   const on = { count: online.filter((x) => x.type !== "Pre-order balance").length, pieces: sum(online, "pieces"), gross: sum(online, "total"), refunded: sum(online, "refunded") };
   on.net = r2(on.gross - on.refunded);
   const off = { count: offline.length, pieces: sum(offline, "qty"), gross: sum(offline, "amount"), refunded: 0, net: sum(offline, "amount"), profit: sum(offline, "profit") };
+  off.commission = sum(commission.filter((c) => c.where === "Offline"), "commission");
+  off.profitAfter = r2(off.profit - off.commission);
+  const commTotal = sum(commission, "commission");
   return json({
-    month: `${m[1]}-${m[2]}`, online, offline, onlineError,
-    summary: { online: on, offline: off, total: { count: on.count + off.count, pieces: on.pieces + off.pieces, gross: r2(on.gross + off.gross), refunded: on.refunded, net: r2(on.net + off.net) } },
+    month: `${m[1]}-${m[2]}`, online, offline, commission, onlineError,
+    summary: { online: on, offline: off, commissionTotal: commTotal, total: { count: on.count + off.count, pieces: on.pieces + off.pieces, gross: r2(on.gross + off.gross), refunded: on.refunded, net: r2(on.net + off.net) } },
   });
 }
 

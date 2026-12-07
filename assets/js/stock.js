@@ -593,6 +593,25 @@
         }
       }
       ["K", "L", "M"].forEach((c) => (ws.getColumn(c).numFmt = '"RM"#,##0.00'));
+      // seller commission (e.g. LiAnne): each sale with its commission, and a total per seller
+      const ws3 = wb.addWorksheet("Seller commission", { views: [{ state: "frozen", ySplit: 1 }] });
+      ws3.columns = [
+        { header: "Seller", width: 20 }, { header: "Code", width: 13 }, { header: "Rate", width: 10 }, { header: "Date", width: 12 },
+        { header: "Where", width: 9 }, { header: "Invoice / order", width: 17 }, { header: "Item ID", width: 13 }, { header: "Details", width: 40 },
+        { header: "Pieces", width: 8 }, { header: "Sale amount", width: 13 }, { header: "Commission", width: 13 }, { header: "Status", width: 13 },
+      ];
+      head(ws3);
+      const C = data.commission || [];
+      if (!C.length) ws3.addRow(["No seller sales this month."]);
+      const bySeller = {};
+      for (const x of C) (bySeller[x.seller] = bySeller[x.seller] || []).push(x);
+      for (const [name, rows] of Object.entries(bySeller)) {
+        for (const x of rows) ws3.addRow([x.seller, x.code, x.rate, day(x.date), x.where, x.ref, x.itemId, x.detail, x.pieces || "", x.amount, x.commission, x.paid]);
+        const t = ws3.addRow([`${name} total`, "", "", "", "", "", "", "", rows.reduce((a, r) => a + (r.pieces || 0), 0), rows.reduce((a, r) => a + r.amount, 0), rows.reduce((a, r) => a + r.commission, 0), ""]);
+        t.font = { bold: true }; t.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF7EFE8" } };
+      }
+      ["J", "K"].forEach((c) => (ws3.getColumn(c).numFmt = RMF));
+
       const blob = new Blob([await wb.xlsx.writeBuffer()], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob); a.download = `House of Qi stock ${new Date().toISOString().slice(0, 10)}.xlsx`;
@@ -644,6 +663,9 @@
         if (k === "net") row.font = { bold: true };
       }
       const pr = ws0.addRow(["Offline profit (RM)", "", S.offline.profit || 0, ""]); pr.getCell(3).numFmt = RMF;
+      const pc = ws0.addRow(["Seller commission, offline (RM)", "", S.offline.commission || 0, ""]); pc.getCell(3).numFmt = RMF;
+      const pa = ws0.addRow(["Offline profit after commission (RM)", "", S.offline.profitAfter ?? S.offline.profit ?? 0, ""]); pa.getCell(3).numFmt = RMF; pa.font = { bold: true };
+      if (S.commissionTotal) { const ct = ws0.addRow(["Seller commission, all (RM)", "", "", S.commissionTotal]); ct.getCell(4).numFmt = RMF; }
       ws0.addRow([]);
       ws0.addRow(["Online counts website orders and pre-order deposits; pre-order balance payments are added to sales when paid. Delivery fees are included in online sales."]).font = { italic: true, color: { argb: "FF8A7A6E" } };
       if (data.onlineError) ws0.addRow([data.onlineError]).font = { color: { argb: "FFB0412E" } };
