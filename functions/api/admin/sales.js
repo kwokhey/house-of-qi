@@ -82,15 +82,18 @@ export async function onRequestGet({ request, env }) {
   let offline = [];
   if (D) {
     const { results } = await D.prepare(
-      `SELECT m.id, m.item_id, m.qty, m.unit_price, m.unit_cost, m.channel, m.note, m.invoice, m.created_at, i.stone, i.type, i.variant, i.size_mm
+      `SELECT m.id, m.item_id, m.qty, m.unit_price, m.unit_cost, m.channel, m.note, m.invoice, m.created_at, i.stone, i.type, i.variant, i.size_mm,
+              af.name AS seller, af.code AS seller_code, sa.commission AS comm
        FROM movements m LEFT JOIN items i ON i.id = m.item_id
+       LEFT JOIN aff_sales sa ON sa.ref = 'mv-' || m.id LEFT JOIN affiliates af ON af.id = sa.aff_id
        WHERE m.kind = 'sale' AND m.ref NOT LIKE 'cs_%' AND m.created_at >= ? AND m.created_at < ? ORDER BY m.created_at`
     ).bind(from, to).all();
     offline = results.map((r) => {
       const qty = -r.qty, price = r2(r.unit_price), cost = r2(r.unit_cost);
       return {
         date: r.created_at, invoice: r.invoice || "", itemId: r.item_id, item: r.stone ? itemName(r) : r.item_id, details: r.stone ? itemDetails(r) : "",
-        qty, price, amount: r2(qty * price), cost, profit: r2(qty * (price - cost)), channel: r.channel || "Offline", note: r.note || "",
+        qty, price, amount: r2(qty * price), cost, profit: r2(qty * (price - cost)),
+        seller: r.seller ? `${r.seller} (${r.seller_code})` : "", commission: r2(r.comm || 0), profitAfter: r2(qty * (price - cost) - (r.comm || 0)), channel: r.channel || "Offline", note: r.note || "",
       };
     });
   }

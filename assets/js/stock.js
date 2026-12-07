@@ -686,11 +686,12 @@
         { header: "Date", width: 12 }, { header: "Invoice", width: 11 }, { header: "Item ID", width: 14 }, { header: "Item", width: 30 }, { header: "Details", width: 18 },
         { header: "Qty", width: 6 }, { header: "Price each", width: 12 }, { header: "Amount", width: 12 }, { header: "Cost each", width: 11 }, { header: "Profit", width: 12 },
         { header: "Channel", width: 14 }, { header: "Note", width: 34 },
+        { header: "Seller", width: 24 }, { header: "Commission", width: 12 }, { header: "Profit after commission", width: 14 },
       ];
       head(ws2);
-      for (const x of data.offline) ws2.addRow([day(x.date), x.invoice, x.itemId, x.item, x.details, x.qty, x.price, x.amount, x.cost, x.profit, x.channel, x.note]);
-      const t2 = ws2.addRow(["Total", "", "", "", "", S.offline.pieces, "", S.offline.gross, "", S.offline.profit]); t2.font = { bold: true };
-      ["G", "H", "I", "J"].forEach((c) => (ws2.getColumn(c).numFmt = RMF));
+      for (const x of data.offline) ws2.addRow([day(x.date), x.invoice, x.itemId, x.item, x.details, x.qty, x.price, x.amount, x.cost, x.profit, x.channel, x.note, x.seller || "", x.commission || 0, x.profitAfter ?? x.profit]);
+      const t2 = ws2.addRow(["Total", "", "", "", "", S.offline.pieces, "", S.offline.gross, "", S.offline.profit, "", "", "", S.offline.commission || 0, S.offline.profitAfter ?? S.offline.profit]); t2.font = { bold: true };
+      ["G", "H", "I", "J", "N", "O"].forEach((c) => (ws2.getColumn(c).numFmt = RMF));
 
       const blob = new Blob([await wb.xlsx.writeBuffer()], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
       const a = document.createElement("a");
