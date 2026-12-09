@@ -18,6 +18,7 @@ export async function onRequestGet({ request, env, params }) {
   let o;
   try { o = await loadPreorder(env, sid); } catch { return page("Please try again", `<p>We couldn't open your order just now. Please try the link again in a minute.</p>${HELP}`, 502); }
   if (o.error) return page("Link not found", `<p>${o.error}</p>${HELP}`, 404);
+  if (o.cancelled) return page("Order cancelled", `<p>Pre-order <b>${o.orderNo}</b> was cancelled and refunded, so there's nothing to pay.</p>${HELP}`);
   if (o.paid) return page("Already paid, thank you!", `<p>The balance for your pre-order <b>${o.orderNo}</b> has been paid. We'll pack your piece and let you know when it's on the way.</p>${HELP}`);
   if (!(o.balance > 0)) return page("Nothing to pay", `<p>There's no balance left on pre-order <b>${o.orderNo}</b>.</p>${HELP}`);
   try {

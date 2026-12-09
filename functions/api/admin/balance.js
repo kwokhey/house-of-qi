@@ -17,6 +17,7 @@ export async function onRequestPost({ request, env }) {
   let o;
   try { o = await loadPreorder(env, b.sessionId); } catch { return json({ error: "Couldn't find that order in Stripe." }, 404); }
   if (o.error) return json({ error: o.error }, 400);
+  if (o.cancelled) return json({ error: "This order was refunded (cancelled), so there's no balance to ask for." }, 400);
   if (o.paid) return json({ error: "The balance for this order is already paid." }, 400);
   const { pi, balance, ship, orderNo, c } = o;
   if (!(balance > 0)) return json({ error: "Nothing left to pay on this order." }, 400);

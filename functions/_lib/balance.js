@@ -27,8 +27,9 @@ export async function loadPreorder(env, sessionId) {
   const sm = s.metadata || {}, pi = s.payment_intent && typeof s.payment_intent === "object" ? s.payment_intent : null;
   if (sm.preorder !== "1" || !pi) return { error: "This order isn't a pre-order." };
   const paid = (pi.metadata || {}).balance_status === "paid";
+  const cancelled = !!(pi.metadata || {}).refunded_at || pi.status === "canceled"; // refunded with the Refund button = order cancelled
   const balance = Number(sm.balance) || 0, ship = Number(sm.balance_ship) || 0;
-  return { s, pi, sm, paid, balance, ship, orderNo: sm.order_no || s.client_reference_id || "", c: s.customer_details || {} };
+  return { s, pi, sm, paid, cancelled, balance, ship, orderNo: sm.order_no || s.client_reference_id || "", c: s.customer_details || {} };
 }
 
 /** a fresh Stripe Checkout page for the balance (House of Qi's own account) */
