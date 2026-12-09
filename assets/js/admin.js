@@ -71,21 +71,23 @@ function card(o) {
   } else {
     act = `<p class="sent">${o.status === "ready" ? "Ready for pick-up" : `Sent${o.courier ? ` with <b>${esc(o.courier)}</b>` : ""}${o.tracking ? ` · Tracking <b>${esc(o.tracking)}</b>` : ""}`} · ${when(o.times.shipped)}</p>`;
   }
-  const due = o.preorder && o.balanceStatus !== "paid";
+  const due = o.preorder && o.balanceStatus !== "paid" && !o.cancelledAt;
   if (due && (o.status === "packed" || o.status === "confirmed")) {
     if (o.status === "packed") act = `<p class="sent po-wait">Waiting for the balance. Ship once it's paid.</p>`;
   }
   const po = o.preorder ? `<div class="po-box${due ? "" : " paid"}">
       <b>Pre-order</b> · deposit ${RM(o.total)} paid · balance ${RM(o.balance)}${o.balanceShip ? ` (incl. delivery ${RM(o.balanceShip)})` : ""}
-      <span class="po-st">${o.balanceStatus === "paid" ? `Balance paid${o.balancePaidAt ? ` · ${when(o.balancePaidAt)}` : ""}` : o.balanceStatus === "requested" ? `Link sent${o.balanceAt ? ` · ${when(o.balanceAt)}` : ""} · ${linkOld(o) ? "<b class=\"exp\">link expired, not paid yet</b>" : o.balanceAt && Date.now() - o.balanceAt > 14 * 864e5 ? "<b class=\"exp\">overdue (over 14 days), deposit can be kept</b>" : "waiting for payment"}` : "Balance not requested yet"}</span>
+      <span class="po-st">${o.cancelledAt ? `<b class="exp">Cancelled · deposit kept · ${when(o.cancelledAt)}</b> <button class="link" data-uncancel="1">Undo cancel</button>` : o.balanceStatus === "paid" ? `Balance paid${o.balancePaidAt ? ` · ${when(o.balancePaidAt)}` : ""}` : o.balanceStatus === "requested" ? `Link sent${o.balanceAt ? ` · ${when(o.balanceAt)}` : ""} · ${linkOld(o) ? "<b class=\"exp\">link expired, not paid yet</b>" : "waiting for payment"}` : "Balance not requested yet"}</span>
       ${due ? `<div class="po-act"><button class="btn gold sm" data-bal="1">${o.balanceStatus === "requested" ? "Send a new balance link" : "Request balance"}</button>
-        ${o.balanceUrl ? `<button class="link" data-paycopy="1">${linkOld(o) ? "Copy a new payment link" : "Copy payment link"}</button>` : ""}</div>
+        ${o.balanceUrl ? `<button class="link" data-paycopy="1">${linkOld(o) ? "Copy a new payment link" : "Copy payment link"}</button>` : ""}
+        <button class="link undo" data-cancelpre="1">Cancel order (keep deposit)</button></div>
         <small>Press when the piece is ready. The customer gets an email with a payment link that works until paid, and you can WhatsApp it too.</small>` : ""}
     </div>` : "";
+  if (o.cancelledAt && !o.refunded) act = `<p class="sent refunded">Pre-order cancelled · deposit kept</p>`;
   if (o.refunded) act = `<p class="sent refunded">Refunded ${RM(o.refunded)}${o.refundedAt ? ` · ${when(o.refundedAt)}` : ""}</p>`;
-  const back = o.refunded ? null : { packed: "confirmed", shipped: "packed", ready: "packed" }[o.status];
+  const back = o.refunded || o.cancelledAt ? null : { packed: "confirmed", shipped: "packed", ready: "packed" }[o.status];
   return `<article class="oc" data-s="${o.status}" data-pi="${esc(o.paymentIntent)}">
-    <div class="oc-h"><span class="oc-no">${esc(o.orderNo)}</span><span class="pill${o.refunded ? " rf" : ""}">${o.refunded ? "Refunded" : LABEL[o.status]}</span>${o.preorder ? `<span class="pill po">Pre-order</span>` : ""}<time>${when(o.created)}</time></div>
+    <div class="oc-h"><span class="oc-no">${esc(o.orderNo)}</span><span class="pill${o.refunded || o.cancelledAt ? " rf" : ""}">${o.refunded ? "Refunded" : o.cancelledAt ? "Cancelled" : LABEL[o.status]}</span>${o.preorder ? `<span class="pill po">Pre-order</span>` : ""}<time>${when(o.created)}</time></div>
     <div class="oc-c"><b>${esc(o.name)}</b>${o.phone ? `<a href="tel:${esc(o.phone)}">${esc(o.phone)}</a>` : ""}${o.email ? `<span>${esc(o.email)}</span>` : ""}</div>
     <ul>${items}</ul>
     ${po}
@@ -98,16 +100,17 @@ function card(o) {
       <a class="link" href="/api/admin/receipt?id=${encodeURIComponent(o.sessionId)}" target="_blank" rel="noopener">Email receipt</a>
       <button class="link" data-copy="${esc(trackLink(o))}">Copy tracking link</button>
       ${back ? `<button class="link undo" data-a="${back}" data-undo="1">Undo</button>` : ""}
-      ${o.refunded ? `<button class="link undo" data-hide="${esc(o.sessionId)}" title="Hide this refunded order. The payment record stays in Stripe.">Remove from list</button>` : `<button class="link undo" data-refund="${esc(o.sessionId)}">Refund</button>`}</div>
+      ${o.refunded || o.cancelledAt ? `<button class="link undo" data-hide="${esc(o.sessionId)}" title="Hide this refunded order. The payment record stays in Stripe.">Remove from list</button>` : `<button class="link undo" data-refund="${esc(o.sessionId)}">Refund</button>`}</div>
   </article>`;
 }
 
 function render() {
-  const groups = { todo: (o) => !o.refunded && o.status === "confirmed", packed: (o) => !o.refunded && o.status === "packed", done: (o) => !o.refunded && (o.status === "shipped" || o.status === "ready"), refunded: (o) => !!o.refunded, all: () => true };
+  const shut = (o) => o.refunded || o.cancelledAt;
+  const groups = { todo: (o) => !shut(o) && o.status === "confirmed", packed: (o) => !shut(o) && o.status === "packed", done: (o) => !shut(o) && (o.status === "shipped" || o.status === "ready"), refunded: (o) => !!shut(o), all: () => true };
   for (const k in groups) $("#c-" + k).textContent = ORDERS.filter(groups[k]).length;
   document.querySelectorAll("#filters button").forEach((b) => b.classList.toggle("on", b.dataset.f === FILTER));
   const list = ORDERS.filter(groups[FILTER]);
-  const empty = { todo: "Nothing to pack. New paid orders appear here.", packed: "No packed orders waiting to be sent.", done: "No sent orders yet.", refunded: "No refunded orders.", all: "No orders yet." }[FILTER];
+  const empty = { todo: "Nothing to pack. New paid orders appear here.", packed: "No packed orders waiting to be sent.", done: "No sent orders yet.", refunded: "No cancelled or refunded orders.", all: "No orders yet." }[FILTER];
   $("#list").innerHTML = list.length ? list.map(card).join("") : `<p class="empty">${empty}</p>`;
   $("#more").hidden = !NEXT;
 }
@@ -194,6 +197,8 @@ document.addEventListener("click", async (e) => {
   if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast("Copied"); } catch { toast("Couldn't copy. Select the text instead."); } return; }
   const bal = e.target.closest("[data-bal]");
   if (bal) { requestBalance(bal.closest(".oc"), bal); return; }
+  const cp = e.target.closest("[data-cancelpre],[data-uncancel]");
+  if (cp) { cancelPre(cp.closest("[data-pi]"), cp, !!cp.dataset.uncancel); return; }
   const rf = e.target.closest("[data-refund]");
   if (rf) { refundOrder(rf); return; }
   const h = e.target.closest("[data-hide]");
@@ -253,4 +258,19 @@ async function refundOrder(btn) {
     render();
     toast(`${o.orderNo} refunded ${RM(r.refunded)}${r.restocked ? ` · ${r.restocked} piece${r.restocked === 1 ? "" : "s"} back in stock` : ""}`);
   } catch (err) { btn.disabled = false; btn.textContent = "Refund"; toast(err.message || "Couldn't refund it."); }
+}
+
+/* Pre-order cancelled by the shop (customer didn't pay the balance): the deposit is kept, nothing is refunded,
+   the balance link stops working. Can be undone. */
+async function cancelPre(art, btn, undo) {
+  const o = ORDERS.find((x) => x.paymentIntent === art.dataset.pi);
+  if (!o) return;
+  if (!undo && !confirm(`Cancel pre-order ${o.orderNo}?\n\nThe deposit of ${RM(o.total)} is kept (no refund), and ${o.name || "the customer"}'s balance link stops working.\n\nTo give the deposit back instead, use Refund.`)) return;
+  btn.disabled = true;
+  try {
+    await api("/api/admin/orders", { method: "POST", body: JSON.stringify({ action: undo ? "uncancelPre" : "cancelPre", id: o.sessionId }) });
+    o.cancelledAt = undo ? null : Date.now();
+    render();
+    toast(undo ? `${o.orderNo} is open again` : `${o.orderNo} cancelled · deposit kept`);
+  } catch (e) { toast(e.message); btn.disabled = false; }
 }

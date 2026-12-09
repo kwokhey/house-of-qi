@@ -37,13 +37,13 @@
     preLoading = false; render();
   }
   const linkOld = (o) => o.balanceStatus === "requested" && /checkout\.stripe\.com/.test(o.balanceUrl || "") && o.balanceAt && Date.now() - o.balanceAt > 23 * 3600e3; // only old-style Stripe links expired after 24 h; links made since 9 Dec never expire
-  const preState = (o) => o.balanceStatus === "paid" ? ["paid", "Balance paid"] : o.balanceStatus === "requested" ? ["due", linkOld(o) ? "Link expired" : o.balanceAt && Date.now() - o.balanceAt > 14 * 864e5 ? "Overdue (14 days)" : "Link sent"] : ["due", "Waiting for stock"];
+  const preState = (o) => o.cancelledAt ? ["paid", "Cancelled · deposit kept"] : o.balanceStatus === "paid" ? ["paid", "Balance paid"] : o.balanceStatus === "requested" ? ["due", linkOld(o) ? "Link expired" : "Link sent"] : ["due", "Waiting for stock"];
   const waText = (o, url) => `Hi ${(o.name || "").split(" ")[0] || "there"}, good news from House of Qi! Your pre-order ${o.orderNo} (${o.items.map((i) => i.name).join(", ")}) has arrived. Please pay the balance of ${money(o.balance)}${o.balanceShip ? ` (includes ${money(o.balanceShip)} delivery)` : ""}${url ? ` here: ${url}` : ". We'll send you the payment link shortly"}. Thank you!`;
   function renderPre(q) {
     if (!PRE) { $("#invSum").textContent = ""; $("#invList").innerHTML = '<p class="muted">Loading pre-orders…</p>'; loadPre(); return; }
     const src = SAMPLE ? sampleOrders() : PRE;
     const rows = src.filter((o) => !q || [o.orderNo, o.name, o.phone, o.email, ...o.items.map((i) => i.name + " " + (i.options || ""))].join(" ").toLowerCase().includes(q));
-    const open = rows.filter((o) => o.balanceStatus !== "paid");
+    const open = rows.filter((o) => o.balanceStatus !== "paid" && !o.cancelledAt);
     $("#invSum").innerHTML = (SAMPLE ? '<b>Sample only</b> · made-up pre-orders to show how this list works. Buttons do nothing. <button type="button" class="link" id="preHideS">Hide sample</button><br>' : "") + esc(rows.length ? `${rows.length} pre-order${rows.length === 1 ? "" : "s"} · ${open.length} waiting for the balance · ${money(open.reduce((a, o) => a + o.balance, 0))} to collect` : "");
     $("#invList").innerHTML = rows.length ? rows.map((o) => { const st = preState(o), ph = (o.phone || "").replace(/\D/g, "");
       return `<article class="inv-row pre-row${o.sample ? " is-sample" : ""}" data-psid="${esc(o.sessionId)}">
@@ -52,7 +52,7 @@
           <small class="muted">${esc([o.phone, o.email].filter(Boolean).join(" · "))}</small>
           <small>${o.items.map((i) => `${esc(i.qty)}× ${esc(i.name.replace(/ · Pre-order 50% deposit$/, ""))}${i.options ? ` <span class="muted">${esc(String(i.options).split(" · ").slice(1).join(" · "))}</span>` : ""}`).join(", ")}</small>
           <small class="muted">Deposit paid ${money(o.total)} · balance ${money(o.balance)}${o.balanceShip ? ` (incl. delivery ${money(o.balanceShip)})` : ""}${o.balanceAt && o.balanceStatus === "requested" ? ` · link sent ${when(o.balanceAt)}` : ""}${o.balancePaidAt ? ` · paid ${when(o.balancePaidAt)}` : ""}</small>
-          ${o.balanceStatus === "paid" ? "" : `<div class="pre-act">
+          ${o.balanceStatus === "paid" || o.cancelledAt ? "" : `<div class="pre-act">
             <button type="button" class="btn gold sm" data-req>${o.balanceStatus === "requested" ? "Send a new payment link" : "Arrived · email payment link"}</button>
             ${ph ? `<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(waText(o, o.balanceUrl))}">WhatsApp customer</a>` : ""}
             ${o.email ? `<a class="btn ghost sm" href="mailto:${esc(o.email)}?subject=${encodeURIComponent(`Your House of Qi pre-order ${o.orderNo}`)}&body=${encodeURIComponent(waText(o, o.balanceUrl))}">Write email</a>` : ""}
@@ -94,7 +94,7 @@
   function render() {
     const q = ($("#invQ").value || "").trim().toLowerCase();
     ["all", "month", "due", "void"].forEach((f) => ($("#ic-" + f).textContent = L.filter((v) => inF(v, f)).length));
-    $("#ic-pre").textContent = PRE ? PRE.filter((o) => o.balanceStatus !== "paid").length : "…";
+    $("#ic-pre").textContent = PRE ? PRE.filter((o) => o.balanceStatus !== "paid" && !o.cancelledAt).length : "…";
     if (F === "pre") return renderPre(q);
     const rows = L.filter((v) => inF(v, F) && match(v, q));
     const live = rows.filter((v) => !v.void);

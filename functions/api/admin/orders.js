@@ -75,6 +75,18 @@ export async function onRequestGet({ request, env }) {
 export async function onRequestPost({ request, env }) {
   if (!(await isAdmin(request, env))) return json({ error: "Please log in." }, 401);
   const b = await request.json().catch(() => ({}));
+  if (b.action === "cancelPre" || b.action === "uncancelPre") {
+    // pre-order cancelled by the shop (customer didn't pay the balance): deposit kept, balance link stops working
+    const id = String(b.id || "");
+    if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) return json({ error: "Unknown order." }, 400);
+    let s;
+    try { s = await stripe(env, `checkout/sessions/${id}`); } catch { return json({ error: "Couldn't find that order in Stripe." }, 404); }
+    if ((s.metadata || {}).preorder !== "1" || !s.payment_intent) return json({ error: "Only pre-orders can be cancelled here." }, 400);
+    const u = new URLSearchParams();
+    u.append("metadata[preorder_cancelled_at]", b.action === "cancelPre" ? String(Math.floor(Date.now() / 1000)) : "");
+    try { await stripe(env, `payment_intents/${s.payment_intent}`, { method: "POST", params: u }); } catch (e) { return json({ error: "Couldn't save it in Stripe. Please try again." }, 502); }
+    return json({ ok: true });
+  }
   if (b.action === "hide" || b.action === "unhide") {
     if (!hasDB(env)) return json({ error: "The database isn't connected yet." }, 503);
     const id = String(b.id || "");

@@ -91,6 +91,7 @@ export function toOrder(s, { full = false } = {}) {
     balancePaidAt: pm.balance_paid_at ? Number(pm.balance_paid_at) * 1000 : null,
     refunded: (() => { const ch = pi && pi.latest_charge && typeof pi.latest_charge === "object" ? pi.latest_charge : null; return Math.max(ch ? (ch.amount_refunded || 0) / 100 : 0, Number(pm.refunded_amount) || 0); })(),
     refundedAt: pm.refunded_at ? Number(pm.refunded_at) * 1000 : null,
+    cancelledAt: pm.preorder_cancelled_at ? Number(pm.preorder_cancelled_at) * 1000 : null, // pre-order cancelled by the shop, deposit kept
     times: {
       confirmed: s.created * 1000,
       packed: pm.packed_at ? Number(pm.packed_at) * 1000 : null,
