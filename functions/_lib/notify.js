@@ -368,12 +368,12 @@ export function balanceEmail({ name = "", orderNo = "", balance = 0, ship = 0, u
     <tr><td style="padding:4px 0;font-family:${SANS};font-size:16px;font-weight:600;color:${C.ink}">Balance to pay</td><td align="right" style="font-family:${SANS};font-size:16px;font-weight:600;color:${C.ink}">${rm(balance)}</td></tr>
   </table>
   <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:22px"><tr><td style="background:${C.ink};border-radius:99px"><a href="${esc(url)}" style="display:inline-block;padding:14px 26px;font-family:${SANS};font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-decoration:none">Pay ${rm(balance)}</a></td></tr></table>
-  <div style="font-family:${SANS};font-size:12.5px;line-height:1.5;color:${C.ink2};margin-top:12px">This link works for 24 hours. If it has expired, just reply to this email or WhatsApp us and we'll send a new one.</div>
+  <div style="font-family:${SANS};font-size:12.5px;line-height:1.5;color:${C.ink2};margin-top:12px">This link stays valid until the balance is paid.</div>
   <div style="font-family:${SANS};font-size:13.5px;line-height:1.6;color:${C.ink2};margin-top:22px">With love and gratitude,<br><span style="font-family:${SERIF};font-size:20px;color:${C.ink}">The House of Qi family</span></div>
 </td></tr>
 <tr><td align="center" style="padding:20px 10px 4px;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.ink2}"><span style="font-family:${SERIF};font-size:15px;letter-spacing:.2em;color:${C.ink}">HOUSE OF QI</span><br><a href="${site}" style="color:${C.ink2}">houseofqi.shop</a> · WhatsApp +60 12-908 9914<br><span style="font-size:11px">Soleil Trinity Infinite Resources Sdn. Bhd.</span></td></tr>
 </table></td></tr></table></body></html>`;
-  const text = [`Good news, ${first}!`, `Your House of Qi pre-order ${orderNo} is ready to be packed.`, "", `Remaining 50%: ${rm(balance - ship)}`, ...(ship ? [`Delivery fee: ${rm(ship)}`] : []), `Balance to pay: ${rm(balance)}`, "", `Pay here (link works for 24 hours): ${url}`, "", "With love, the House of Qi family", site].join("\n");
+  const text = [`Good news, ${first}!`, `Your House of Qi pre-order ${orderNo} is ready to be packed.`, "", `Remaining 50%: ${rm(balance - ship)}`, ...(ship ? [`Delivery fee: ${rm(ship)}`] : []), `Balance to pay: ${rm(balance)}`, "", `Pay here (this link works until the balance is paid): ${url}`, "", "With love, the House of Qi family", site].join("\n");
   return { subject: `Your pre-order ${orderNo} is ready · pay the balance · House of Qi`, html, text };
 }
 

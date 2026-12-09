@@ -1,4 +1,4 @@
-function linkOld(o) { return o.balanceStatus === "requested" && o.balanceAt && Date.now() - o.balanceAt > 23 * 3600e3; } // Stripe links last 24 h
+function linkOld(o) { return o.balanceStatus === "requested" && /checkout\.stripe\.com/.test(o.balanceUrl || "") && o.balanceAt && Date.now() - o.balanceAt > 23 * 3600e3; } // only old-style Stripe links expired after 24 h; links made since 9 Dec never expire
 /* House of Qi · order page. Orders come from Stripe; progress is saved back to Stripe. */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -80,7 +80,7 @@ function card(o) {
       <span class="po-st">${o.balanceStatus === "paid" ? `Balance paid${o.balancePaidAt ? ` · ${when(o.balancePaidAt)}` : ""}` : o.balanceStatus === "requested" ? `Link sent${o.balanceAt ? ` · ${when(o.balanceAt)}` : ""} · ${linkOld(o) ? "<b class=\"exp\">link expired, not paid yet</b>" : "waiting for payment"}` : "Balance not requested yet"}</span>
       ${due ? `<div class="po-act"><button class="btn gold sm" data-bal="1">${o.balanceStatus === "requested" ? "Send a new balance link" : "Request balance"}</button>
         ${o.balanceUrl ? `<button class="link" data-paycopy="1">${linkOld(o) ? "Copy a new payment link" : "Copy payment link"}</button>` : ""}</div>
-        <small>Press when the piece is ready. The customer gets an email with a payment link (valid 24 hours), and you can WhatsApp it too.</small>` : ""}
+        <small>Press when the piece is ready. The customer gets an email with a payment link that works until paid, and you can WhatsApp it too.</small>` : ""}
     </div>` : "";
   if (o.refunded) act = `<p class="sent refunded">Refunded ${RM(o.refunded)}${o.refundedAt ? ` · ${when(o.refundedAt)}` : ""}</p>`;
   const back = o.refunded ? null : { packed: "confirmed", shipped: "packed", ready: "packed" }[o.status];
@@ -165,7 +165,7 @@ async function copyPayLink(art, btn) {
     }
     await navigator.clipboard.writeText(o.balanceUrl);
     render();
-    toast("Payment link copied (valid 24 hours)");
+    toast("Payment link copied (works until paid)");
   } catch (e) { toast(e.message || "Couldn't copy"); btn.disabled = false; }
 }
 

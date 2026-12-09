@@ -36,7 +36,7 @@
     } catch (e) { PRE = PRE || []; toast(e.message); }
     preLoading = false; render();
   }
-  const linkOld = (o) => o.balanceStatus === "requested" && o.balanceAt && Date.now() - o.balanceAt > 23 * 3600e3; // Stripe links last 24 h
+  const linkOld = (o) => o.balanceStatus === "requested" && /checkout\.stripe\.com/.test(o.balanceUrl || "") && o.balanceAt && Date.now() - o.balanceAt > 23 * 3600e3; // only old-style Stripe links expired after 24 h; links made since 9 Dec never expire
   const preState = (o) => o.balanceStatus === "paid" ? ["paid", "Balance paid"] : o.balanceStatus === "requested" ? ["due", linkOld(o) ? "Link expired" : "Link sent"] : ["due", "Waiting for stock"];
   const waText = (o, url) => `Hi ${(o.name || "").split(" ")[0] || "there"}, good news from House of Qi! Your pre-order ${o.orderNo} (${o.items.map((i) => i.name).join(", ")}) has arrived. Please pay the balance of ${money(o.balance)}${o.balanceShip ? ` (includes ${money(o.balanceShip)} delivery)` : ""}${url ? ` here: ${url}` : ". We'll send you the payment link shortly"}. Thank you!`;
   function renderPre(q) {
@@ -82,7 +82,7 @@
             const d = await api("/api/admin/balance", { method: "POST", body: JSON.stringify({ sessionId: o.sessionId, quiet: true }) });
             o.balanceUrl = d.url; o.balanceAt = Date.now();
           }
-          await navigator.clipboard.writeText(o.balanceUrl); render(); toast("Payment link copied (valid 24 hours)");
+          await navigator.clipboard.writeText(o.balanceUrl); render(); toast("Payment link copied (works until paid)");
         } catch (e) { toast(e.message || "Couldn't copy"); c.disabled = false; }
       };
     });
