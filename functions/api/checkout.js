@@ -169,6 +169,7 @@ function buildSessionParams(catalog, order, origin, orderNo) {
     p.append(`payment_intent_data[metadata][${key}]`, val);
   }
   if (order.promo?.stripeCoupon) p.append("discounts[0][coupon]", order.promo.stripeCoupon);
+  if (order.preorder) p.append("custom_text[submit][message]", "Pre-order: you're paying a 50% deposit. If the balance isn't paid within 14 days of our payment link, the order is cancelled and the deposit is non-refundable. Terms: houseofqi.shop/policies#preorder");
   p.append("payment_intent_data[description]", order.preorder ? `House of Qi pre-order ${orderNo} (50% deposit)` : `House of Qi order ${orderNo}`);
   p.append("client_reference_id", orderNo);
 

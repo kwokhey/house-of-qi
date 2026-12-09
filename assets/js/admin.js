@@ -77,7 +77,7 @@ function card(o) {
   }
   const po = o.preorder ? `<div class="po-box${due ? "" : " paid"}">
       <b>Pre-order</b> · deposit ${RM(o.total)} paid · balance ${RM(o.balance)}${o.balanceShip ? ` (incl. delivery ${RM(o.balanceShip)})` : ""}
-      <span class="po-st">${o.balanceStatus === "paid" ? `Balance paid${o.balancePaidAt ? ` · ${when(o.balancePaidAt)}` : ""}` : o.balanceStatus === "requested" ? `Link sent${o.balanceAt ? ` · ${when(o.balanceAt)}` : ""} · ${linkOld(o) ? "<b class=\"exp\">link expired, not paid yet</b>" : "waiting for payment"}` : "Balance not requested yet"}</span>
+      <span class="po-st">${o.balanceStatus === "paid" ? `Balance paid${o.balancePaidAt ? ` · ${when(o.balancePaidAt)}` : ""}` : o.balanceStatus === "requested" ? `Link sent${o.balanceAt ? ` · ${when(o.balanceAt)}` : ""} · ${linkOld(o) ? "<b class=\"exp\">link expired, not paid yet</b>" : o.balanceAt && Date.now() - o.balanceAt > 14 * 864e5 ? "<b class=\"exp\">overdue (over 14 days), deposit can be kept</b>" : "waiting for payment"}` : "Balance not requested yet"}</span>
       ${due ? `<div class="po-act"><button class="btn gold sm" data-bal="1">${o.balanceStatus === "requested" ? "Send a new balance link" : "Request balance"}</button>
         ${o.balanceUrl ? `<button class="link" data-paycopy="1">${linkOld(o) ? "Copy a new payment link" : "Copy payment link"}</button>` : ""}</div>
         <small>Press when the piece is ready. The customer gets an email with a payment link that works until paid, and you can WhatsApp it too.</small>` : ""}

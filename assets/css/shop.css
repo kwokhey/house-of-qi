@@ -975,3 +975,4 @@ body.vid-open{overflow:hidden}
 .ring-sz{display:block;margin:18px 0 6px}.ring-sz span{display:block;font:600 11px var(--f-body,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2,#6b5a4c);margin-bottom:8px}
 .ring-sz input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid rgba(60,40,30,.22);border-radius:12px;background:#fbf7f2;font:16px var(--f-body,sans-serif);color:inherit}
 .ring-sz input:focus{outline:2px solid #b48a52;outline-offset:1px}.ring-sz small{display:block;margin-top:7px;font-size:13px;line-height:1.45;color:var(--ink-3,#8a7a6c)}
+.po-terms{font-size:.86em;opacity:.85;margin-top:6px}.po-terms a{color:inherit;text-decoration:underline}

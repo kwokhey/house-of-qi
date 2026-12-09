@@ -37,7 +37,7 @@
     preLoading = false; render();
   }
   const linkOld = (o) => o.balanceStatus === "requested" && /checkout\.stripe\.com/.test(o.balanceUrl || "") && o.balanceAt && Date.now() - o.balanceAt > 23 * 3600e3; // only old-style Stripe links expired after 24 h; links made since 9 Dec never expire
-  const preState = (o) => o.balanceStatus === "paid" ? ["paid", "Balance paid"] : o.balanceStatus === "requested" ? ["due", linkOld(o) ? "Link expired" : "Link sent"] : ["due", "Waiting for stock"];
+  const preState = (o) => o.balanceStatus === "paid" ? ["paid", "Balance paid"] : o.balanceStatus === "requested" ? ["due", linkOld(o) ? "Link expired" : o.balanceAt && Date.now() - o.balanceAt > 14 * 864e5 ? "Overdue (14 days)" : "Link sent"] : ["due", "Waiting for stock"];
   const waText = (o, url) => `Hi ${(o.name || "").split(" ")[0] || "there"}, good news from House of Qi! Your pre-order ${o.orderNo} (${o.items.map((i) => i.name).join(", ")}) has arrived. Please pay the balance of ${money(o.balance)}${o.balanceShip ? ` (includes ${money(o.balanceShip)} delivery)` : ""}${url ? ` here: ${url}` : ". We'll send you the payment link shortly"}. Thank you!`;
   function renderPre(q) {
     if (!PRE) { $("#invSum").textContent = ""; $("#invList").innerHTML = '<p class="muted">Loading pre-orders…</p>'; loadPre(); return; }
