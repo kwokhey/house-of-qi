@@ -1,0 +1,106 @@
+/* HOUSE OF QI · Christmas theme (preview page /christmas only) */
+:root{
+  --xred:#9B2335; --xred-deep:#6E1524; --pine:#1F4D3A; --pine-deep:#143528; --snow:#FFFDF9;
+  --paper:#F4E6DC; --card:#FBF3EC;
+  --gold-grad:linear-gradient(115deg,#8F6834 0%,#C79E5F 28%,#F6E3B4 46%,#C49A5B 62%,#94703A 100%);
+}
+/* ---- cursor: snowflake, gold star on things you can click ---- */
+html,body,#app{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M14 3v22M4.5 8.5l19 11M4.5 19.5l19-11'/%3E%3C/g%3E%3Cg stroke='%239B2335' stroke-width='1.8' stroke-linecap='round' fill='none'%3E%3Cpath d='M14 3v22M4.5 8.5l19 11M4.5 19.5l19-11M11 5.5l3 2.5 3-2.5M11 22.5l3-2.5 3 2.5M5.6 12.6l3.6-.9-1-3.5M22.4 15.4l-3.6.9 1 3.5M5.6 15.4l3.6.9-1 3.5M22.4 12.6l-3.6-.9 1-3.5'/%3E%3C/g%3E%3Ccircle cx='14' cy='14' r='2' fill='%23C9A15F'/%3E%3C/svg%3E") 14 14,auto}
+button,a,[data-act],[data-open],label,.xm-chip{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F6E3B4'/%3E%3Cstop offset='.5' stop-color='%23C9A15F'/%3E%3Cstop offset='1' stop-color='%238F6834'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M15 2.5l3.4 7.6 8.2.8-6.2 5.5 1.8 8.1L15 20.3l-7.2 4.2 1.8-8.1-6.2-5.5 8.2-.8z' fill='url(%23g)' stroke='%23FFFFFF' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 15 15,pointer}
+input,textarea{cursor:text}
+
+/* ---- sparkle trail + snow ---- */
+.xm-spark{position:fixed;z-index:2147483646;width:7px;height:7px;margin:-3px 0 0 -3px;pointer-events:none;background:var(--c);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:xmSpark .9s ease-out forwards}
+@keyframes xmSpark{0%{opacity:1;transform:translate(0,0) scale(1.3) rotate(0)}100%{opacity:0;transform:translate(var(--dx),26px) scale(.2) rotate(140deg)}}
+#xmSnow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483640}
+
+/* ---- top bar: twinkling string lights + holly + santa hat ---- */
+.topbar{background:linear-gradient(180deg,var(--paper),var(--paper))}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:12px;pointer-events:none;z-index:2;
+  background:
+   radial-gradient(circle at 10px 7px,#D23B4C 0 3.2px,transparent 3.6px) 0 0/80px 12px repeat-x,
+   radial-gradient(circle at 30px 7px,#E9C46A 0 3.2px,transparent 3.6px) 0 0/80px 12px repeat-x,
+   radial-gradient(circle at 50px 7px,#2F8A5F 0 3.2px,transparent 3.6px) 0 0/80px 12px repeat-x,
+   radial-gradient(circle at 70px 7px,#FFFFFF 0 3.2px,transparent 3.6px) 0 0/80px 12px repeat-x,
+   radial-gradient(ellipse 42px 7px at 40px 0,transparent 5.6px,rgba(59,44,35,.35) 6px,transparent 6.8px) 0 0/40px 12px repeat-x;
+  filter:drop-shadow(0 0 3px rgba(255,210,120,.55));animation:xmTwinkle 2.4s steps(2) infinite}
+@keyframes xmTwinkle{50%{filter:drop-shadow(0 0 6px rgba(255,210,120,.95)) brightness(1.15)}}
+.brand{position:relative}
+.brand::before{content:"";position:absolute;left:7px;top:-9px;width:30px;height:24px;z-index:2;pointer-events:none;transform:rotate(-14deg);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M4 25C7 12 15 4 26 5c5 .5 8 5 9 11-3-3-6-4-8-3 0 4-1 8-3 12z' fill='%239B2335'/%3E%3Cpath d='M26 5c5 .5 8 5 9 11' stroke='%236E1524' stroke-width='1.2' fill='none'/%3E%3Crect x='1' y='23' width='26' height='7' rx='3.5' fill='%23FFFDF9' stroke='%23E7D9CC'/%3E%3Ccircle cx='35' cy='17' r='4' fill='%23FFFDF9' stroke='%23E7D9CC'/%3E%3C/svg%3E") center/contain no-repeat}
+.brand-name::after{content:"";display:inline-block;width:18px;height:14px;margin-left:5px;vertical-align:-1px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath d='M13 12C9 4 3 5 1 7c3 0 3 3 2 5 3-1 6 0 10 0z' fill='%231F4D3A'/%3E%3Cpath d='M13 12c4-8 10-7 12-5-3 0-3 3-2 5-3-1-6 0-10 0z' fill='%232F6B4F'/%3E%3Ccircle cx='11' cy='14' r='2.6' fill='%23B8283C'/%3E%3Ccircle cx='15.4' cy='14.6' r='2.6' fill='%239B2335'/%3E%3Ccircle cx='13.2' cy='11' r='2.4' fill='%23C93246'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ---- announcement bar: deep red with gold ---- */
+.ann-bar{background:linear-gradient(90deg,var(--xred-deep),var(--xred) 50%,var(--xred-deep));color:#F6E3B4;font-weight:500;letter-spacing:.1em}
+
+/* ---- banner: warmer festive tint ---- */
+.ban-shade{background:linear-gradient(180deg,rgba(110,21,36,.18) 0%,rgba(28,19,14,0) 24%,rgba(20,53,40,.55) 50%,rgba(20,35,28,.92) 100%)}
+.ban-eye{color:#F0CF8E}
+.ban-h em{color:#F2D49B}
+.ban-btn{background:var(--xred);color:#FFF6EA}
+.ban-btn:hover{background:var(--xred-deep);color:#fff}
+
+/* ---- sale price / tags: Christmas red ---- */
+.off{background:var(--xred);color:#FFF4E6}
+.tag.sale,.d-tags span.sale{color:var(--xred)}
+.price.now{color:var(--xred)}
+
+/* ---- collection tab ---- */
+.xm-tab{color:var(--xred)!important;font-weight:600}
+
+/* ---- Christmas section ---- */
+.xm-sec{position:relative;margin:26px 0 8px;padding:40px 0 34px;color:var(--ink);
+  background:
+    radial-gradient(120% 60% at 50% 0,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
+    linear-gradient(180deg,#F8EDE4 0%,#F3E2D6 100%);
+  border-top:1px solid rgba(155,35,53,.18);border-bottom:1px solid rgba(155,35,53,.18)}
+.xm-sec::before,.xm-sec::after{content:"";position:absolute;left:0;right:0;height:10px;pointer-events:none;
+  background:repeating-linear-gradient(135deg,var(--xred) 0 10px,#FFFDF9 10px 20px,var(--pine) 20px 30px,#FFFDF9 30px 40px);opacity:.9}
+.xm-sec::before{top:0}.xm-sec::after{bottom:0}
+.xm-head{text-align:center;display:flex;flex-direction:column;align-items:center;margin-bottom:22px}
+.xm-eye{display:inline-flex;align-items:center;gap:10px;color:var(--xred);font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+.xm-eye svg{width:18px;height:18px;color:var(--gold)}
+.xm-head h3{font-size:clamp(34px,9vw,52px);margin:12px 0 2px;color:var(--pine-deep)}
+.xm-head h3 em{color:var(--xred)}
+.xm-head .zh{color:var(--gold-deep);letter-spacing:.3em;font-size:13px}
+.xm-head p{max-width:520px;font-size:14px;line-height:1.6;color:var(--ink-2);margin:12px auto 0}
+.xm-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.xm-chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 16px;border-radius:18px;border:1px solid rgba(31,77,58,.25);background:#FFFDF9;font-size:12.5px;letter-spacing:.04em;color:var(--pine-deep);transition:background-color .25s,color .25s,border-color .25s}
+.xm-chip small{font-size:10.5px;opacity:.65}
+.xm-chip.on{background:var(--pine);border-color:var(--pine);color:#FFF6EA}
+.xm-dot{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.xm-dot.red{background:#B8283C}.xm-dot.green{background:#2F6B4F}.xm-dot.snow{background:#fff;box-shadow:inset 0 0 0 1px #CDBFB2}.xm-dot.gold{background:linear-gradient(135deg,#F1DCAA,#B48A52)}
+.xm-note{min-height:1.4em;font-style:italic;font-family:var(--f-display);font-size:16px!important;color:var(--pine)!important}
+.xm-grid .gc-img{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(155,35,53,.12),0 10px 24px -14px rgba(110,21,36,.45)}
+.xm-grid .gc-img::after{content:"";position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;
+  background:#FFFDF9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='10' width='16' height='10' rx='1.5' fill='%239B2335'/%3E%3Crect x='3' y='7' width='18' height='4' rx='1' fill='%23B8283C'/%3E%3Cpath d='M12 7v13' stroke='%23E9C46A' stroke-width='2'/%3E%3Cpath d='M12 7C10 3 6 4 8 7M12 7c2-4 6-3 4 0' stroke='%23E9C46A' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") center/15px no-repeat;
+  box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.xm-grid .gc[hidden]{display:none}
+.xm-star{margin-top:34px}
+.xm-star .sec-head h3 em{color:var(--xred)}
+.xm-gift{margin-top:26px}
+.xm-gift-in{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;padding:18px 20px;border-radius:16px;background:var(--pine);color:#F6EADF;font-size:13px;line-height:1.55;
+  background-image:radial-gradient(circle at 12% 30%,rgba(255,255,255,.12) 0 2px,transparent 3px),radial-gradient(circle at 82% 70%,rgba(255,255,255,.12) 0 2px,transparent 3px),radial-gradient(circle at 55% 20%,rgba(255,255,255,.1) 0 1.5px,transparent 2.5px)}
+.xm-gift-in b{font-family:var(--f-display);font-size:22px;font-weight:500;color:#F2D49B}
+
+/* ---- section headings get a little gold star ---- */
+.sec-head h3.disp::before{content:"✦";font-size:.5em;color:var(--gold);vertical-align:.45em;margin-right:8px}
+.xm-head h3.disp::before{content:none}
+
+/* ---- footer ---- */
+.xm-foot{font-family:var(--f-display);font-size:22px!important;color:var(--xred)!important;display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.xm-foot span{font-family:var(--f-body);font-size:12px;letter-spacing:.3em;color:var(--pine)}
+
+/* ---- preview label ---- */
+.xm-preview{position:fixed;left:12px;bottom:12px;z-index:2147483647;display:flex;flex-direction:column;gap:1px;padding:9px 14px;border-radius:12px;
+  background:rgba(20,53,40,.94);color:#F6EADF;font-size:11px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.xm-preview b{color:#F2D49B;font-size:12px;letter-spacing:.04em}
+.xm-preview a{color:#F6EADF;text-decoration:underline;text-underline-offset:2px;margin-top:2px}
+
+@media (min-width:768px){
+  .xm-sec{padding:56px 0 46px}
+  .xm-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.topbar::after{animation:none}}
