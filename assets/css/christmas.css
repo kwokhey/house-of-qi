@@ -29,8 +29,6 @@ input,textarea{cursor:text}
 .brand{position:relative}
 .brand::before{content:"";position:absolute;left:7px;top:-9px;width:30px;height:24px;z-index:2;pointer-events:none;transform:rotate(-14deg);
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M4 25C7 12 15 4 26 5c5 .5 8 5 9 11-3-3-6-4-8-3 0 4-1 8-3 12z' fill='%239B2335'/%3E%3Cpath d='M26 5c5 .5 8 5 9 11' stroke='%236E1524' stroke-width='1.2' fill='none'/%3E%3Crect x='1' y='23' width='26' height='7' rx='3.5' fill='%23FFFDF9' stroke='%23E7D9CC'/%3E%3Ccircle cx='35' cy='17' r='4' fill='%23FFFDF9' stroke='%23E7D9CC'/%3E%3C/svg%3E") center/contain no-repeat}
-.brand-name::after{content:"";display:inline-block;width:18px;height:14px;margin-left:5px;vertical-align:-1px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath d='M13 12C9 4 3 5 1 7c3 0 3 3 2 5 3-1 6 0 10 0z' fill='%231F4D3A'/%3E%3Cpath d='M13 12c4-8 10-7 12-5-3 0-3 3-2 5-3-1-6 0-10 0z' fill='%232F6B4F'/%3E%3Ccircle cx='11' cy='14' r='2.6' fill='%23B8283C'/%3E%3Ccircle cx='15.4' cy='14.6' r='2.6' fill='%239B2335'/%3E%3Ccircle cx='13.2' cy='11' r='2.4' fill='%23C93246'/%3E%3C/svg%3E") center/contain no-repeat}
 
 /* ---- announcement bar: deep red with gold ---- */
 .ann-bar{background:linear-gradient(90deg,var(--xred-deep),var(--xred) 50%,var(--xred-deep));color:#F6E3B4;font-weight:500;letter-spacing:.1em}
@@ -49,6 +47,7 @@ input,textarea{cursor:text}
 
 /* ---- collection tab ---- */
 .xm-tab{color:var(--xred)!important;font-weight:600}
+@media (max-width:1099px){.dnav .xm-tab{display:none}}
 
 /* ---- Christmas section ---- */
 .xm-sec{position:relative;margin:26px 0 8px;padding:40px 0 34px;color:var(--ink);
