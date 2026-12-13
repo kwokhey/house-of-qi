@@ -87,7 +87,7 @@ export async function onRequestGet({ request, env }) {
               af.name AS seller, af.code AS seller_code, sa.commission AS comm
        FROM movements m LEFT JOIN items i ON i.id = m.item_id
        LEFT JOIN aff_sales sa ON sa.ref = 'mv-' || m.id LEFT JOIN affiliates af ON af.id = sa.aff_id
-       WHERE m.kind = 'sale' AND m.ref NOT LIKE 'cs_%' AND m.created_at >= ? AND m.created_at < ? ORDER BY m.created_at`
+       WHERE m.kind = 'sale' AND m.ref NOT LIKE 'cs_%' AND m.ref NOT LIKE 'on-%' AND m.created_at >= ? AND m.created_at < ? ORDER BY m.created_at`
     ).bind(from, to).all();
     offline = results.map((r) => {
       const qty = -r.qty, price = r2(r.unit_price), cost = r2(r.unit_cost);

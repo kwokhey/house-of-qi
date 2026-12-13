@@ -118,7 +118,7 @@
         <div class="vid-row">${v && v.k ? `<video src="/${esc(v.k)}?v=${v.v}" controls playsinline preload="metadata"></video>` : ""}
           <div class="vid-act"><label class="btn ghost sm">${v && v.k ? "Replace video" : "+ Add video"}<input type="file" id="edVidFile" accept="video/mp4,video/quicktime,video/webm,video/*" hidden></label>${v && v.k ? '<button type="button" class="link" id="edVidDel">Remove video</button>' : ""}<small id="edVidMsg"></small></div></div></div>`; })()}
       <div class="ed-stock"><div><span>In stock</span><b id="edStock" class="${i.stock <= 0 ? "zero" : ""}">${i.stock}</b><small>${i.sold || 0} sold · ${i.stock_in} received</small></div>
-        <div class="ed-acts"><button type="button" class="btn gold sm" data-mv="sale"${i.stock <= 0 ? " disabled" : ""}>Sold offline</button><button type="button" class="btn ghost sm" data-mv="gift"${i.stock <= 0 ? " disabled" : ""}>Gift</button><button type="button" class="btn ghost sm" data-mv="restock">Add stock</button><button type="button" class="btn ghost sm" data-mv="adjust">Adjust count</button><button type="button" class="btn ghost sm" data-oos${i.stock <= 0 ? " disabled" : ""}>${i.stock <= 0 ? "Out of stock" : "Mark out of stock"}</button></div>
+        <div class="ed-acts"><button type="button" class="btn gold sm" data-mv="sale"${i.stock <= 0 ? " disabled" : ""}>Sold offline</button><button type="button" class="btn gold sm" data-mvon${i.stock <= 0 ? " disabled" : ""}>Sold online</button><button type="button" class="btn ghost sm" data-mv="gift"${i.stock <= 0 ? " disabled" : ""}>Gift</button><button type="button" class="btn ghost sm" data-mv="restock">Add stock</button><button type="button" class="btn ghost sm" data-mv="adjust">Adjust count</button><button type="button" class="btn ghost sm" data-oos${i.stock <= 0 ? " disabled" : ""}>${i.stock <= 0 ? "Out of stock" : "Mark out of stock"}</button></div>
         <div id="mvForm"></div></div>`}
       <div class="grid-f">
         ${field("eId", "Item ID", i.id, 'placeholder="e.g. LRM-1060" autocapitalize="off" required')}
@@ -232,6 +232,7 @@
         catch (x) { toast(x.message); b.disabled = false; }
       }));
       d.querySelectorAll("[data-mv]").forEach((b) => (b.onclick = () => movementForm(i, b.dataset.mv)));
+      d.querySelectorAll("[data-mvon]").forEach((b) => (b.onclick = () => onlineForm(i)));
       history(i);
     }
     if (!d.open) d.showModal();
@@ -352,6 +353,41 @@
     };
   }
 
+  /* "Sold online": a website order's piece taken out of stock by hand (the money is already in Stripe, so it isn't an offline sale) */
+  function onlineForm(i) {
+    const box = $("#mvForm");
+    box.innerHTML = `<div class="mv"><b>Record a website (online) sale</b> <small class="muted">For a website order whose stock didn't go down by itself, e.g. the customer swapped pieces. It isn't counted as an offline sale; the payment is already in the Online sales.</small><div class="grid-f">
+      ${field("oQty", "Quantity", 1, 'inputmode="numeric"')}${field("oPrice", "Price per piece (RM)", i.price, 'inputmode="decimal"')}
+      ${field("oNo", "Website order no.", "", 'placeholder="e.g. HQ-261204-HDGT"')}${field("oNote", "Note (optional)", "", 'placeholder="e.g. exchanged from TEYE-1-8"')}</div>
+      <button type="button" class="btn gold sm" id="oGo">Record online sale</button></div>`;
+    box.scrollIntoView({ block: "center" }); $("#oQty").focus(); $("#oQty").select();
+    $("#oGo").onclick = async () => {
+      $("#oGo").disabled = true;
+      try {
+        await api("/api/admin/movement", { method: "POST", body: JSON.stringify({ action: "online", itemId: i.id, qty: $("#oQty").value, price: $("#oPrice").value, orderNo: $("#oNo").value, note: $("#oNote").value }) });
+        toast("Online sale recorded"); await load(); openEditor(ITEMS.find((x) => x.id === i.id));
+      } catch (x) { toast(x.message); $("#oGo").disabled = false; }
+    };
+  }
+
+  /* a website sale the customer changed: swap it for another piece, or put it back in stock */
+  function changeForm(i, m) {
+    const box = $("#mvForm"), q = -m.qty, no = String(m.note || "").split(" · ")[0];
+    box.innerHTML = `<div class="mv"><b>Change website sale${no ? ` ${esc(no)}` : ""}</b> <small class="muted">${q}× ${esc(i.id)} @ ${RM(m.unit_price)}. The customer's payment in Stripe isn't changed; only the stock and sold history are.</small>
+      <div class="grid-f">${field("xTo", "Exchanged for (new item ID)", "", 'placeholder="e.g. TEYE-1-10" autocapitalize="characters"')}${field("xPrice", "Price per piece (RM)", m.unit_price ?? "", 'inputmode="decimal"')}</div>
+      <small class="muted" id="xHint"></small>
+      <div class="ed-acts"><button type="button" class="btn gold sm" id="xGo">Exchange</button><button type="button" class="btn ghost sm" id="xBack">Customer returned it · back to stock</button></div></div>`;
+    box.scrollIntoView({ block: "center" }); $("#xTo").focus();
+    $("#xTo").oninput = () => { const t = ITEMS.find((x) => x.id.toLowerCase() === $("#xTo").value.trim().toLowerCase()); $("#xHint").textContent = t ? `${t.id} · ${[t.stone, t.type, t.variant].filter(Boolean).join(" ")} · ${t.stock} in stock · RM${(+t.price).toFixed(2)}` : $("#xTo").value.trim() ? "No item with that ID yet." : ""; };
+    const run = async (body, msg, btn) => {
+      btn.disabled = true;
+      try { await api("/api/admin/movement", { method: "POST", body: JSON.stringify({ mid: m.id, ...body }) }); toast(msg); await load(); openEditor(ITEMS.find((x) => x.id === i.id)); }
+      catch (x) { toast(x.message); btn.disabled = false; }
+    };
+    $("#xGo").onclick = () => { const t = $("#xTo").value.trim(); if (!t) { toast("Type the new piece's item ID."); return; } run({ action: "exchange", toItem: (ITEMS.find((x) => x.id.toLowerCase() === t.toLowerCase()) || { id: t }).id, price: $("#xPrice").value }, `Exchanged: ${i.id} is back in stock`, $("#xGo")); };
+    $("#xBack").onclick = () => { if (confirm(`Put ${q}× ${i.id} back in stock and mark this website sale as returned?`)) run({ action: "return" }, `${i.id} is back in stock`, $("#xBack")); };
+  }
+
   async function history(i) {
     try {
       const { movements } = await api(`/api/admin/movement?id=${encodeURIComponent(i.id)}`);
@@ -359,7 +395,8 @@
           <span class="h-d">${m.qty > 0 ? "+" : ""}${m.qty} ${m.kind === "sale" && m.unit_price != null ? `@ ${RM(m.unit_price)}` : ""}
           <small>${esc([m.channel, m.note].filter(Boolean).join(" · "))} · ${day(m.created_at)}</small></span>
           ${m.kind === "sale" && !m.ref ? (m.invoice ? `<button type="button" class="link" data-inv="${esc(m.invoice)}">Invoice ${esc(m.invoice)}</button>` : `<button type="button" class="link" data-mkinv="${m.id}" data-d="${new Date(m.created_at + 8 * 3600e3).toISOString().slice(0, 10)}">Make invoice</button>`) : ""}
-          ${m.ref ? "" : `<button type="button" class="link" data-undo="${m.id}">Undo</button>`}</li>`).join("") : '<li class="muted">No changes yet.</li>';
+          ${m.kind === "sale" && String(m.ref || "").startsWith("cs_") && m.qty < 0 ? `<button type="button" class="link" data-chg="${m.id}">Change</button>` : ""}
+          ${!m.ref || String(m.ref).startsWith("on-") ? `<button type="button" class="link" data-undo="${m.id}">Undo</button>` : ""}</li>`).join("") : '<li class="muted">No changes yet.</li>';
       $("#edHist").querySelectorAll("[data-inv]").forEach((b) => (b.onclick = () => openInvoice(b.dataset.inv)));
       $("#edHist").querySelectorAll("[data-mkinv]").forEach((b) => (b.onclick = () => {
         $("#mvForm").innerHTML = `<div class="mv"><b>Invoice for this offline sale</b>${invFields(b.dataset.d)}<button type="button" class="btn gold sm" id="iGo">Make invoice</button></div>`;
@@ -371,6 +408,7 @@
           catch (x) { if (w) w.close(); toast(x.message); $("#iGo").disabled = false; }
         };
       }));
+      $("#edHist").querySelectorAll("[data-chg]").forEach((b) => (b.onclick = () => changeForm(i, movements.find((x) => String(x.id) === b.dataset.chg))));
       $("#edHist").querySelectorAll("[data-undo]").forEach((b) => (b.onclick = async () => {
         try { await api(`/api/admin/movement?mid=${b.dataset.undo}`, { method: "DELETE" }); toast("Undone"); await load(); openEditor(ITEMS.find((x) => x.id === i.id)); } catch (x) { toast(x.message); }
       }));
