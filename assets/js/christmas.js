@@ -67,7 +67,7 @@
     const st=hb.querySelector('.strip');if(st&&!st.dataset.xm){st.dataset.xm=1;st.innerHTML='<span class="dia"></span><span>Season’s greetings from House of Qi</span><span class="dia"></span><span>Merry Christmas &amp; a joyful New Year</span>'}
     const tabs=$('#tabsIn');if(tabs&&!tabs.querySelector('.xm-tab'))tabs.insertAdjacentHTML('afterbegin','<button class="tab xm-tab" data-xgo="1">🎄 Christmas</button>');
     const ft=hb.querySelector('.foot');if(ft&&!ft.querySelector('.xm-foot'))ft.insertAdjacentHTML('afterbegin','<p class="xm-foot">Merry Christmas &amp; a prosperous New Year<span>圣诞快乐 · 新年快乐</span></p>');
-    const dn=$('#dnav');if(dn&&!dn.querySelector('.xm-tab'))dn.insertAdjacentHTML('afterbegin','<button class="tab dtab xm-tab" data-xgo="1">Christmas</button>');
+
   }
   const goX=()=>{const t=$('#sec-xmas');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})};
   window.addEventListener('DOMContentLoaded',()=>{const hb=$('#homeBody');if(!hb)return;

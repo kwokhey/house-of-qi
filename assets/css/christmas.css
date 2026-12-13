@@ -27,9 +27,12 @@ input,textarea{cursor:text}
   filter:drop-shadow(0 0 3px rgba(255,210,120,.55));animation:xmTwinkle 2.4s steps(2) infinite}
 @keyframes xmTwinkle{50%{filter:drop-shadow(0 0 6px rgba(255,210,120,.95)) brightness(1.15)}}
 .brand{position:relative}
-.brand::before{content:"";position:absolute;left:13px;top:-3px;width:30px;height:24px;z-index:2;pointer-events:none;transform:rotate(14deg);transform-origin:30% 90%;
+/* the Q wears a Santa hat instead of its crown: hide the crown (top 25.5% of the mark), hat sits on the Q */
+.brand .mark{-webkit-mask:var(--logo) center/contain no-repeat,linear-gradient(transparent 0 25.5%,#000 25.5%);-webkit-mask-composite:source-in;
+  mask:var(--logo) center/contain no-repeat,linear-gradient(transparent 0 25.5%,#000 25.5%);mask-composite:intersect}
+.brand::before{content:"";position:absolute;left:3px;top:calc(50% - 34px);width:34px;height:26.5px;z-index:2;pointer-events:none;transform:rotate(-6deg);transform-origin:40% 95%;
   background:url("/assets/img/santa-hat.svg") center/contain no-repeat;filter:drop-shadow(0 1px 1.5px rgba(80,20,20,.3))}
-@media (min-width:768px){.brand::before{left:15px;top:0;width:34px;height:27px}}
+@media (min-width:768px){.brand::before{left:3px;top:calc(50% - 37px);width:38px;height:29.5px}}
 
 /* ---- announcement bar: deep red with gold ---- */
 .ann-bar{background:linear-gradient(90deg,var(--xred-deep),var(--xred) 50%,var(--xred-deep));color:#F6E3B4;font-weight:500;letter-spacing:.1em}
@@ -48,7 +51,7 @@ input,textarea{cursor:text}
 
 /* ---- collection tab ---- */
 .xm-tab{color:var(--xred)!important;font-weight:600}
-@media (max-width:1099px){.dnav .xm-tab{display:none}}
+
 
 /* ---- Christmas section ---- */
 .xm-sec{position:relative;margin:26px 0 8px;padding:40px 0 34px;color:var(--ink);
