@@ -10,6 +10,7 @@
  * All checks run on the server, so a customer can't change what they pay.
  */
 import { db, hasDB, getSetting } from "./db.js";
+import { publicTheme } from "./season.js";
 
 const round2 = (n) => Math.round(n * 100 + 1e-9) / 100;
 const live = (r, now) => r.active && (!r.starts_at || now >= r.starts_at) && (!r.ends_at || now <= r.ends_at);
@@ -59,7 +60,8 @@ export async function shopPromo(env) {
   try { banner = JSON.parse((await getSetting(D, "banner")) || "null"); } catch {}
   const { results } = await D.prepare("SELECT active, starts_at, ends_at FROM coupons WHERE active = 1").all();
   const affs = await D.prepare("SELECT COUNT(*) AS n FROM affiliates WHERE active = 1").first().catch(() => ({ n: 0 }));
-  return { announce, banner, codes: results.some((r) => live(r, now)) || affs.n > 0 };
+  const theme = await publicTheme(D).catch(() => null);
+  return { announce, banner, theme, codes: results.some((r) => live(r, now)) || affs.n > 0 };
 }
 
 const MYR = (n) => "RM" + (Math.round(n * 100) / 100).toLocaleString("en-MY", { minimumFractionDigits: 0, maximumFractionDigits: 2 });

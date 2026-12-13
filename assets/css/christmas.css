@@ -27,8 +27,9 @@ input,textarea{cursor:text}
   filter:drop-shadow(0 0 3px rgba(255,210,120,.55));animation:xmTwinkle 2.4s steps(2) infinite}
 @keyframes xmTwinkle{50%{filter:drop-shadow(0 0 6px rgba(255,210,120,.95)) brightness(1.15)}}
 .brand{position:relative}
-.brand::before{content:"";position:absolute;left:7px;top:-9px;width:30px;height:24px;z-index:2;pointer-events:none;transform:rotate(-14deg);
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M4 25C7 12 15 4 26 5c5 .5 8 5 9 11-3-3-6-4-8-3 0 4-1 8-3 12z' fill='%239B2335'/%3E%3Cpath d='M26 5c5 .5 8 5 9 11' stroke='%236E1524' stroke-width='1.2' fill='none'/%3E%3Crect x='1' y='23' width='26' height='7' rx='3.5' fill='%23FFFDF9' stroke='%23E7D9CC'/%3E%3Ccircle cx='35' cy='17' r='4' fill='%23FFFDF9' stroke='%23E7D9CC'/%3E%3C/svg%3E") center/contain no-repeat}
+.brand::before{content:"";position:absolute;left:13px;top:-3px;width:30px;height:24px;z-index:2;pointer-events:none;transform:rotate(14deg);transform-origin:30% 90%;
+  background:url("/assets/img/santa-hat.svg") center/contain no-repeat;filter:drop-shadow(0 1px 1.5px rgba(80,20,20,.3))}
+@media (min-width:768px){.brand::before{left:15px;top:0;width:34px;height:27px}}
 
 /* ---- announcement bar: deep red with gold ---- */
 .ann-bar{background:linear-gradient(90deg,var(--xred-deep),var(--xred) 50%,var(--xred-deep));color:#F6E3B4;font-weight:500;letter-spacing:.1em}
@@ -103,3 +104,27 @@ input,textarea{cursor:text}
   .xm-grid{grid-template-columns:repeat(4,1fr)}
 }
 @media (prefers-reduced-motion:reduce){.topbar::after{animation:none}}
+
+/* ---- WhatsApp button: Santa hat + festive ring ---- */
+.wafab{overflow:visible;box-shadow:0 0 0 2px #B8283C,0 0 0 4.5px #F6E3B4,0 10px 26px rgba(110,21,36,.35)}
+.wafab::before{content:"";position:absolute;left:4px;top:-21px;width:46px;height:36px;z-index:2;pointer-events:none;transform:rotate(-16deg);
+  background:url("/assets/img/santa-hat.svg") center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(80,20,20,.3))}
+.wafab::after{content:"";position:absolute;left:-7px;bottom:2px;width:22px;height:17px;z-index:2;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath d='M13 12C9 4 3 5 1 7c3 0 3 3 2 5 3-1 6 0 10 0z' fill='%231F4D3A'/%3E%3Cpath d='M13 12c4-8 10-7 12-5-3 0-3 3-2 5-3-1-6 0-10 0z' fill='%232F6B4F'/%3E%3Ccircle cx='11' cy='14' r='2.6' fill='%23B8283C'/%3E%3Ccircle cx='15.4' cy='14.6' r='2.6' fill='%239B2335'/%3E%3Ccircle cx='13.2' cy='11' r='2.4' fill='%23C93246'/%3E%3C/svg%3E") center/contain no-repeat}
+.wa-badge{box-shadow:0 0 0 2.5px #F6E3B4}
+
+/* ---- Tea & Qi event ---- */
+.xm-event{margin:26px 0 0}
+.xm-ev-in{display:grid;gap:18px;align-items:center;padding:16px;border-radius:20px;background:linear-gradient(160deg,#FBEFEA,#F3DED4);box-shadow:0 0 0 1px rgba(155,35,53,.14),0 18px 40px -24px rgba(110,21,36,.5)}
+.xm-ev-img{display:block;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px -14px rgba(80,20,20,.5)}
+.xm-ev-img img{width:100%;height:auto}
+.xm-ev-txt{text-align:center;display:flex;flex-direction:column;align-items:center;padding:4px 6px 8px}
+.xm-ev-txt h3{font-size:clamp(40px,11vw,60px);margin:8px 0 2px;color:#8C6634}
+.xm-ev-txt h3 em{color:var(--xred)}
+.xm-ev-sub{font-family:var(--f-display);font-style:italic;font-size:18px;color:var(--xred-deep);margin:0 0 12px}
+.xm-ev-facts{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--ink)}
+.xm-ev-txt>p:not(.xm-ev-sub){font-size:14px;line-height:1.6;color:var(--ink-2);max-width:380px;margin:0 0 18px}
+.xm-ev-btn{display:inline-flex;align-items:center;height:48px;padding:0 30px;border-radius:26px;background:var(--xred);color:#FFF6EA;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;box-shadow:0 0 0 2px #F6E3B4,0 0 0 3.5px var(--xred),0 10px 24px -10px rgba(110,21,36,.6);transition:background-color .25s,transform .2s}
+.xm-ev-btn:hover{background:var(--xred-deep)}
+.xm-ev-btn:active{transform:scale(.97)}
+@media (min-width:768px){.xm-ev-in{grid-template-columns:minmax(0,420px) 1fr;padding:24px;gap:36px}}

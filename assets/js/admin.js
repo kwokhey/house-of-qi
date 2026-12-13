@@ -57,8 +57,10 @@ function waLink(o) {
 
 function card(o) {
   const items = o.items.map((it) => {
-    const opts = (it.options || "").replace(/^\d+× [^·]*·?\s*/, "");
-    return `<li><span>${it.qty}× ${esc(it.name)}${it.id ? ` <b class="iid">${esc(it.id)}</b>` : ""}${opts ? `<small>${esc(opts)}</small>` : ""}</span><span>${RM(it.amount)}</span></li>`;
+    let opts = (it.options || "").replace(/^\d+× [^·]*·?\s*/, "");
+    if (it.sale) opts = opts.split(" · ").filter((x) => !/% off \(was RM/.test(x)).join(" · ");
+    const sale = it.sale ? `<small class="sale-l">${esc(it.sale.name)} −${it.sale.percent}% · was ${RM(it.list)} · saved ${RM(it.saleOff)}</small>` : "";
+    return `<li><span>${it.qty}× ${esc(it.name)}${it.id ? ` <b class="iid">${esc(it.id)}</b>` : ""}${opts ? `<small>${esc(opts)}</small>` : ""}${sale}</span><span>${it.sale ? `<s class="was">${RM(it.list)}</s> ` : ""}${RM(it.amount)}</span></li>`;
   }).join("");
   const wa = waLink(o);
   let act = "";
@@ -92,6 +94,7 @@ function card(o) {
     <ul>${items}</ul>
     ${po}
     ${o.notes ? `<div class="note">Additional request: ${esc(o.notes)}</div>` : ""}
+    ${o.saleOff ? `<div class="note promo sale">${esc(o.saleName || "Sale")} · original ${RM(o.listSubtotal)} · discount −${RM(o.saleOff)} · after sale ${RM(o.subtotal)}</div>` : ""}
     ${o.coupon ? `<div class="note promo">Code <b>${esc(o.coupon)}</b>${o.discount ? ` · −${RM(o.discount)}` : " · free delivery"}</div>` : ""}
     ${regionWarn(o)}<div class="deliv"><span><b>${esc(o.delivery || (o.pickup ? "Self pick-up" : "Delivery"))}</b></span><span class="tot">${RM(o.total)}</span>
       ${o.address.length ? `<span class="addr">${o.address.map(esc).join("<br>")}</span><button class="link" data-copy="${esc([o.name, ...o.address, o.phone].join("\n"))}">Copy address</button>` : ""}</div>

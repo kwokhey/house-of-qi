@@ -7,6 +7,5 @@ Disallow: /a/
 Disallow: /track
 Disallow: /tags.html
 Disallow: /invoice
-Disallow: /christmas
 
 Sitemap: https://houseofqi.shop/sitemap.xml

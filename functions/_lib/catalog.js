@@ -168,7 +168,7 @@ export async function buildCatalog(env, origin, { includeHidden = false } = {}) 
   }).filter((c) => c.ids.length);
   const { samplePhotos, _samplePhotosNote, ...pub } = settings;
   pub.shipping = await liveShipping(D, settings.shipping);
-  return { ...pub, faqs: faqs(settings), banner: bannerOf(settings, promo.banner), products, hero: heroCfg, spotlight: null, source: "inventory", announce: promo.announce || null, codes: !!promo.codes, colours, curated: collections, preSeason };
+  return { ...pub, faqs: faqs(settings), banner: bannerOf(settings, promo.banner), products, hero: heroCfg, spotlight: null, source: "inventory", announce: promo.announce || null, theme: promo.theme || null, codes: !!promo.codes, colours, curated: collections, preSeason };
 }
 
 function safeArr(s) { try { const a = JSON.parse(s || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } }

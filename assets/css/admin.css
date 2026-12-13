@@ -328,3 +328,6 @@ a.link{text-decoration:none;display:inline-block}
 .pill.rf{background:#e9e2dc;color:#7a6a5e}.sent.refunded{color:#7a6a5e}
 .iid{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:6px;background:#efe3d6;color:#5a4636;font:600 13px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.02em;vertical-align:1px}
 .po-st .exp{color:#b0412e;font-weight:600}
+.oc li .sale-l{display:block;color:#9B2335;font-weight:500}
+.oc li s.was{color:var(--ink-3);font-size:.9em}
+.note.promo.sale{background:#F8E4E4;color:#7A1C2A}

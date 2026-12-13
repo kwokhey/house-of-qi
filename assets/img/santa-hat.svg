@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 56">
+  <defs>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0434F"/>
+      <stop offset=".45" stop-color="#D0202E"/>
+      <stop offset="1" stop-color="#8E0F1C"/>
+    </linearGradient>
+    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5E0812" stop-opacity="0"/>
+      <stop offset="1" stop-color="#5E0812" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="w" cx=".38" cy=".32" r=".75">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".6" stop-color="#F7F2EC"/>
+      <stop offset="1" stop-color="#DCD2C8"/>
+    </radialGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".55" stop-color="#F6F0EA"/>
+      <stop offset="1" stop-color="#D9CEC3"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation=".7"/></filter>
+  </defs>
+  <!-- hat body, leaning right with the tip folding down -->
+  <path d="M8 42C9 25 20 10 37 8.5C50 7.5 59 14 62 27C63 31 63 35 62 38C59 32 55 28.5 50 27.5C52 33 52.5 38 51.5 42Z" fill="url(#r)"/>
+  <path d="M50 27.5C55 28.5 59 32 62 38C62.5 33 61 27 57.5 22C55 25.5 52.5 27 50 27.5Z" fill="#7A0C18" opacity=".55"/>
+  <path d="M8 42C10 33 15 25 22 19C19 27 18 35 19 42Z" fill="#FF7A82" opacity=".25"/>
+  <path d="M8 42C9 25 20 10 37 8.5C50 7.5 59 14 62 27C63 31 63 35 62 38C59 32 55 28.5 50 27.5C52 33 52.5 38 51.5 42Z" fill="url(#sh)"/>
+  <!-- fluffy pom-pom -->
+  <g fill="url(#w)" filter="url(#soft)">
+    <circle cx="62" cy="41.5" r="7.2"/>
+    <circle cx="57.2" cy="40" r="3.2"/><circle cx="66.8" cy="40" r="3.2"/><circle cx="62" cy="35.4" r="3.2"/><circle cx="62" cy="47.6" r="3"/>
+    <circle cx="58.2" cy="45.6" r="2.8"/><circle cx="65.8" cy="45.6" r="2.8"/><circle cx="58.4" cy="36.6" r="2.6"/><circle cx="65.6" cy="36.6" r="2.6"/>
+  </g>
+  <!-- fluffy brim -->
+  <rect x="3" y="39.5" width="52" height="11.5" rx="5.8" fill="url(#b)"/>
+  <g fill="url(#w)" filter="url(#soft)">
+    <circle cx="6" cy="45" r="4.8"/><circle cx="12" cy="43.4" r="4.4"/><circle cx="18" cy="44.6" r="4.6"/><circle cx="24" cy="43.2" r="4.4"/>
+    <circle cx="30" cy="44.8" r="4.6"/><circle cx="36" cy="43.4" r="4.4"/><circle cx="42" cy="44.6" r="4.6"/><circle cx="48" cy="43.2" r="4.4"/><circle cx="52.4" cy="45.2" r="4.2"/>
+    <circle cx="9" cy="48.6" r="3.4"/><circle cx="21" cy="49" r="3.4"/><circle cx="33" cy="48.8" r="3.4"/><circle cx="45" cy="49" r="3.4"/>
+  </g>
+  <path d="M5 50.5C20 53 38 53 53 50" stroke="#CDBFB2" stroke-width="1.2" fill="none" opacity=".6"/>
+</svg>

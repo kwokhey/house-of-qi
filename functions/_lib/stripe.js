@@ -65,7 +65,16 @@ export function toOrder(s, { full = false } = {}) {
     id: String(sm[`s${i + 1}`] || "").split(":")[0] || sm[`p${i + 1}`] || "", // the piece's item ID (for packing)
     qty: li.quantity,
     amount: (li.amount_subtotal ?? li.amount_total) / 100,
-  }));
+  })).map((it) => {
+    // a sale price: "Christmas Sale 10% off (was RM48)" in the item's options → original price and the saving
+    const m = /(?:^|· )([^·]*?)\s*(\d+(?:\.\d+)?)% off \(was RM([\d,.]+)\)/.exec(it.options || "");
+    if (!m || sm.preorder === "1") return it;
+    const was = Number(m[3].replace(/,/g, "")) || 0, list = Math.round(was * it.qty * 100) / 100;
+    if (!(list > it.amount)) return it;
+    return { ...it, sale: { name: (m[1] || "Sale").trim() || "Sale", percent: Number(m[2]), was }, list, saleOff: Math.round((list - it.amount) * 100) / 100 };
+  });
+  const saleOff = Math.round(items.reduce((t, it) => t + (it.saleOff || 0), 0) * 100) / 100;
+  const saleNames = [...new Set(items.filter((it) => it.sale).map((it) => `${it.sale.name} ${it.sale.percent}%`))];
   const order = {
     orderNo: sm.order_no || s.client_reference_id || "",
     created: s.created * 1000,
@@ -74,6 +83,9 @@ export function toOrder(s, { full = false } = {}) {
     delivery: sm.delivery || "",
     items,
     subtotal: (s.amount_subtotal || 0) / 100,
+    saleOff, // total saved by sale prices (already taken off the subtotal)
+    listSubtotal: Math.round(((s.amount_subtotal || 0) / 100 + saleOff) * 100) / 100,
+    saleName: saleNames.join(", "),
     shipping: (s.total_details?.amount_shipping || 0) / 100,
     discount: (s.total_details?.amount_discount || 0) / 100,
     coupon: sm.coupon || "",

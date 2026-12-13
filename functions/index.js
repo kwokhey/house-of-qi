@@ -3,6 +3,7 @@
  * with its price, and answers to common questions) and structured data, so search
  * engines and AI assistants can read it without running the shop script.
  */
+import { themeTags } from "./_lib/season.js";
 import { buildCatalog } from "./_lib/catalog.js";
 import { SITE, BRAND, esc, RM, abs, ld, faqs, orgLd, faqLd, grouped, setHead, ssr, putSsr } from "./_lib/seo.js";
 
@@ -33,5 +34,6 @@ export async function onRequestGet({ request, env }) {
       <section><h2>Frequently asked questions</h2>${Q.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}</section>
       <p><a href="/crystals">Crystal meanings A–Z</a> · <a href="/bracelets">Bracelets</a> · <a href="/pendants">Pendants</a> · <a href="/rings">Rings</a> · <a href="/policies">Shipping, returns &amp; crystal care</a></p>`));
   }
+  html = themeTags(html, cat && cat.theme);
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" } });
 }

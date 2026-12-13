@@ -29,7 +29,7 @@ export function orderEmail(s, { images = [], site = SITE } = {}) {
   const when = new Date(o.created).toLocaleString("en-MY", { timeZone: "Asia/Kuala_Lumpur", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
   const items = o.items.map((it, i) => {
     const opt = (it.options || "").split(" · ").slice(1).filter((x) => !/^Note:/.test(x)).join(" · ");
-    return { name: it.name, id: it.id || "", qty: it.qty, amount: it.amount, opt, img: images[i] || `${site}/assets/img/logo-mark.png` };
+    return { name: it.name, id: it.id || "", qty: it.qty, amount: it.amount, sale: it.sale, list: it.list, saleOff: it.saleOff, opt: it.sale ? opt.split(" · ").filter((x) => !/% off \(was RM/.test(x)).join(" · ") : opt, img: images[i] || `${site}/assets/img/logo-mark.png` };
   });
   const wa = o.phone ? `https://wa.me/${o.phone.replace(/\D/g, "")}` : "";
   const how = o.pickup ? "Self pick-up" : `Delivery · ${o.delivery || "Malaysia"}`;
@@ -45,11 +45,12 @@ export function orderEmail(s, { images = [], site = SITE } = {}) {
         ${it.opt ? `<div style="font-size:13px;color:${C.ink2};margin-top:3px">${esc(it.opt)}</div>` : ""}
         <div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:${C.gold};margin-top:6px">Qty ${esc(it.qty)}</div>
       </td>
-      <td align="right" style="padding:14px 0;border-bottom:1px solid ${C.line};vertical-align:top;font-family:${SANS};font-size:15px;color:${C.ink};white-space:nowrap">${rm(it.amount)}</td>
+      <td align="right" style="padding:14px 0;border-bottom:1px solid ${C.line};vertical-align:top;font-family:${SANS};font-size:15px;color:${C.ink};white-space:nowrap">${it.sale ? `<div style="font-size:13px;color:${C.ink2};text-decoration:line-through">${rm(it.list)}</div>` : ""}${rm(it.amount)}${it.sale ? `<div style="font-size:12px;color:#9B2335;margin-top:2px">${esc(it.sale.name)} −${it.sale.percent}%<br>−${rm(it.saleOff)}</div>` : ""}</td>
     </tr>`).join("");
 
   const sumRow = (k, v, strong) => `<tr><td style="padding:4px 0;font-family:${SANS};font-size:${strong ? 16 : 14}px;color:${strong ? C.ink : C.ink2};${strong ? "font-weight:600;" : ""}">${esc(k)}</td><td align="right" style="padding:4px 0;font-family:${SANS};font-size:${strong ? 16 : 14}px;color:${C.ink};${strong ? "font-weight:600;" : ""}">${v}</td></tr>`;
   const sums = [
+    ...(o.saleOff ? [sumRow("Original price", rm(o.listSubtotal)), sumRow(`${o.saleName || "Sale"} discount`, "−" + rm(o.saleOff))] : []),
     sumRow("Subtotal", rm(o.subtotal)),
     o.discount ? sumRow(`Discount${o.coupon ? ` · ${o.coupon}` : ""}`, "−" + rm(o.discount)) : "",
     o.preorder ? sumRow(o.pickup ? "Self pick-up" : `Delivery · ${o.delivery}`, o.balanceShip ? "paid with the balance" : "Free") : sumRow(o.pickup ? "Self pick-up" : `Delivery · ${o.delivery}`, o.shipping ? rm(o.shipping) : "Free"),
@@ -117,7 +118,8 @@ export function orderEmail(s, { images = [], site = SITE } = {}) {
 </td></tr></table>
 </body></html>`;
   const text = [`House of Qi · New order ${o.orderNo} · ${rm(o.total)}`, `Paid ${when} · ${how}`, "",
-    ...items.map((it) => `${it.qty} × ${it.name}${it.opt ? ` (${it.opt})` : ""}  ${rm(it.amount)}`), "",
+    ...items.map((it) => `${it.qty} × ${it.name}${it.opt ? ` (${it.opt})` : ""}  ${it.sale ? `${rm(it.list)} - ${it.sale.name} ${it.sale.percent}% (-${rm(it.saleOff)}) = ` : ""}${rm(it.amount)}`), "",
+    ...(o.saleOff ? [`Original price ${rm(o.listSubtotal)}`, `${o.saleName || "Sale"} discount -${rm(o.saleOff)}`] : []),
     `Subtotal ${rm(o.subtotal)}`, ...(o.discount ? [`Discount${o.coupon ? ` (${o.coupon})` : ""} -${rm(o.discount)}`] : []), `${o.pickup ? "Self pick-up" : `Delivery (${o.delivery})`} ${rm(o.shipping)}`, `${o.preorder ? "Deposit paid (50%)" : "Total paid"} ${rm(o.total)}`, ...(o.preorder ? [`Balance when ready ${rm(o.balance)}`] : []), "",
     ...(o.notes ? [`Additional request: ${o.notes}`, ""] : []),
     `Customer: ${o.name} · ${o.phone} · ${o.email}`, o.pickup ? "Self pick-up" : `Deliver to: ${o.address.join(", ")}`, "", `Orders: ${site}/admin`].join("\n");
@@ -134,7 +136,7 @@ export function customerEmail(s, { images = [], site = SITE } = {}) {
   const when = new Date(o.created).toLocaleString("en-MY", { timeZone: "Asia/Kuala_Lumpur", day: "numeric", month: "long", year: "numeric" });
   const items = o.items.map((it, i) => {
     const opt = (it.options || "").split(" · ").slice(1).filter((x) => !/^Note:/.test(x)).join(" · ");
-    return { name: it.name, qty: it.qty, amount: it.amount, opt, img: images[i] || `${site}/assets/img/logo-mark.png` };
+    return { name: it.name, qty: it.qty, amount: it.amount, sale: it.sale, list: it.list, saleOff: it.saleOff, opt: it.sale ? opt.split(" · ").filter((x) => !/% off \(was RM/.test(x)).join(" · ") : opt, img: images[i] || `${site}/assets/img/logo-mark.png` };
   });
   const how = o.pickup ? "Self pick-up" : `Delivery · ${o.delivery || "Malaysia"}`;
   const next = o.preorder
@@ -152,10 +154,11 @@ export function customerEmail(s, { images = [], site = SITE } = {}) {
         ${it.opt ? `<div style="font-size:13px;color:${C.ink2};margin-top:3px">${esc(it.opt)}</div>` : ""}
         <div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:${C.gold};margin-top:6px">Qty ${esc(it.qty)}</div>
       </td>
-      <td align="right" style="padding:14px 0;border-bottom:1px solid ${C.line};vertical-align:top;font-family:${SANS};font-size:15px;color:${C.ink};white-space:nowrap">${rm(it.amount)}</td>
+      <td align="right" style="padding:14px 0;border-bottom:1px solid ${C.line};vertical-align:top;font-family:${SANS};font-size:15px;color:${C.ink};white-space:nowrap">${it.sale ? `<div style="font-size:13px;color:${C.ink2};text-decoration:line-through">${rm(it.list)}</div>` : ""}${rm(it.amount)}${it.sale ? `<div style="font-size:12px;color:#9B2335;margin-top:2px">${esc(it.sale.name)} −${it.sale.percent}%<br>−${rm(it.saleOff)}</div>` : ""}</td>
     </tr>`).join("");
   const sumRow = (k, v, strong) => `<tr><td style="padding:4px 0;font-family:${SANS};font-size:${strong ? 16 : 14}px;color:${strong ? C.ink : C.ink2};${strong ? "font-weight:600;" : ""}">${esc(k)}</td><td align="right" style="padding:4px 0;font-family:${SANS};font-size:${strong ? 16 : 14}px;color:${C.ink};${strong ? "font-weight:600;" : ""}">${v}</td></tr>`;
   const sums = [
+    ...(o.saleOff ? [sumRow("Original price", rm(o.listSubtotal)), sumRow(`${o.saleName || "Sale"} discount`, "−" + rm(o.saleOff))] : []),
     sumRow("Subtotal", rm(o.subtotal)),
     o.discount ? sumRow(`Discount${o.coupon ? ` · ${o.coupon}` : ""}`, "−" + rm(o.discount)) : "",
     o.preorder ? sumRow(o.pickup ? "Self pick-up" : `Delivery · ${o.delivery}`, o.balanceShip ? "paid with the balance" : "Free") : sumRow(o.pickup ? "Self pick-up" : `Delivery · ${o.delivery}`, o.shipping ? rm(o.shipping) : "Free"),
@@ -232,7 +235,8 @@ export function customerEmail(s, { images = [], site = SITE } = {}) {
 </td></tr></table>
 </body></html>`;
   const text = [`Thank you, ${first}!`, `Your House of Qi order ${o.orderNo} is confirmed (${rm(o.total)} paid, ${when}).`, "",
-    ...items.map((it) => `${it.qty} × ${it.name}${it.opt ? ` (${it.opt})` : ""}  ${rm(it.amount)}`), "",
+    ...items.map((it) => `${it.qty} × ${it.name}${it.opt ? ` (${it.opt})` : ""}  ${it.sale ? `${rm(it.list)} - ${it.sale.name} ${it.sale.percent}% (-${rm(it.saleOff)}) = ` : ""}${rm(it.amount)}`), "",
+    ...(o.saleOff ? [`Original price ${rm(o.listSubtotal)}`, `${o.saleName || "Sale"} discount -${rm(o.saleOff)}`] : []),
     `Subtotal ${rm(o.subtotal)}`, ...(o.discount ? [`Discount${o.coupon ? ` (${o.coupon})` : ""} -${rm(o.discount)}`] : []), `${o.pickup ? "Self pick-up" : `Delivery (${o.delivery})`} ${o.preorder && o.balanceShip ? "paid with the balance" : o.shipping ? rm(o.shipping) : "Free"}`, `${o.preorder ? "Deposit paid (50%)" : "Total paid"} ${rm(o.total)}`, ...(o.preorder ? [`Balance when ready ${rm(o.balance)}`] : []), "",
     o.pickup ? "Self pick-up: we'll WhatsApp you to arrange a time." : `Delivering to: ${[o.name, ...o.address].filter(Boolean).join(", ")}`, "", next, "",
     `WhatsApp us: https://wa.me/${WA}`, "With love, the House of Qi family", site].join("\n");

@@ -115,13 +115,16 @@ async function stripeCoupon(env, promo, cur) {
   throw new Error(e?.error?.message || `stripe ${res.status}`);
 }
 
+/** e.g. "Christmas Sale 10% off (was RM48)": read back by toOrder() so receipts and reports show the original price and the saving */
+const saleText = (p) => `${String(p.sale.name || "Sale").replace(/[()·]/g, " ").trim()} ${p.sale.percent}% off (was RM${p.was})`;
+
 function buildSessionParams(catalog, order, origin, orderNo) {
   const p = new URLSearchParams();
   const cur = catalog.currency || "myr";
 
   order.lines.forEach((l, i) => {
     const k = `line_items[${i}]`;
-    const desc = [l.product.sizeOpts ? "" : l.product.details || "", ...l.chosen, l.note ? `Note: ${l.note}` : ""].filter(Boolean).join(" · ");
+    const desc = [!order.preorder && l.product.sale ? `${saleText(l.product)} · you save RM${((l.product.was - l.product.price) * l.qty).toFixed(2)}` : "", l.product.sizeOpts ? "" : l.product.details || "", ...l.chosen, l.note ? `Note: ${l.note}` : ""].filter(Boolean).join(" · ");
     p.append(`${k}[quantity]`, String(l.qty));
     p.append(`${k}[price_data][currency]`, cur);
     p.append(`${k}[price_data][unit_amount]`, String(Math.round(l.unit * 100)));
@@ -159,7 +162,7 @@ function buildSessionParams(catalog, order, origin, orderNo) {
   const factor = order.promo?.discount ? 1 - order.promo.discount / order.subtotal : 1;
   // Each item's options, so the order page shows bead size, wrist size, add-ons
   order.lines.forEach((l, i) => {
-    const desc = [`${l.qty}× ${l.product.name}`, l.product.sizeOpts ? "" : l.product.details || "", ...l.chosen, l.product.sale ? `Sale ${l.product.sale.percent}% off (was RM${l.product.was})` : "", l.note ? `Note: ${l.note}` : ""].filter(Boolean).join(" · ");
+    const desc = [`${l.qty}× ${l.product.name}`, l.product.sizeOpts ? "" : l.product.details || "", ...l.chosen, l.product.sale ? saleText(l.product) : "", l.note ? `Note: ${l.note}` : ""].filter(Boolean).join(" · ");
     meta[`i${i + 1}`] = desc.slice(0, 500);
     if (order.preorder) meta[`p${i + 1}`] = l.product.id; // which piece (for the receipt photo); pre-orders don't touch stock
     if (!order.preorder) meta[`s${i + 1}`] = `${l.product.id}:${l.qty}:${Math.round(l.product.price * factor * 100) / 100}`; // used to deduct stock once paid (not for pre-orders)

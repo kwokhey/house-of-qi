@@ -3,6 +3,7 @@
  * Serves the normal shop page with the product's name, price and photo in the
  * link preview (WhatsApp, Instagram, Facebook), and opens that product.
  */
+import { themeTags } from "../_lib/season.js";
 import { buildCatalog } from "../_lib/catalog.js";
 import { db, hasDB } from "../_lib/db.js";
 import { SITE, BRAND, esc as e2, RM as rm, ld, productLd, productDesc, seoName, setHead, ssr, putSsr } from "../_lib/seo.js";
@@ -61,5 +62,6 @@ export async function onRequestGet({ request, env, params }) {
     html = html.replace("</head>", '<meta name="robots" content="noindex"></head>');
   }
   html = html.replace("</head>", `<script>window.OPEN_P=${JSON.stringify(id)}</script></head>`);
+  html = themeTags(html, cat && cat.theme);
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" } });
 }

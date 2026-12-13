@@ -15,6 +15,7 @@ import { db, hasDB, getSetting, setSetting } from "../../_lib/db.js";
 import { syncSales } from "../../_lib/inventory.js";
 import { cleanCode } from "../../_lib/promo.js";
 import { bannerPhotos } from "../../_lib/catalog.js";
+import { getTheme, setTheme, XMAS } from "../../_lib/season.js";
 import { photoStmt } from "../../_lib/photos.js";
 import { json } from "../../_lib/stripe.js";
 
@@ -70,7 +71,8 @@ export async function onRequestGet({ request, env }) {
     }
     sellers = { active: af.active || 0, total: af.total || 0, uses: rows.length, revenue: Math.round(rows.reduce((t, r) => t + (r.amount || 0), 0) * 100) / 100, given: Math.round(given * 100) / 100 };
   } catch (e) { console.error("seller stats", e.message); }
-  return json({ sellers, coupons, sales: sales.map(t), collections: collections.map(t), stones, items, announce, banner, sgCollect, preSeason, preItems, now: Date.now() });
+  const theme = await getTheme(D);
+  return json({ theme: { ...theme, xmas: XMAS }, sellers, coupons, sales: sales.map(t), collections: collections.map(t), stones, items, announce, banner, sgCollect, preSeason, preItems, now: Date.now() });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -219,6 +221,10 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true, sgCollect: a });
   }
 
+  if (b.type === "theme") {
+    const t = await setTheme(D, !!b.on);
+    return json({ ok: true, theme: t });
+  }
   if (b.type === "announce") {
     const a = { text: str(b.text, 140), link: str(b.link, 300), active: !!b.active && !!str(b.text), starts_at: dayStart(b.starts), ends_at: dayEnd(b.ends) };
     await setSetting(D, "announce", JSON.stringify(a));

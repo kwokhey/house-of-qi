@@ -73,7 +73,7 @@
       <div><span>Live sales</span><b>${liveSales}</b><small>${D.sales.length} in total</small></div>
       <div><span>Orders with a code</span><b>${uses}</b><small>${RM(rev)} in sales</small></div>
       <div><span>Discount given</span><b>${RM(given)}</b><small>through coupon and seller codes</small></div>`;
-    renderAnn(); renderBan(); renderSg(); renderPre();
+    renderTheme(); renderAnn(); renderBan(); renderSg(); renderPre();
     $("#mCodes").innerHTML = D.coupons.length ? D.coupons.map(codeRow).join("") : `<p class="m-empty">No codes yet. Try one like <b>WELCOME10</b> for 10% off a first order.</p>`;
     $("#mColls").innerHTML = (D.collections || []).length ? D.collections.map(collRow).join("") : `<p class="m-empty">No collections yet. They appear as picture tiles on the shop's home page.</p>`;
     $("#mSales").innerHTML = D.sales.length ? D.sales.map(saleRow).join("") : `<p class="m-empty">No sales yet. A sale lowers prices automatically between the dates you choose.</p>`;
@@ -128,6 +128,26 @@
       D.sgCollect = r.sgCollect; renderSg(); toast(r.sgCollect.on ? "Singapore self-collect is on" : "Singapore self-collect is off");
     } catch (x) { toast(x.message); }
   };
+
+  function renderTheme() {
+    const t = D.theme || { name: "" }, on = t.name === "christmas", x = t.xmas || { percent: 10, ids: [] };
+    const sale = D.sales.find((s) => s.id === t.saleId);
+    $("#mTheme").innerHTML = `
+      <div class="m-h"><h2>Seasonal theme</h2><em class="st ${on ? "live" : "off"}">${on ? "Christmas is on" : "Normal look"}</em></div>
+      <p class="m-lede">${on
+        ? `The shop shows the <b>Christmas look</b> (snow, Santa hat, Christmas collection, Tea &amp; Qi poster) and the <b>${esc(sale ? sale.name : x.saleName)}</b> gives ${sale ? +sale.percent : x.percent}% off the ${sale ? (sale.targets || []).length : x.ids.length} pieces in the Christmas collection only. When Christmas is over, press the button below: the normal look comes back and the Christmas Sale stops.`
+        : `The shop has its normal look. Turning Christmas on adds the festive look and a ${x.percent}% Christmas Sale on the Christmas collection only (${x.ids.length} pieces). You can change the pieces or percent later under Sales.`}</p>
+      <div class="ed-f"><button class="btn ${on ? "" : "gold "}sm" id="mThemeBtn" type="button">${on ? "Christmas is over · back to the normal shop" : "Turn on the Christmas look"}</button></div>`;
+    $("#mThemeBtn").onclick = async () => {
+      if (on && !confirm("Switch the shop back to the normal look and stop the Christmas Sale?")) return;
+      $("#mThemeBtn").disabled = true;
+      try {
+        await api("/api/admin/marketing", { method: "POST", body: JSON.stringify({ type: "theme", on: !on }) });
+        toast(on ? "Back to the normal shop. The Christmas Sale has stopped." : "Christmas look is on, with the Christmas Sale.");
+        load();
+      } catch (x) { toast(x.message); $("#mThemeBtn").disabled = false; }
+    };
+  }
 
   function renderAnn() {
     const a = D.announce || { text: "", link: "", active: false };

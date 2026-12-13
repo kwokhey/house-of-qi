@@ -330,6 +330,13 @@
         }
       };
     });
+    // a shop sale (e.g. Christmas Sale) covers this piece: start with the sale price, like the website
+    if (kind === "sale") (window.__shopCat = window.__shopCat || fetch("/api/catalog", { cache: "no-cache" }).then((r) => r.json()).catch(() => null)).then((c) => {
+      const p = c && (c.products || []).find((x) => x.id === i.id), pr = $("#mPrice");
+      if (!p || !p.sale || !pr || String(pr.value) !== String(i.price)) return;
+      pr.value = p.price;
+      pr.insertAdjacentHTML("afterend", `<small class="muted">${esc(p.sale.name)} ${p.sale.percent}% off: RM${(+i.price).toFixed(2)} → RM${(+p.price).toFixed(2)}. The invoice shows the original price and the discount.</small>`);
+    });
     $("#mQty").focus(); $("#mQty").select();
     $("#mGo").onclick = async () => {
       $("#mGo").disabled = true;
@@ -673,13 +680,16 @@
       const ws1 = wb.addWorksheet("Online", { views: [{ state: "frozen", ySplit: 1 }] });
       ws1.columns = [
         { header: "Date", width: 12 }, { header: "Order", width: 18 }, { header: "Type", width: 18 }, { header: "Customer", width: 22 }, { header: "Email", width: 26 },
-        { header: "Items", width: 46 }, { header: "Pieces", width: 8 }, { header: "Subtotal", width: 12 }, { header: "Discount", width: 11 }, { header: "Delivery", width: 11 },
+        { header: "Items", width: 46 }, { header: "Pieces", width: 8 }, { header: "Original price", width: 14 }, { header: "Sale discount", width: 13 }, { header: "Sale", width: 20 },
+        { header: "Subtotal (after sale)", width: 18 }, { header: "Code discount", width: 13 }, { header: "Delivery", width: 11 },
         { header: "Paid", width: 12 }, { header: "Refunded", width: 11 }, { header: "Net", width: 12 }, { header: "Code", width: 12 },
       ];
       head(ws1);
-      for (const o of data.online) ws1.addRow([day(o.date), o.orderNo, o.type, o.customer, o.email, o.items, o.pieces || "", o.subtotal, o.discount || "", o.delivery || "", o.total, o.refunded || "", Math.round((o.total - o.refunded) * 100) / 100, o.code || ""]);
-      const t1 = ws1.addRow(["Total", "", "", "", "", "", S.online.pieces, "", "", "", S.online.gross, S.online.refunded, S.online.net]); t1.font = { bold: true };
-      ["H", "I", "J", "K", "L", "M"].forEach((c) => (ws1.getColumn(c).numFmt = RMF));
+      for (const o of data.online) ws1.addRow([day(o.date), o.orderNo, o.type, o.customer, o.email, o.items, o.pieces || "", o.listSubtotal ?? o.subtotal, o.saleOff || "", o.saleName || "", o.subtotal, o.discount || "", o.delivery || "", o.total, o.refunded || "", Math.round((o.total - o.refunded) * 100) / 100, o.code || ""]);
+      const saleT = Math.round(data.online.reduce((t, o) => t + (o.saleOff || 0), 0) * 100) / 100, listT = Math.round(data.online.reduce((t, o) => t + (o.listSubtotal ?? o.subtotal ?? 0), 0) * 100) / 100;
+      const t1 = ws1.addRow(["Total", "", "", "", "", "", S.online.pieces, listT, saleT || "", "", "", "", "", S.online.gross, S.online.refunded, S.online.net]); t1.font = { bold: true };
+      ["H", "I", "K", "L", "M", "N", "O", "P"].forEach((c) => (ws1.getColumn(c).numFmt = RMF));
+      if (saleT) ws0.addRow([`Sale discounts given online (e.g. Christmas Sale): ${RM(saleT)}. See the Online sheet, columns "Original price" and "Sale discount".`]).font = { color: { argb: "FF9B2335" } };
 
       const ws2 = wb.addWorksheet("Offline", { views: [{ state: "frozen", ySplit: 1 }] });
       ws2.columns = [

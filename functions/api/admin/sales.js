@@ -63,6 +63,7 @@ export async function onRequestGet({ request, env }) {
             date: s.created * 1000, orderNo: o.orderNo, type: o.preorder ? "Pre-order deposit" : "Order", customer: o.name || "", email: o.email || "",
             items: o.items.map((it) => `${it.qty}× ${String(it.name).replace(/ · Pre-order 50% deposit$/, "")}`).join(", "),
             pieces: o.items.reduce((a, it) => a + (it.qty || 0), 0),
+            listSubtotal: r2(o.saleOff ? o.listSubtotal : o.subtotal), saleOff: r2(o.saleOff || 0), saleName: o.saleName || "",
             subtotal: r2(o.subtotal), discount: r2(o.discount), delivery: r2(o.shipping), total: r2(o.total), refunded: r2(refunded),
             code: o.coupon || "", delivery_to: o.delivery || "",
           });

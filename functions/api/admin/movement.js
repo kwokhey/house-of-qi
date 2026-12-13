@@ -9,6 +9,7 @@
  *   GET  /api/admin/movement?id=ITEM  → history for one item
  *   DELETE /api/admin/movement?mid=N  → undo an offline sale, restock or adjustment
  */
+import { liveSales, saleCovers } from "../../_lib/promo.js";
 import { isAdmin } from "../../_lib/auth.js";
 import { db, hasDB, itemName, itemDetails } from "../../_lib/db.js";
 import { creditSale } from "../../_lib/affiliates.js";
@@ -39,7 +40,12 @@ export async function onRequestPost({ request, env }) {
     const price = Number.isFinite(Number(b.price)) && b.price !== "" ? Number(b.price) : item.price;
     const aff = b.aff ? await D.prepare("SELECT * FROM affiliates WHERE id = ?").bind(Number(b.aff)).first() : null;
     if (b.aff && !aff) return json({ error: "That seller wasn't found. Please pick again." }, 400);
-    const discLabel = aff && aff.disc_pct > 0 ? `${aff.code} ${+aff.disc_pct}% off` : "Discount";
+    let discLabel = aff && aff.disc_pct > 0 ? `${aff.code} ${+aff.disc_pct}% off` : "Discount";
+    if (discLabel === "Discount" && price < item.price) {
+      // a shop sale running now (e.g. Christmas Sale) that covers this piece names the discount on the invoice
+      const s = (await liveSales(D)).filter((x) => saleCovers(x, { id: item.id, collection: item.collection, stone: item.stone, price: item.price })).sort((a, b) => b.percent - a.percent)[0];
+      if (s) discLabel = `${s.name} ${+s.percent}% off`;
+    }
     const res = await D.batch([
       D.prepare("INSERT INTO movements (item_id, kind, qty, unit_price, unit_cost, channel, note, created_at) VALUES (?, 'sale', ?, ?, ?, ?, ?, ?)").bind(item.id, -qty, price, item.cost, channel || "Offline", aff ? [note, `Sold by ${aff.name}`].filter(Boolean).join(" · ").slice(0, 200) : note, now),
       D.prepare("UPDATE items SET stock = stock - ?, updated_at = ? WHERE id = ?").bind(qty, now, item.id),
