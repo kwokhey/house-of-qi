@@ -135,7 +135,9 @@
     $("#mTheme").innerHTML = `
       <div class="m-h"><h2>Seasonal theme</h2><em class="st ${on ? "live" : "off"}">${on ? "Christmas is on" : "Normal look"}</em></div>
       <p class="m-lede">${on
-        ? `The shop shows the <b>Christmas look</b> (snow, Santa hat, Christmas collection, Tea &amp; Qi poster) and the <b>${esc(sale ? sale.name : x.saleName)}</b> gives ${sale ? +sale.percent : x.percent}% off the ${sale ? (sale.targets || []).length : x.ids.length} pieces in the Christmas collection only. When Christmas is over, press the button below: the normal look comes back and the Christmas Sale stops.`
+        ? `The shop shows the <b>Christmas look</b> (snow, Santa hat, Christmas collection, Tea &amp; Qi poster). ${sale && !sale.active
+            ? `The <b>${esc(sale.name)}</b> is <b>not on yet</b>, so the shop shows "${esc(sale.name)} · coming soon" and normal prices. To start it: under <b>Sales</b> below, edit <b>${esc(sale.name)}</b>, pick the pieces and the % off, and turn it on. The Christmas collection on the shop shows the same pieces as this sale.`
+            : `The <b>${esc(sale ? sale.name : x.saleName)}</b> gives ${sale ? +sale.percent : x.percent}% off the ${sale ? (sale.targets || []).length : x.ids.length} pieces in the Christmas collection only.`} When Christmas is over, press the button below: the normal look comes back and the Christmas Sale stops.`
         : `The shop has its normal look. Turning Christmas on adds the festive look and a ${x.percent}% Christmas Sale on the Christmas collection only (${x.ids.length} pieces). You can change the pieces or percent later under Sales.`}</p>
       <div class="ed-f"><button class="btn ${on ? "" : "gold "}sm" id="mThemeBtn" type="button">${on ? "Christmas is over · back to the normal shop" : "Turn on the Christmas look"}</button></div>`;
     $("#mThemeBtn").onclick = async () => {

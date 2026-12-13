@@ -23,7 +23,7 @@
     const r=await _f(u,o);
     if(typeof u==='string'&&/^\/api\/catalog/.test(u)&&r.ok){
       try{const d=await r.clone().json();const t=d.theme||{};
-        if(!d.announce&&t.ids&&t.ids.length)d.announce={text:`🎄 ${t.saleName||'Christmas Sale'} · ${t.percent||10}% off the Christmas Collection`};
+        if(!d.announce&&t.ids&&t.ids.length)d.announce={text:t.saleOn?`🎄 ${t.saleName||'Christmas Sale'} · ${t.percent||10}% off the Christmas Collection`:`🎄 ${t.saleName||'Christmas Sale'} · coming soon`};
         if(d.banner)d.banner={...d.banner,title:'A crystal Christmas|gifts that carry meaning',text:'Hand-picked natural crystals for the season. Red for love, green for growth, white for peace and gold for abundance.',cta:'Shop the Christmas collection'};
         return new Response(JSON.stringify(d),{status:200,headers:{'Content-Type':'application/json'}})
       }catch(e){return r}
@@ -54,7 +54,7 @@
       <div class="xm-head gx">
         <span class="xm-eye">${ORN}<span>${d?`${d} day${d===1?'':'s'} to Christmas`:'Merry Christmas'}</span>${ORN}</span>
         <h3 class="disp">The <em>Christmas</em> Collection</h3><span class="zh">圣诞系列</span>
-        <p>Hand-picked pieces in the colours of the season${t.percent?`, each <b>${t.percent}% off</b> in our ${esc(t.saleName||'Christmas Sale')}`:''}.</p>
+        <p>Hand-picked pieces in the colours of the season.</p>${t.saleOn?`<span class="xm-badge">${esc(t.saleName||'Christmas Sale')} · ${t.percent}% off</span>`:`<span class="xm-badge soon">${esc(t.saleName||'Christmas Sale')} · coming soon</span>`}
         ${used.length>1?`<div class="xm-chips" role="group" aria-label="Christmas colours"><button class="xm-chip on" data-xg="">All <small>${items.length}</small></button>${used.map(g=>`<button class="xm-chip" data-xg="${g.k}"><i class="xm-dot ${g.k}"></i>${g.name}</button>`).join('')}</div>`:''}
         <p class="xm-note" id="xmNote"></p>
       </div>
@@ -63,7 +63,11 @@
   function decorate(){
     const hb=$('#homeBody');if(!hb||typeof BY==='undefined'||!Object.keys(BY).length)return;
     const anchor=hb.querySelector('#ban')||hb.querySelector('.feature')||hb.querySelector('.strip');
-    if(!hb.querySelector('#sec-xmas')&&anchor)anchor.insertAdjacentHTML('afterend',eventSection()+(xmasSection()||'<i id="sec-xmas" hidden></i>'));
+    if(!hb.querySelector('#sec-xmas')&&anchor){
+      anchor.insertAdjacentHTML('afterend',eventSection());
+      const x=xmasSection()||'<i id="sec-xmas" hidden></i>', tb=hb.querySelector('.tabs');
+      if(tb)tb.insertAdjacentHTML('afterend',x);else(hb.querySelector('#sec-teaqi')||anchor).insertAdjacentHTML('afterend',x);
+    }
     const st=hb.querySelector('.strip');if(st&&!st.dataset.xm){st.dataset.xm=1;st.innerHTML='<span class="dia"></span><span>Season’s greetings from House of Qi</span><span class="dia"></span><span>Merry Christmas &amp; a joyful New Year</span>'}
     const tabs=$('#tabsIn');if(tabs&&!tabs.querySelector('.xm-tab'))tabs.insertAdjacentHTML('afterbegin','<button class="tab xm-tab" data-xgo="1">🎄 Christmas</button>');
     const ft=hb.querySelector('.foot');if(ft&&!ft.querySelector('.xm-foot'))ft.insertAdjacentHTML('afterbegin','<p class="xm-foot">Merry Christmas &amp; a prosperous New Year<span>圣诞快乐 · 新年快乐</span></p>');
