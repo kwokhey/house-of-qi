@@ -54,7 +54,7 @@ export async function setTheme(D, on) {
 export function themeTags(html, theme) {
   if (!theme || theme.name !== "christmas") return html;
   return html
-    .replace(/(<link rel="stylesheet" href="\/assets\/css\/shop\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="/assets/css/christmas.css?v=4">`)
+    .replace(/(<link rel="stylesheet" href="\/assets\/css\/shop\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="/assets/css/christmas.css?v=5">`)
     .replace(/<meta name="theme-color" content="[^"]*">/, '<meta name="theme-color" content="#9B2335">')
     .replace(/(<script src="\/assets\/js\/art\.js)/, `<script src="/assets/js/christmas.js?v=4"></script>\n$1`);
 }

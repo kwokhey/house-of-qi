@@ -30,9 +30,9 @@ input,textarea{cursor:text}
 /* the Q wears a Santa hat instead of its crown: hide the crown (top 25.5% of the mark), hat sits on the Q */
 .brand .mark{-webkit-mask:var(--logo) center/contain no-repeat,linear-gradient(transparent 0 25.5%,#000 25.5%);-webkit-mask-composite:source-in;
   mask:var(--logo) center/contain no-repeat,linear-gradient(transparent 0 25.5%,#000 25.5%);mask-composite:intersect}
-.brand::before{content:"";position:absolute;left:3px;top:calc(50% - 34px);width:34px;height:26.5px;z-index:2;pointer-events:none;transform:rotate(-6deg);transform-origin:40% 95%;
+.brand::before{content:"";position:absolute;left:2px;top:calc(50% - 34px);width:34px;height:26.5px;z-index:2;pointer-events:none;transform:none;transform-origin:40% 95%;
   background:url("/assets/img/santa-hat.svg") center/contain no-repeat;filter:drop-shadow(0 1px 1.5px rgba(80,20,20,.3))}
-@media (min-width:768px){.brand::before{left:3px;top:calc(50% - 37px);width:38px;height:29.5px}}
+@media (min-width:768px){.brand::before{left:2px;top:calc(50% - 37px);width:38px;height:29.5px}}
 
 /* ---- announcement bar: deep red with gold ---- */
 .ann-bar{background:linear-gradient(90deg,var(--xred-deep),var(--xred) 50%,var(--xred-deep));color:#F6E3B4;font-weight:500;letter-spacing:.1em}
