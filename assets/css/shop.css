@@ -1018,3 +1018,24 @@ body.vid-open{overflow:hidden}
 .rm-sub{display:block;flex-basis:100%;font-size:10.5px;letter-spacing:.04em;color:var(--ink-3);margin-top:1px}
 .fx-line{margin:4px 0 0;font-size:12px;color:var(--ink-3)}
 .fx-note{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--ink-3)}
+
+/* ---------- New Year Series (Pre-Order): wine-and-gold band with slow fireworks (assets/js/newyear.js) ---------- */
+.ny-sec{position:relative;isolation:isolate;padding-top:170px}
+.ny-sec>*:not(.ny-band){position:relative;z-index:1}
+.ny-band{position:absolute;left:0;right:0;top:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:radial-gradient(120% 140% at 50% 0%,#5A1522 0%,#3A0D17 45%,#1E0F10 100%)}
+.ny-band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#D9B87E 20%,#F2D49B 50%,#D9B87E 80%,transparent)}
+.ny-band canvas{position:absolute;inset:0;display:block}
+.ny-sec .sec-head h3{color:#F6E3B4}
+.ny-sec .sec-head .zh{color:#D9B87E}
+.ny-sec .sec-head .count{color:rgba(246,227,180,.75)}
+.ny-sec .sec-head::before{color:#F2D49B}
+.ny-sub{display:flex;align-items:center;gap:10px;margin:-4px 0 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#E9CB8B}
+.ny-sub i{width:4px;height:4px;border-radius:50%;background:#D9B87E}
+.ny-sec .ny-sub+*{margin-top:56px}
+@media (max-width:767px){
+  .ny-sec{padding-top:150px}
+  .ny-sec .sec-head{flex-wrap:wrap;row-gap:4px}
+  .ny-sec .sec-head h3{font-size:30px;line-height:1.05;flex-basis:100%}
+  .ny-sub{font-size:9.5px;letter-spacing:.16em;flex-wrap:wrap;row-gap:4px}
+}
