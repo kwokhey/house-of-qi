@@ -152,3 +152,8 @@ input,textarea{cursor:text}
 }
 
 #sec-xmas,#sec-teaqi{scroll-margin-top:calc(var(--top,60px) + 56px)}
+
+/* NEW tag as a little Christmas ribbon: red with gold trim and a snowflake */
+.new-tag{background:linear-gradient(180deg,#B3283C,#8E1A2C);color:#FFF4DC;box-shadow:inset 0 0 0 1px rgba(242,212,155,.75),0 4px 10px -4px rgba(110,21,36,.6);border-radius:3px;padding:5px 10px 5px 8px;display:inline-flex;align-items:center;gap:5px}
+.new-tag::before{content:"\2744";font-size:10px;letter-spacing:0;color:#F2D49B;line-height:1}
+.ri-img .new-tag::before{font-size:8px}

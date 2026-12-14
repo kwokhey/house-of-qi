@@ -84,6 +84,12 @@
   },
   "collections": [
     {
+      "id": "new",
+      "name": "New Arrivals",
+      "zh": "新品",
+      "layout": "grid"
+    },
+    {
       "id": "best",
       "name": "Bestsellers",
       "zh": "人气",
