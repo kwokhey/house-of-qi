@@ -105,6 +105,17 @@
       document.body.appendChild(s);setTimeout(()=>s.remove(),900)},{passive:true})}
 
 
+
+  /* ---- welcome intro (markup comes from the server so it shows before anything else); once per visit, tap to open sooner ---- */
+  (function intro(){
+    const el=document.getElementById('xmIntro');if(!el)return;
+    try{sessionStorage.setItem('hq_intro','1')}catch(e){}
+    let done=false;const end=()=>{if(done)return;done=true;document.documentElement.classList.remove('xm-intro-on');el.remove()};
+    el.addEventListener('click',()=>{if(!el.classList.contains('go')){el.classList.add('go');setTimeout(end,1200)}});
+    setTimeout(end,reduce()?1700:4000);
+    function reduce(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+  })();
+
   /* ---- Christmas music: tries to play at once; browsers that block sound start it on the first tap. Mute button bottom-left, choice remembered. ---- */
   function music(){
     const KEY='hq_music';let off=false;try{off=localStorage.getItem(KEY)==='off'}catch(e){}

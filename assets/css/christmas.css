@@ -169,3 +169,52 @@ input,textarea{cursor:text}
 #app:has(#sheet.open) .xm-music,#app:has(.screen.in:not(#home)) .xm-music{opacity:0;pointer-events:none}
 @media (min-width:1000px){.xm-music{left:max(32px,env(safe-area-inset-left,0px));bottom:32px;width:52px;height:52px}.cartbar.show~.xm-music{bottom:108px}}
 @media (prefers-reduced-motion:reduce){.xm-music.on svg path{animation:none}}
+
+/* ================= Christmas welcome: a gift that unwraps into the shop (once per visit) ================= */
+.xm-intro{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:auto;cursor:pointer;animation:xiGone .01s linear 3.9s forwards}
+.xm-intro .xi-l,.xm-intro .xi-r{position:absolute;top:0;bottom:0;width:50.5%;
+  background:radial-gradient(circle at 30% 20%,rgba(242,212,155,.10) 0 1.5px,transparent 2px) 0 0/34px 34px,radial-gradient(circle at 70% 70%,rgba(242,212,155,.08) 0 1px,transparent 1.5px) 0 0/22px 22px,radial-gradient(120% 90% at 50% 45%,#A8263A 0%,#7E1828 55%,#4E0E19 100%)}
+.xm-intro .xi-l{left:0;background-position:0 0,0 0,0 0;background-size:34px 34px,22px 22px,200% 100%;animation:xiOpenL 1.1s cubic-bezier(.7,0,.2,1) 2.55s forwards}
+.xm-intro .xi-r{right:0;background-size:34px 34px,22px 22px,200% 100%;background-position:0 0,0 0,100% 0;animation:xiOpenR 1.1s cubic-bezier(.7,0,.2,1) 2.55s forwards}
+/* gold ribbon across the gift */
+.xm-intro .xi-rv,.xm-intro .xi-rh{position:absolute;background:linear-gradient(90deg,#8C6634,#E9CB8B 35%,#FFF1C9 50%,#D9B87E 65%,#8C6634);box-shadow:0 0 18px rgba(242,212,155,.35)}
+.xm-intro .xi-rv{left:50%;top:0;bottom:0;width:14px;margin-left:-7px;transform-origin:50% 0;animation:xiRibV .7s ease-out .1s both,xiFade .35s ease 2.45s forwards}
+.xm-intro .xi-rh{top:50%;left:0;right:0;height:14px;margin-top:-7px;background:linear-gradient(180deg,#8C6634,#E9CB8B 35%,#FFF1C9 50%,#D9B87E 65%,#8C6634);transform-origin:0 50%;animation:xiRibH .7s ease-out .25s both,xiFade .35s ease 2.45s forwards}
+/* centre card */
+.xm-intro .xi-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 38px 26px;min-width:min(300px,80vw);text-align:center;
+  background:radial-gradient(110% 120% at 50% 0%,#FFFBF3,#F4E7D6);border-radius:18px;box-shadow:0 0 0 1.5px #D9B87E,0 0 0 6px rgba(255,248,236,.9),0 0 0 7.5px #B8283C,0 30px 60px -18px rgba(40,5,10,.65);
+  animation:xiCard .8s cubic-bezier(.2,.9,.25,1.15) .55s both,xiCardOut .55s ease-in 2.45s forwards}
+.xm-intro .xi-logo{position:relative;width:62px;height:80px;margin-top:10px}
+.xm-intro .xi-mark{position:absolute;inset:0;background:linear-gradient(120deg,#7E5A2A,#B48A52 45%,#D9B87E 60%,#8C6634);
+  -webkit-mask:url("/assets/img/logo-mark.png") center/contain no-repeat,linear-gradient(transparent 0 25.5%,#000 25.5%);-webkit-mask-composite:source-in;
+  mask:url("/assets/img/logo-mark.png") center/contain no-repeat,linear-gradient(transparent 0 25.5%,#000 25.5%);mask-composite:intersect}
+.xm-intro .xi-hat{position:absolute;left:3px;top:-22px;width:62px;height:48px;background:url("/assets/img/santa-hat.svg") center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(80,20,20,.3));transform-origin:40% 95%;animation:xiHat .7s cubic-bezier(.3,1.4,.5,1) 1.05s both}
+.xm-intro .xi-t{font-family:var(--f-display,'Cormorant Garamond',serif);font-style:italic;font-size:clamp(34px,9vw,46px);line-height:1;color:#9B2335;letter-spacing:.01em;animation:xiUp .7s ease 1.15s both}
+.xm-intro .xi-s{font:500 11px var(--f-body,sans-serif);letter-spacing:.32em;text-transform:uppercase;color:#8C6634;animation:xiUp .7s ease 1.4s both}
+.xm-intro .xi-line{width:64px;height:1px;background:linear-gradient(90deg,transparent,#B48A52,transparent);margin-top:4px;animation:xiUp .7s ease 1.55s both}
+.xm-intro .xi-tap{font:400 10.5px var(--f-body,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:#B9A48C;animation:xiUp .6s ease 1.8s both}
+/* snow */
+.xm-intro .xi-snow{position:absolute;inset:0;pointer-events:none;animation:xiFade .5s ease 2.6s forwards}
+.xm-intro .xi-snow b{position:absolute;top:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#FFF6E6;opacity:.85;box-shadow:0 0 6px rgba(255,246,230,.8);animation:xiSnow var(--t) linear var(--d) infinite}
+/* tapping opens it straight away */
+.xm-intro.go{animation:xiGone .01s linear 1.15s forwards}
+.xm-intro.go .xi-l{animation:xiOpenL2 1s cubic-bezier(.7,0,.2,1) .1s forwards}
+.xm-intro.go .xi-r{animation:xiOpenR2 1s cubic-bezier(.7,0,.2,1) .1s forwards}
+.xm-intro.go .xi-c{animation:xiCardOut2 .4s ease-in forwards}
+.xm-intro.go .xi-rv,.xm-intro.go .xi-rh,.xm-intro.go .xi-snow{animation:xiFade2 .3s ease forwards}
+@keyframes xiOpenL{to{transform:translateX(-102%)}} @keyframes xiOpenR{to{transform:translateX(102%)}}
+@keyframes xiOpenL2{to{transform:translateX(-102%)}} @keyframes xiOpenR2{to{transform:translateX(102%)}}
+@keyframes xiRibV{from{transform:scaleY(0)}} @keyframes xiRibH{from{transform:scaleX(0)}}
+@keyframes xiFade{to{opacity:0}} @keyframes xiFade2{to{opacity:0}}
+@keyframes xiCard{from{opacity:0;transform:translate(-50%,-50%) scale(.82)}}
+@keyframes xiCardOut{to{opacity:0;transform:translate(-50%,-50%) scale(1.08)}} @keyframes xiCardOut2{to{opacity:0;transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes xiHat{from{opacity:0;transform:translateY(-26px) rotate(-18deg)}}
+@keyframes xiUp{from{opacity:0;transform:translateY(8px)}}
+@keyframes xiSnow{to{transform:translate3d(calc(var(--s) * 4),110vh,0)}}
+@keyframes xiGone{to{visibility:hidden;pointer-events:none}}
+html.xm-intro-on,html.xm-intro-on body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){
+  .xm-intro{animation:xiGone .01s linear 1.6s forwards}
+  .xm-intro *{animation:none!important}
+  .xm-intro .xi-l,.xm-intro .xi-r,.xm-intro .xi-rv,.xm-intro .xi-rh,.xm-intro .xi-c,.xm-intro .xi-snow{animation:xiFade .5s ease 1.1s forwards!important}
+}
