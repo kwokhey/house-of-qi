@@ -12,7 +12,7 @@ async function loadCatalog(){
   SHIP=Object.fromEntries(Object.entries(d.shipping).map(([k,s])=>[k,{...s,sub:s.note,eta:s.days?`${s.days[0]}–${s.days[1]} working days`:s.pickup?'By appointment':'DHL'}]));
   TABS=d.collections.map(c=>[c.id,c.name,c.zh,c.layout]);
   INTENTS=Object.fromEntries(Object.entries(d.intentions).map(([k,v])=>[k,[v.name,v.colour]]));
-  CAT=d.products.map(p=>({...p,details:p.details||'',cat:p.collection,best:p.bestseller||0,sig:p.signature,nov:p.spotlight,desc:p.description||'',blurb:p.blurb||'',ints:p.intentions||[],grade:p.quality||'',meaning:p.meaning||'',zh:p.zh||'',stone:p.stone||'',
+  CAT=d.products.map(p=>({...p,details:p.details||'',cat:p.collection,also:p.alsoIn||'',best:p.bestseller||0,sig:p.signature,nov:p.spotlight,desc:p.description||'',blurb:p.blurb||'',ints:p.intentions||[],grade:p.quality||'',meaning:p.meaning||'',zh:p.zh||'',stone:p.stone||'',
     groups:(p.groups||[]).map(g=>({...g,def:g.default,opts:g.opts.map(o=>[o.id,o.label,o.price||0,o.note,o.short])}))}));
   BY=Object.fromEntries(CAT.map(m=>[m.id,m]));
   /* one card per stone + type: the sheet lets the customer choose the exact piece (size, tone…) */
@@ -97,7 +97,7 @@ const lead=(m,v='lead')=>`<button class="lead" data-open="${m.id}"${m.soldOut?' 
 const gcard=(m,v='tall')=>`<button class="gc" data-open="${m.id}"${m.soldOut?' data-out':''}${m.preorderClosed?' data-pc':''}><span class="gc-img"><img src="${img(m.id,v)}" alt="${m.name}" decoding="async"><span class="ri-add">${IC.plus}</span></span><span class="ri-name">${m.short||m.name}</span>${premTag(m)}${subLine(m)}<span>${priceHTML(m)}</span></button>`;
 const card=(m,label,v='tall')=>`<button class="pc" data-open="${m.id}"${m.soldOut?' data-out':''}${m.preorderClosed?' data-pc':''}><span class="pc-img"><img src="${img(m.id,v)}" alt="${m.name}" decoding="async">${label?`<span class="pc-rank">${label}</span>`:''}</span><span class="pc-name">${m.short||m.name}</span>${premTag(m)}${subLine(m)}<span>${priceHTML(m)}</span></button>`;
 function renderHome(){
-  const W=WIDE.matches,h=CFG.hero||{},feat=BY[h.product]||CAT[0],best=CAT.filter(m=>m.best).sort((a,b)=>a.best-b.best),nov=CAT.filter(m=>m.nov),of=c=>CAT.filter(m=>c==='preorder'?m.preorder:m.cat===c);
+  const W=WIDE.matches,h=CFG.hero||{},feat=BY[h.product]||CAT[0],best=CAT.filter(m=>m.best).sort((a,b)=>a.best-b.best),nov=CAT.filter(m=>m.nov),of=c=>CAT.filter(m=>c==='preorder'?m.preorder:m.cat===c||m.also===c);
   const head=(name,zh,n,unit='pieces')=>`<div class="sec-head"><h3 class="disp">${name}</h3>${zh?`<span class="zh">${esc(zh)}</span>`:''}<span class="count">${n} ${n===1?unit.replace(/s$/,''):unit}</span></div>`;
   const [t1,t2]=(h.title||feat.name).split('|');
   const usedInts=Object.entries(INTENTS).filter(([k])=>CAT.some(m=>m.ints.includes(k)));
@@ -165,7 +165,7 @@ function renderMega(){const m=$('#mega');if(!m)return;const cols=(CFG.curated||[
   m.innerHTML=`<div class="mg-in">${col('By colour',(CFG.colours||[]).map(c=>`<button data-act="colour" data-k="${c.id}"><i style="${colSw(c)}"></i>${esc(c.name)}<small>${c.n}</small></button>`).join(''))}
     ${col('By birthstone',(CFG.birthstones||[]).map((b,i)=>`<button data-act="birth" data-i="${i}"><img class="mg-bs" src="/assets/img/birth/${b.img}.webp" alt="" loading="lazy">${esc(b.m)}<em class="mg-gem">${esc(b.gem)}</em></button>`).join(''))}
     ${col('By intention',usedInts.map(([k,[n,c]])=>`<button data-act="intent" data-k="${k}"><i class="dot" style="background:${c}"></i>${esc(n)}</button>`).join(''))}
-    ${col('By category',TABS.filter(([id])=>SPY.includes(id)).map(([id,n])=>`<button data-act="tab" data-cat="${id}">${esc(n)}<small>${CAT.filter(x=>x.cat===id).length}</small></button>`).join(''))}
+    ${col('By category',TABS.filter(([id])=>SPY.includes(id)).map(([id,n])=>`<button data-act="tab" data-cat="${id}">${esc(n)}<small>${CAT.filter(x=>x.cat===id||x.also===id).length}</small></button>`).join(''))}
     ${col('Bracelets by bead size',sizes.length?`<div class="mg-sizes">${sizes.map(z=>`<button data-act="sizeGo" data-mm="${z}">${z} mm</button>`).join('')}</div>`:'')}</div>`}
 
 /* ---------- home page banner (photo + headline) ---------- */

@@ -127,6 +127,7 @@
         ${field("eSize", "Bead size (mm)", i.size_mm ?? "", 'inputmode="decimal" placeholder="e.g. 10"')}
         ${field("eVar", "Details", i.variant, 'placeholder="e.g. Bright blue, premium"')}
         ${selectF("eCol", "Shop section", COLLECTIONS, i.collection)}
+        ${selectF("eAlso", "Also show in (same piece, e.g. bracelet that is also a necklace)", [["", "No second section"], ...COLLECTIONS], i.also_in || "")}
         ${field("eCost", "Cost (RM per piece)", i.cost, 'inputmode="decimal"')}
         ${field("ePrice", "Selling price (RM)", i.price, 'inputmode="decimal" required')}
         ${isNew ? field("eQty", "Stock now", i.stock, 'inputmode="numeric"') : ""}
@@ -173,7 +174,7 @@
       e.preventDefault();
       const body = {
         id: $("#eId").value, oldId: isNew ? undefined : i.id, stone: $("#eStone").value, type: $("#eType").value, variant: $("#eVar").value, size_mm: $("#eSize").value,
-        collection: $("#eCol").value, cost: $("#eCost").value, price: $("#ePrice").value, supplier: $("#eSup").value, zh: $("#eZh").value, dims: $("#eDims").value, preorder: $("#ePre").checked, ring_adj: $("#eRing").checked, preorder_note: $("#ePreNote").value, preorder_sizes: $("#ePreSz").value,
+        collection: $("#eCol").value, also_in: $("#eAlso").value, cost: $("#eCost").value, price: $("#ePrice").value, supplier: $("#eSup").value, zh: $("#eZh").value, dims: $("#eDims").value, preorder: $("#ePre").checked, ring_adj: $("#eRing").checked, preorder_note: $("#ePreNote").value, preorder_sizes: $("#ePreSz").value,
         description: $("#eDesc").value, meaning: $("#eMean").value, colour: $("#eColour").value, published: $("#ePub").checked, featured: $("#eFeat").checked ? (i.featured || 1) : 0,
         intentions: (() => { try { return JSON.parse(i.intentions || "[]"); } catch { return []; } })(), isNew, stock: isNew ? $("#eQty").value : undefined,
       };

@@ -7,15 +7,15 @@ import { SITE, BRAND, COMPANY, esc, RM, abs, ld, faqLd } from "./seo.js";
 import { stoneInfo, stoneParagraph, slug, stoneKey, list } from "./stones.js";
 
 export const CATS = {
-  bracelets: { name: "Bracelets", title: "Natural Crystal Bracelets in Malaysia", match: (p) => p.collection === "bracelets" || /bracelet/i.test(p.name),
+  bracelets: { name: "Bracelets", title: "Natural Crystal Bracelets in Malaysia", match: (p) => p.collection === "bracelets" || p.alsoIn === "bracelets" || /bracelet/i.test(p.name),
     intro: "Natural crystal bead bracelets, strung on durable elastic and sorted by stone and bead size. Each bracelet is made with natural gemstones, cleansed before dispatch and delivered across Malaysia." },
-  pendants: { name: "Pendants", title: "Natural Crystal Pendants & Necklaces in Malaysia", match: (p) => p.collection === "pendants" || /pendant|necklace/i.test(p.name),
+  pendants: { name: "Pendants", title: "Natural Crystal Pendants & Necklaces in Malaysia", match: (p) => p.collection === "pendants" || p.alsoIn === "pendants" || /pendant|necklace/i.test(p.name),
     intro: "Natural crystal pendants and necklaces, each one chosen by hand for its colour and character, and delivered across Malaysia." },
-  rings: { name: "Rings", title: "Natural Crystal & Gemstone Rings in Malaysia", match: (p) => p.collection === "rings" || /\bring\b/i.test(p.name),
+  rings: { name: "Rings", title: "Natural Crystal & Gemstone Rings in Malaysia", match: (p) => p.collection === "rings" || p.alsoIn === "rings" || /\bring\b/i.test(p.name),
     intro: "Natural crystal and gemstone rings, chosen by hand and delivered across Malaysia." },
-  earrings: { name: "Earrings", title: "Natural Crystal & Gemstone Earrings in Malaysia", match: (p) => p.collection === "earrings" || /earring/i.test(p.name),
+  earrings: { name: "Earrings", title: "Natural Crystal & Gemstone Earrings in Malaysia", match: (p) => p.collection === "earrings" || p.alsoIn === "earrings" || /earring/i.test(p.name),
     intro: "Natural crystal and gemstone earrings, chosen by hand and delivered across Malaysia." },
-  decor: { name: "Home & Décor", title: "Crystal Spheres, Statues & Home Décor in Malaysia", match: (p) => p.collection === "decor",
+  decor: { name: "Home & Décor", title: "Crystal Spheres, Statues & Home Décor in Malaysia", match: (p) => p.collection === "decor" || p.alsoIn === "decor",
     intro: "Natural crystal spheres, carved statues and pieces for the home, each one chosen by hand and delivered across Malaysia." },
 };
 
