@@ -987,8 +987,9 @@ body.vid-open{overflow:hidden}
 
 /* ---------- New Arrivals tag (top-left of the photo) ---------- */
 .lead-img{position:relative}
-.new-tag{position:absolute;left:10px;top:10px;z-index:2;font:600 10px var(--f-body,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:#FFF8EE;background:var(--ink);padding:5px 10px 5px 11px;border-radius:2px;pointer-events:none}
-.ri-img .new-tag{left:6px;top:6px;font-size:8.5px;padding:4px 7px;letter-spacing:.14em}
+.new-tag{position:absolute;left:0;top:0;z-index:2;width:92px;height:92px;overflow:hidden;pointer-events:none}
+.new-tag>span{position:absolute;left:-34px;top:19px;width:136px;transform:rotate(-45deg);text-align:center;font:600 10px/1 var(--f-body,sans-serif);letter-spacing:.24em;text-transform:uppercase;color:#FFF8EE;background:var(--ink);padding:6px 0 6px .24em;box-shadow:0 3px 8px -3px rgba(0,0,0,.45)}
+.ri-img .new-tag{width:62px;height:62px}.ri-img .new-tag>span{left:-26px;top:11px;width:100px;font-size:7.5px;padding:4px 0 4px .2em}
 
 /* ---------- desktop menu: sits between the logo and the icons, never over the logo ---------- */
 @media (min-width:1000px){

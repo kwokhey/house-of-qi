@@ -92,7 +92,7 @@ const WIDE=matchMedia('(min-width:768px)');
 /* pieces in a Premium Collectibles collection get a small label next to their name */
 let PREM=null;const isPrem=m=>{if(!PREM)PREM=new Set((CFG.curated||[]).flatMap(c=>c.ids||[]));return PREM.has(m.id)};
 const premTag=m=>isPrem(m)?'<span class="prem-tag">Premium Collectibles</span>':'';
-const newTag=m=>m.isNew?'<span class="new-tag">New</span>':'';
+const newTag=m=>m.isNew?'<span class="new-tag" aria-label="New arrival"><span>New</span></span>':'';
 const row=(m,v='sq')=>`<button class="ri" data-open="${m.id}"${m.soldOut?' data-out':''}${m.preorderClosed?' data-pc':''}><span class="ri-txt"><span class="ri-name">${m.name}</span>${premTag(m)}${subLine(m)}<span class="ri-desc">${m.blurb||m.desc}</span><span class="ri-foot"><span>${priceHTML(m)}</span>${intTag(m)}</span></span><span class="ri-img"><img src="${img(m.id,v)}" alt="${m.name}" decoding="async">${newTag(m)}<span class="ri-add">${IC.plus}</span></span></button>`;
 const lead=(m,v='lead')=>`<button class="lead" data-open="${m.id}"${m.soldOut?' data-out':''}${m.preorderClosed?' data-pc':''}><span class="lead-img"><img src="${img(m.id,v)}" alt="${m.name}" decoding="async">${newTag(m)}</span><span class="lead-top"><span class="ri-name">${m.name}</span><span>${priceHTML(m)}</span></span>${premTag(m)}${subLine(m)}<span class="ri-desc">${m.blurb||m.desc}</span></button>`;
 const gcard=(m,v='tall')=>`<button class="gc" data-open="${m.id}"${m.soldOut?' data-out':''}${m.preorderClosed?' data-pc':''}><span class="gc-img"><img src="${img(m.id,v)}" alt="${m.name}" decoding="async">${newTag(m)}<span class="ri-add">${IC.plus}</span></span><span class="ri-name">${m.short||m.name}</span>${premTag(m)}${subLine(m)}<span>${priceHTML(m)}</span></button>`;

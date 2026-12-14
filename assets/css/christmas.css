@@ -153,10 +153,18 @@ input,textarea{cursor:text}
 
 #sec-xmas,#sec-teaqi{scroll-margin-top:calc(var(--top,60px) + 56px)}
 
-/* NEW tag as a little Christmas ribbon: red with gold trim and a snowflake */
-.new-tag{background:linear-gradient(180deg,#B3283C,#8E1A2C);color:#FFF4DC;box-shadow:inset 0 0 0 1px rgba(242,212,155,.75),0 4px 10px -4px rgba(110,21,36,.6);border-radius:3px;padding:5px 10px 5px 8px;display:inline-flex;align-items:center;gap:5px}
-.new-tag::before{content:"\2744";font-size:10px;letter-spacing:0;color:#F2D49B;line-height:1}
-.ri-img .new-tag::before{font-size:8px}
+/* NEW tag as a Christmas gift ribbon across the photo's top-left corner: red satin sash with gold edges, a bow tied on it */
+.new-tag{width:112px;height:112px}
+.new-tag>span{left:-40px;top:24px;width:168px;padding:8px 0 8px 44px;font-size:10.5px;letter-spacing:.26em;color:#FFF4DC;text-shadow:0 1px 1px rgba(80,10,20,.55);
+  background:linear-gradient(180deg,#F2D49B 0 1.5px,#8E1A2C 1.5px 3px,transparent 3px calc(100% - 3px),#8E1A2C calc(100% - 3px) calc(100% - 1.5px),#F2D49B calc(100% - 1.5px)),
+    linear-gradient(180deg,#8A1A2B 0%,#C8343F 35%,#B3283C 55%,#7E1626 100%);
+  box-shadow:0 5px 12px -4px rgba(80,10,20,.6)}
+.new-tag::after{content:"";position:absolute;left:12px;top:29px;width:34px;height:26px;z-index:1;transform:rotate(-45deg);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FBE7B5'/%3E%3Cstop offset='1' stop-color='%23B8893F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M30 22C22 8 6 2 3 10s8 18 27 12z' fill='url(%23r)' stroke='%237A5424' stroke-width='2'/%3E%3Cpath d='M30 22C38 8 54 2 57 10s-8 18-27 12z' fill='url(%23r)' stroke='%237A5424' stroke-width='2'/%3E%3Cpath d='M27 24l-9 18 7-2 4 4 2-18z' fill='url(%23r)' stroke='%237A5424' stroke-width='1.6'/%3E%3Cpath d='M33 24l9 18-7-2-4 4-2-18z' fill='url(%23r)' stroke='%237A5424' stroke-width='1.6'/%3E%3Cellipse cx='30' cy='22' rx='6' ry='5.5' fill='%23E2BE76' stroke='%237A5424' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter:drop-shadow(0 2px 2px rgba(80,10,20,.5))}
+.ri-img .new-tag{width:74px;height:74px}
+.ri-img .new-tag>span{left:-28px;top:14px;width:116px;font-size:7.5px;padding:5px 0 5px 26px;letter-spacing:.2em}
+.ri-img .new-tag::after{width:22px;height:17px;left:7px;top:19px}
 
 /* music on/off button, bottom-left (WhatsApp is bottom-right) */
 .xm-music{position:absolute;z-index:7;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#9B2335;background:#FFF8EE;box-shadow:0 0 0 1.5px #B8283C,0 0 0 3.5px #F6E3B4,0 8px 20px rgba(110,21,36,.3);transition:transform .2s,opacity .25s}
