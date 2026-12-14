@@ -90,6 +90,12 @@
       "layout": "grid"
     },
     {
+      "id": "newyear",
+      "name": "New Year Series (Pre-Order)",
+      "zh": "新年系列 · 预购",
+      "layout": "grid"
+    },
+    {
       "id": "best",
       "name": "Bestsellers",
       "zh": "人气",

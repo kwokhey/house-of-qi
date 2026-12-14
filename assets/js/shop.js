@@ -607,8 +607,7 @@ function restoreView(){let nav='';try{nav=(performance.getEntriesByType('navigat
   try{await loadCatalog()}catch(e){$('#homeBody').innerHTML='<p class="empty-q gx">The shop is unavailable right now. Please refresh in a moment.</p>';return}
   $('#dnav').innerHTML=`<button class="tab dtab mg-btn" data-act="mega" aria-expanded="false" aria-controls="mega">Shop<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m7 10 5 5 5-5"/></svg></button><button class="tab dtab" data-act="colls" data-cat="colls" hidden>Collectibles</button>`+TABS.filter(([id])=>!DDCATS.includes(id)).map(([id,n])=>`<button class="tab dtab" data-act="tab" data-cat="${id}">${esc(n)}</button>`).join('')
     +(TABS.some(([id])=>DDCATS.includes(id))?`<span class="dd"><button class="tab dtab dd-btn" data-act="catdd" aria-expanded="false" aria-haspopup="true">Category<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m7 10 5 5 5-5"/></svg></button><div class="dd-menu" hidden>${TABS.filter(([id])=>DDCATS.includes(id)).map(([id,n])=>`<button class="dd-i" data-act="tab" data-cat="${id}">${esc(n)}</button>`).join('')}</div></span>`:'');
-  // "Category" goes right after New Arrivals
-  {const dd=$('#dnav .dd'),na=$('#dnav .dtab[data-cat="new"]');if(dd&&na)na.after(dd)}
+  // "Category" stays last in the desktop menu
   $('#topbar').insertAdjacentHTML('beforeend','<div class="mega" id="mega" hidden></div>');
   pruneCart();renderHome();updateBagUI();
   { const q=new URLSearchParams(location.search).get('p');const want=window.OPEN_P||q;
