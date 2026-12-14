@@ -80,7 +80,10 @@ button:disabled,[disabled],[aria-disabled=true],input:disabled{cursor:url("/asse
 .xm-dot.red{background:#B8283C}.xm-dot.green{background:#2F6B4F}.xm-dot.snow{background:#fff;box-shadow:inset 0 0 0 1px #CDBFB2}.xm-dot.gold{background:linear-gradient(135deg,#F1DCAA,#B48A52)}
 .xm-note{min-height:1.4em;font-style:italic;font-family:var(--f-display);font-size:16px!important;color:var(--pine)!important}
 .xm-grid .gc-img{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(155,35,53,.12),0 10px 24px -14px rgba(110,21,36,.45)}
-.xm-grid .gc-img::after{content:"";position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;
+/* mini gift badge on every discounted piece, in every section (not on sold-out ones, which show "Sold out") */
+.xm-grid .gc-img::after,
+.gc:not([data-out]):has(.was) .gc-img::after,.pc:not([data-out]):has(.was) .pc-img::after,
+.lead:not([data-out]):has(.was) .lead-img::after,.ri:not([data-out]):has(.was) .ri-img::after{content:"";position:absolute;z-index:2;top:8px;left:8px;width:24px;height:24px;border-radius:50%;
   background:#FFFDF9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='10' width='16' height='10' rx='1.5' fill='%239B2335'/%3E%3Crect x='3' y='7' width='18' height='4' rx='1' fill='%23B8283C'/%3E%3Cpath d='M12 7v13' stroke='%23E9C46A' stroke-width='2'/%3E%3Cpath d='M12 7C10 3 6 4 8 7M12 7c2-4 6-3 4 0' stroke='%23E9C46A' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") center/15px no-repeat;
   box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .xm-grid .gc[hidden]{display:none}
@@ -229,3 +232,6 @@ html.xm-intro-on,html.xm-intro-on body{overflow:hidden}
 .xm-more{height:42px;padding:0 26px;border-radius:21px;border:1px solid var(--xred,#9B2335);color:var(--xred,#9B2335);background:#FFFDF9;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .xm-more[hidden]{display:none}
 @media (min-width:768px){.xm-grid .xm-cut{display:none}.xm-more-w{display:flex}}
+
+.lead:has(.was) .lead-img,.gc:has(.was) .gc-img,.pc:has(.was) .pc-img,.ri:has(.was) .ri-img{position:relative}
+.ri:not([data-out]):has(.was) .ri-img::after{top:5px;left:5px;width:20px;height:20px;background-size:13px}
