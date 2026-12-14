@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360">
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6DDD3"/></linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E23B45"/><stop offset=".55" stop-color="#B8202E"/><stop offset="1" stop-color="#7E1220"/></linearGradient>
+    <linearGradient id="sleigh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8303B"/><stop offset=".6" stop-color="#9B1E2B"/><stop offset="1" stop-color="#5E0F18"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#E9C46A"/><stop offset=".7" stop-color="#B8893F"/><stop offset="1" stop-color="#F2D49B"/></linearGradient>
+    <linearGradient id="deer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A86F45"/><stop offset=".6" stop-color="#7A4A2B"/><stop offset="1" stop-color="#4E2E1A"/></linearGradient>
+    <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8CFAE"/><stop offset="1" stop-color="#C9A47C"/></linearGradient>
+    <linearGradient id="sack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B98A5A"/><stop offset="1" stop-color="#6E4A2A"/></linearGradient>
+    <radialGradient id="skin" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#FFE3CF"/><stop offset="1" stop-color="#E9B596"/></radialGradient>
+    <radialGradient id="cheek" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F07C7C" stop-opacity=".75"/><stop offset="1" stop-color="#F07C7C" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1A0508" flood-opacity=".45"/></filter>
+
+    <!-- one reindeer, facing left, legs in a gallop -->
+    <g id="reindeer">
+      <!-- antlers -->
+      <g fill="none" stroke="#D9BE94" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M44 22c-6-12-4-22 4-30M46 8c-8-2-14-6-16-14M47 -1c4-6 10-8 16-8"/>
+        <path d="M56 22c2-12 10-20 20-24M66 4c2-8 8-12 14-14M72 0c8 2 14 0 18-4"/>
+      </g>
+      <!-- far legs (darker) -->
+      <g fill="#4E2E1A">
+        <path d="M118 92c6 14 10 26 22 34l6-4c-10-8-14-20-18-32z"/>
+        <path d="M70 92c-4 14-14 24-26 30l2 6c14-4 26-16 32-32z"/>
+      </g>
+      <!-- body -->
+      <path d="M52 66c6-14 26-22 50-20 22 2 40 10 52 24 6 8 4 20-6 26-16 8-40 10-62 6-18-4-34-12-36-24z" fill="url(#deer)"/>
+      <path d="M70 92c16 6 40 8 60 2-10 10-48 12-60-2z" fill="url(#belly)" opacity=".85"/>
+      <!-- tail -->
+      <path d="M154 70c8-6 14-6 16 0-4 4-10 6-16 4z" fill="#E8CFAE"/>
+      <!-- neck + head -->
+      <path d="M58 70c-6-14-8-28-6-40l18-4c2 12 6 24 12 34z" fill="url(#deer)"/>
+      <path d="M40 30c-6-4-16-6-24-2-6 4-6 10 0 12 8 2 16 2 24 0 10 0 18-4 20-10z" fill="url(#deer)"/>
+      <ellipse cx="14" cy="36" rx="5" ry="4" fill="#2B1A12"/>
+      <circle cx="38" cy="29" r="2.6" fill="#1B0F0A"/><circle cx="38.8" cy="28.2" r=".9" fill="#fff"/>
+      <path d="M50 24c4-8 12-10 16-6-4 6-10 8-16 6z" fill="#8A5A36"/>
+      <!-- near legs -->
+      <g fill="#6B4026">
+        <path d="M128 90c10 12 22 18 36 18l2-6c-12-2-22-8-30-18z"/>
+        <path d="M76 90c-8 10-20 16-34 16l-1 6c16 2 30-6 40-18z"/>
+      </g>
+      <g fill="#2B1A12"><rect x="162" y="100" width="8" height="8" rx="2"/><rect x="36" y="105" width="8" height="8" rx="2"/></g>
+      <!-- harness: collar with gold bells, strap -->
+      <path d="M58 52c8 6 18 8 26 6" fill="none" stroke="#7E1220" stroke-width="7" stroke-linecap="round"/>
+      <g fill="url(#gold)" stroke="#8C6634" stroke-width=".8"><circle cx="64" cy="58" r="4.2"/><circle cx="74" cy="61" r="4.2"/><circle cx="84" cy="60" r="4.2"/></g>
+      <path d="M84 60c20 4 40 4 66 0" fill="none" stroke="#7E1220" stroke-width="5"/>
+      <path d="M84 60c20 4 40 4 66 0" fill="none" stroke="url(#gold)" stroke-width="1.4" stroke-dasharray="2 5"/>
+    </g>
+  </defs>
+
+  <!-- soft moonlit glow behind the team -->
+  <ellipse cx="640" cy="220" rx="260" ry="100" fill="url(#glow)" opacity=".5"/>
+
+  <!-- reindeer team (lead pair in front) -->
+  <g filter="url(#soft)">
+    <use href="#reindeer" x="20" y="70"/>
+    <use href="#reindeer" x="200" y="96"/>
+  </g>
+
+  <!-- reins, gold -->
+  <g fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round">
+    <path d="M170 140C260 150 330 160 410 176"/>
+    <path d="M350 166C420 172 470 180 520 196"/>
+    <path d="M520 196C560 190 590 178 612 170"/>
+  </g>
+
+  <!-- the sleigh -->
+  <g filter="url(#soft)">
+    <!-- runner -->
+    <path d="M470 312c-34 0-52-14-48-30 2-8 10-10 14-4 4 6-2 12 6 16 8 4 24 4 40 4h300c22 0 34-6 40-16" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+    <g stroke="url(#gold)" stroke-width="5" stroke-linecap="round"><path d="M540 300v-26M650 300v-26M760 300v-26"/></g>
+    <!-- body -->
+    <path d="M500 196c-10 0-16 10-12 22l18 50c4 8 10 12 20 12h270c14 0 24-8 28-20l20-70c4-14-4-24-18-24-6 0-10 4-12 10l-10 30H560l-20-28c-8-10-22-12-40 18z" fill="url(#sleigh)"/>
+    <!-- gold scroll trim -->
+    <path d="M512 262c30 6 70 6 120 4s120-4 164-2" fill="none" stroke="url(#gold)" stroke-width="4"/>
+    <path d="M500 200c-12 2-18 14-10 24 6 8 18 4 18-4 0-6-8-8-10-2" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M838 196c10-2 16 6 14 14-2 8-12 10-16 4" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+    <g fill="url(#gold)"><circle cx="600" cy="268" r="4"/><circle cx="700" cy="268" r="4"/><circle cx="790" cy="266" r="4"/></g>
+    <path d="M560 236c20-8 40-8 60 0s40 8 60 0 40-8 60 0" fill="none" stroke="#F2D49B" stroke-opacity=".45" stroke-width="2"/>
+  </g>
+
+  <!-- sack of gifts behind Santa -->
+  <g filter="url(#soft)">
+    <path d="M748 214c-6-40 10-74 46-82 30-6 52 10 54 40 2 24-6 44-18 56z" fill="url(#sack)"/>
+    <path d="M770 140c10-6 28-8 40-2" fill="none" stroke="#4A2F18" stroke-width="3"/>
+    <!-- presents peeking out -->
+    <rect x="762" y="112" width="34" height="30" rx="2" fill="#2F6B4F" transform="rotate(-12 779 127)"/>
+    <path d="M779 110v34M762 125h34" stroke="#F2D49B" stroke-width="4" transform="rotate(-12 779 127)"/>
+    <rect x="800" y="104" width="30" height="34" rx="2" fill="#C8303B" transform="rotate(10 815 121)"/>
+    <path d="M815 102v38M800 121h30" stroke="#FFF1C9" stroke-width="4" transform="rotate(10 815 121)"/>
+    <path d="M808 100c-6-10 2-14 7-4 5-10 13-6 7 4z" fill="#FFF1C9" transform="rotate(10 815 121)"/>
+    <rect x="784" y="96" width="22" height="20" rx="2" fill="#E9C46A" transform="rotate(-4 795 106)"/>
+    <path d="M795 94v24M784 106h22" stroke="#B8202E" stroke-width="3" transform="rotate(-4 795 106)"/>
+  </g>
+
+  <!-- Santa -->
+  <g filter="url(#soft)">
+    <!-- body / coat -->
+    <path d="M626 228c-4-40 18-70 54-74 34-4 60 20 62 56l2 30H630z" fill="url(#coat)"/>
+    <!-- fur down the front and hem -->
+    <path d="M676 156c-6 24-6 52 0 84" stroke="url(#fur)" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <!-- belt -->
+    <path d="M628 214c34 8 76 8 114 0v14c-38 8-80 8-114 0z" fill="#1E1416"/>
+    <rect x="664" y="212" width="24" height="20" rx="3" fill="none" stroke="url(#gold)" stroke-width="4"/>
+    <!-- arm waving, with mitten -->
+    <path d="M650 176c-20-4-34-18-40-38l16-8c6 14 16 24 30 28z" fill="url(#coat)"/>
+    <path d="M606 140c-4-4-4-10 0-12l12-6c4 0 6 4 4 8z" fill="url(#fur)"/>
+    <path d="M598 130c-10-6-12-18-4-24 6-4 10 2 12 8 2-8 10-10 14-4 4 8-2 18-12 22z" fill="#2F6B4F"/>
+    <!-- other arm holding the reins -->
+    <path d="M700 180c-20 8-40 10-58 6l-2 14c22 4 46 0 66-10z" fill="url(#coat)"/>
+    <path d="M630 186c-8 0-14 6-12 12 2 6 10 8 16 4z" fill="#2F6B4F"/>
+    <!-- head -->
+    <circle cx="688" cy="128" r="26" fill="url(#skin)"/>
+    <ellipse cx="672" cy="136" rx="9" ry="6" fill="url(#cheek)"/>
+    <ellipse cx="700" cy="136" rx="7" ry="5" fill="url(#cheek)" opacity=".7"/>
+    <!-- eyes, brows -->
+    <path d="M673 122c3-2 6-2 8 0M691 121c3-2 6-2 8 0" stroke="#3A2A24" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M670 114c4-4 10-4 14-2M690 112c4-2 10-2 14 2" stroke="#F4F0EA" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <!-- nose -->
+    <ellipse cx="684" cy="134" rx="6" ry="5" fill="#E58A80"/>
+    <!-- beard: layered curls -->
+    <path d="M660 136c-4 18 2 38 16 50 8 6 16 8 22 2 14-10 20-30 16-52-6 8-16 12-26 10-10 0-20-4-28-10z" fill="url(#fur)"/>
+    <g fill="none" stroke="#D9D0C6" stroke-width="1.6" stroke-linecap="round">
+      <path d="M668 150c4 4 8 4 10 0M680 158c4 4 8 4 10 0M666 164c4 4 8 4 10 0M690 168c3 3 6 3 8 0M676 176c3 3 6 3 8 0M698 150c3 3 6 3 8 0"/>
+    </g>
+    <!-- moustache -->
+    <path d="M684 140c-8-6-20-4-24 4 8 0 16 0 24-2 8 2 16 2 24 2-4-8-16-10-24-4z" fill="#FFFFFF"/>
+    <path d="M680 146c3 2 6 2 8 0" stroke="#9B3B3B" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- hat -->
+    <path d="M662 112c2-22 18-36 40-36 16 0 30 8 40 22 4 6 12 6 16 2-4 14-18 20-30 16-6-2-10-6-12-10l-6 8z" fill="url(#coat)"/>
+    <path d="M658 114c10-8 50-10 62-2 4 4 2 10-4 10-16-2-36-2-54 4-6 0-8-8-4-12z" fill="url(#fur)"/>
+    <circle cx="760" cy="104" r="10" fill="url(#fur)"/>
+    <!-- ear -->
+    <path d="M712 126c4-2 8 0 8 6s-4 8-8 6z" fill="#E9B596"/>
+  </g>
+
+  <!-- tiny highlights so it reads at a glance -->
+  <g fill="#FFF6E6" opacity=".9"><circle cx="600" cy="196" r="1.6"/><circle cx="830" cy="202" r="1.4"/><circle cx="560" cy="282" r="1.2"/></g>
+</svg>
