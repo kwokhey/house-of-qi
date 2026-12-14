@@ -7,7 +7,7 @@
   const day = (ts) => new Date(ts).toLocaleString("en-MY", { day: "numeric", month: "short", year: "2-digit", hour: "numeric", minute: "2-digit" }).replace(",", "");
   const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2400); };
   const CHANNELS = ["Tea & Qi", "Instagram", "WhatsApp", "Facebook", "Bazaar / event", "In person", "Other"];
-  const TYPES = ["Bracelet", "Pendant", "Necklace", "Ring", "Earrings", "Sphere", "Statue", "Stand", "Cluster", "Tumbled", "Other"];
+  const TYPES = ["Bracelet", "Pendant", "Necklace", "Ring", "Earrings", "Beads", "Heart", "Carving", "Stone", "Sphere", "Statue", "Stand", "Cluster", "Tumbled", "Other"];
   const COLLECTIONS = [["bracelets", "Bracelets"], ["pendants", "Pendants"], ["rings", "Rings"], ["earrings", "Earrings"], ["decor", "Home & Décor"], ["sets", "Gift Sets"]];
   const KIND = { sale: "Sold", gift: "Gift", restock: "Stock in", adjust: "Adjusted", consign: "Seller" };
 
@@ -123,7 +123,7 @@
       <div class="grid-f">
         ${field("eId", "Item ID", i.id, 'placeholder="e.g. LRM-1060" autocapitalize="off" required')}
         ${field("eStone", "Stone", i.stone, 'required placeholder="e.g. Larimar"')}
-        ${selectF("eType", "Type", TYPES, i.type)}
+        ${selectF("eType", "Type", i.type && !TYPES.includes(i.type) ? [...TYPES, i.type] : TYPES, i.type)}
         ${field("eSize", "Bead size (mm)", i.size_mm ?? "", 'inputmode="decimal" placeholder="e.g. 10"')}
         ${field("eVar", "Details", i.variant, 'placeholder="e.g. Bright blue, premium"')}
         ${selectF("eCol", "Shop section", COLLECTIONS, i.collection)}
