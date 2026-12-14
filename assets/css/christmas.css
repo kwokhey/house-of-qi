@@ -157,10 +157,10 @@ button:disabled,[disabled],[aria-disabled=true],input:disabled{cursor:url("/asse
 #sec-xmas,#sec-teaqi{scroll-margin-top:calc(var(--top,60px) + 56px)}
 
 /* NEW tag: Christmas corner ribbon artwork (holly, gold edges, curled ends) over the photo's top-left corner */
-.new-tag{width:48%;max-width:160px;height:auto;aspect-ratio:1106/982;overflow:visible;background:url("/assets/img/new-ribbon-xmas.webp?v=2") left top/contain no-repeat;filter:drop-shadow(0 3px 5px rgba(60,10,15,.28))}
+.new-tag{width:68%;max-width:220px;height:auto;aspect-ratio:973/704;overflow:visible;background:url("/assets/img/new-ribbon-xmas.webp?v=3") left top/contain no-repeat;filter:drop-shadow(0 3px 5px rgba(60,10,15,.28))}
 .new-tag>span{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip:rect(0 0 0 0);padding:0!important;background:none!important;box-shadow:none!important}
 .new-tag::after{content:none}
-.ri-img .new-tag{width:62%;max-width:88px}
+.ri-img .new-tag{width:80%;max-width:100px}
 
 /* music on/off button, bottom-left (WhatsApp is bottom-right) */
 .xm-music{position:absolute;z-index:7;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#9B2335;background:#FFF8EE;box-shadow:0 0 0 1.5px #B8283C,0 0 0 3.5px #F6E3B4,0 8px 20px rgba(110,21,36,.3);transition:transform .2s,opacity .25s}
