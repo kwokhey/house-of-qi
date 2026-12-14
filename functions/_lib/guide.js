@@ -20,8 +20,6 @@ export const CATS = {
   decor: { name: "Home & Décor", title: "Crystal Spheres, Statues & Home Décor in Malaysia", match: (p) => p.collection === "decor" || p.alsoIn === "decor",
     intro: "Natural crystal spheres, carved statues and pieces for the home, each one chosen by hand and delivered across Malaysia." },
 };
-// New Year Series (Pre-Order) pieces belong only to their own section: never pulled into these pages by name
-for (const [k, c] of Object.entries(CATS)) { const m = c.match; c.match = (p) => (p.collection === "newyear" && p.alsoIn !== k ? false : m(p)); }
 
 const img = (p) => (p.image ? abs(p.image) : p._og ? abs(`/assets/img/og/${encodeURIComponent(p.id)}.jpg`) : abs("/assets/img/logo-mark.png"));
 
