@@ -102,6 +102,12 @@
       "layout": "grid"
     },
     {
+      "id": "necklaces",
+      "name": "Necklaces",
+      "zh": "项链",
+      "layout": "grid"
+    },
+    {
       "id": "rings",
       "name": "Rings",
       "zh": "戒指",

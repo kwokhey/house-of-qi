@@ -130,7 +130,7 @@
       if (k) { shown = k.stone; d.type = k.type; d.variant = [k.extra, d.variant].filter(Boolean).join(", "); }
       items.push({
         id, stone: shown, type: d.type, variant: d.variant, size_mm: d.size, supplier,
-        collection: { Pendant: "pendants", Ring: "rings", Earrings: "earrings" }[d.type] || "bracelets",
+        collection: { Pendant: "pendants", Necklace: "necklaces", Ring: "rings", Earrings: "earrings" }[d.type] || "bracelets",
         cost: num(get("cost")) || 0, price: price || 0,
         stock_in: qtyIn || 0, stock: Math.max(0, (qtyIn || 0) - out),
       });

@@ -1,5 +1,5 @@
 /**
- * Crawlable guide pages: /crystals (all stones), /crystals/<stone>, and /bracelets, /pendants, /rings.
+ * Crawlable guide pages: /crystals (all stones), /crystals/<stone>, and /bracelets, /pendants, /necklaces, /rings.
  * Plain HTML (no shop script needed) so search engines and AI assistants read the same page people see.
  * Each piece links to /p/<id>, which opens it in the shop.
  */
@@ -9,8 +9,10 @@ import { stoneInfo, stoneParagraph, slug, stoneKey, list } from "./stones.js";
 export const CATS = {
   bracelets: { name: "Bracelets", title: "Natural Crystal Bracelets in Malaysia", match: (p) => p.collection === "bracelets" || p.alsoIn === "bracelets" || /bracelet/i.test(p.name),
     intro: "Natural crystal bead bracelets, strung on durable elastic and sorted by stone and bead size. Each bracelet is made with natural gemstones, cleansed before dispatch and delivered across Malaysia." },
-  pendants: { name: "Pendants", title: "Natural Crystal Pendants & Necklaces in Malaysia", match: (p) => p.collection === "pendants" || p.alsoIn === "pendants" || /pendant|necklace/i.test(p.name),
-    intro: "Natural crystal pendants and necklaces, each one chosen by hand for its colour and character, and delivered across Malaysia." },
+  pendants: { name: "Pendants", title: "Natural Crystal Pendants in Malaysia", match: (p) => p.collection === "pendants" || p.alsoIn === "pendants" || (/pendant/i.test(p.name) && p.collection !== "necklaces"),
+    intro: "Natural crystal pendants, each one chosen by hand for its colour and character, and delivered across Malaysia." },
+  necklaces: { name: "Necklaces", title: "Natural Crystal Necklaces in Malaysia", match: (p) => p.collection === "necklaces" || p.alsoIn === "necklaces" || /necklace/i.test(p.name),
+    intro: "Natural crystal beaded necklaces, many finished with a carved or polished centrepiece, each one chosen by hand and delivered across Malaysia." },
   rings: { name: "Rings", title: "Natural Crystal & Gemstone Rings in Malaysia", match: (p) => p.collection === "rings" || p.alsoIn === "rings" || /\bring\b/i.test(p.name),
     intro: "Natural crystal and gemstone rings, chosen by hand and delivered across Malaysia." },
   earrings: { name: "Earrings", title: "Natural Crystal & Gemstone Earrings in Malaysia", match: (p) => p.collection === "earrings" || p.alsoIn === "earrings" || /earring/i.test(p.name),
@@ -94,7 +96,7 @@ ${schema.map(ld).join("\n")}
   <main>
   <h1>${esc(h1)}</h1>
   ${body}
-  <nav aria-label="More from House of Qi"><p><a href="/crystals">Crystal meanings A–Z</a> · <a href="/bracelets">Bracelets</a> · <a href="/pendants">Pendants</a> · <a href="/rings">Rings</a> · <a href="/earrings">Earrings</a> · <a href="/decor">Home &amp; Décor</a> · <a href="/policies">Shipping, returns &amp; care</a></p></nav>
+  <nav aria-label="More from House of Qi"><p><a href="/crystals">Crystal meanings A–Z</a> · <a href="/bracelets">Bracelets</a> · <a href="/pendants">Pendants</a> · <a href="/necklaces">Necklaces</a> · <a href="/rings">Rings</a> · <a href="/earrings">Earrings</a> · <a href="/decor">Home &amp; Décor</a> · <a href="/policies">Shipping, returns &amp; care</a></p></nav>
   <p class="note">Natural gemstones vary in colour, clarity and pattern, so each piece is unique. Crystal meanings describe traditional and spiritual beliefs and are not medical advice.</p>
   </main>
   <script src="/assets/js/art.js?v=30"></script>
@@ -111,7 +113,7 @@ const qa = (list) => list.map(([q, a]) => `<details><summary>${esc(q)}</summary>
 export function stonePage(cat, s) {
   const info = stoneInfo(s.stone, cat, s.pieces);
   const name = s.stone.replace(/\s*\(.*?\)/, "");
-  const types = [...new Set(s.pieces.map((p) => (/pendant|necklace/i.test(p.name) ? "pendants" : /earring/i.test(p.name) ? "earrings" : /\bring\b/i.test(p.name) ? "rings" : "bracelets")))];
+  const types = [...new Set(s.pieces.map((p) => (p.collection === "necklaces" || /necklace/i.test(p.name) ? "necklaces" : /pendant/i.test(p.name) ? "pendants" : /earring/i.test(p.name) ? "earrings" : /\bring\b/i.test(p.name) ? "rings" : "bracelets")))];
   const typeWords = list(types.map((t) => t));
   const inStock = s.pieces.filter((p) => !p.soldOut);
   const prices = inStock.map((p) => +p.price).filter((n) => n > 0);

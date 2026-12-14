@@ -13,7 +13,7 @@ export async function onRequestGet({ request, env }) {
   const lines = [
     `# ${BRAND}`, "",
     `> ${BRAND} is a Malaysian online shop selling natural crystal bracelets, pendants and rings, run by ${COMPANY} Prices are in Malaysian Ringgit (MYR). Every piece uses natural gemstones, so colour and pattern vary slightly from piece to piece.`, "",
-    `- Shop: ${SITE}/`, `- Crystal meanings A–Z: ${SITE}/crystals`, `- Bracelets: ${SITE}/bracelets`, `- Pendants: ${SITE}/pendants`, `- Rings: ${SITE}/rings`, `- Shipping, returns & crystal care: ${SITE}/policies`,
+    `- Shop: ${SITE}/`, `- Crystal meanings A–Z: ${SITE}/crystals`, `- Bracelets: ${SITE}/bracelets`, `- Pendants: ${SITE}/pendants`, `- Necklaces: ${SITE}/necklaces`, `- Rings: ${SITE}/rings`, `- Shipping, returns & crystal care: ${SITE}/policies`,
     ...(cat && cat.whatsapp ? [`- Customer service (WhatsApp): https://wa.me/${cat.whatsapp}`] : []),
     ...SOCIAL.map((s) => `- ${/instagram/.test(s) ? "Instagram" : "Facebook"}: ${s}`), "",
     "## Frequently asked questions", "",

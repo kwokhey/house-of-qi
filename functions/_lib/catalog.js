@@ -55,7 +55,7 @@ export function rowToProduct(r, settings) {
     name,
     zh: r.zh || "",
     details,
-    collection: r.collection || (earring ? "earrings" : ring ? "rings" : pendant ? "pendants" : "bracelets"),
+    collection: r.collection || (earring ? "earrings" : ring ? "rings" : /necklace/i.test(r.type) ? "necklaces" : pendant ? "pendants" : "bracelets"),
     price: r.price,
     // pre-order: always orderable (no stock limit), customer pays a 50% deposit now and the rest when it is ready
     preorder: !!r.preorder,

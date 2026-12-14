@@ -17,7 +17,7 @@
   const MYT = 8 * 3600 * 1000;
   const ymd = (ts) => (ts ? new Date(ts + MYT).toISOString().slice(0, 10) : "");
   const nice = (ts) => (ts ? new Date(ts).toLocaleDateString("en-MY", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" }) : "");
-  const COLLECTIONS = [["bracelets", "Bracelets"], ["pendants", "Pendants"], ["decor", "Home & Décor"], ["sets", "Gift Sets"]];
+  const COLLECTIONS = [["bracelets", "Bracelets"], ["pendants", "Pendants"], ["necklaces", "Necklaces"], ["decor", "Home & Décor"], ["sets", "Gift Sets"]];
   const SCOPES = [["all", "Whole shop"], ["collection", "A shop section"], ["stones", "Chosen stones"], ["items", "Chosen pieces"]];
 
   let D = { coupons: [], sales: [], stones: [], items: [], announce: null, now: Date.now() };
@@ -50,7 +50,7 @@
   };
   const covered = (s) => D.items.filter((i) => s.scope === "all" || (s.scope === "collection" && s.targets.includes(collectionOf(i))) || (s.scope === "stones" && s.targets.map((x) => x.toLowerCase()).includes(i.stone.toLowerCase())) || (s.scope === "items" && s.targets.includes(i.id)) || (s.scope === "price" && inRange(s.targets, i.price)));
   const inRange = (t, price) => { const lo = +t[0] || 0, hi = +t[1] || 0; return price >= lo && (!hi || price <= hi); };
-  const collectionOf = (i) => i.collection || (/pendant|necklace/i.test(i.type) ? "pendants" : "bracelets");
+  const collectionOf = (i) => i.collection || (/necklace/i.test(i.type) ? "necklaces" : /pendant/i.test(i.type) ? "pendants" : "bracelets");
 
   /* ---------- page ---------- */
   async function load() {
