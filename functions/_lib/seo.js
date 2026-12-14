@@ -38,10 +38,11 @@ export function orgLd(cfg) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["OnlineStore", "Organization"], "@id": SITE + "/#store", name: BRAND, alternateName: "House of Qi Crystals",
+        "@type": ["OnlineStore", "Organization"], "@id": SITE + "/#store", name: BRAND, alternateName: ["House of Qi Crystals", "HouseOfQi", "House of Qi Malaysia"],
         legalName: COMPANY, url: SITE + "/", logo: abs("/assets/img/logo.png"), image: abs("/assets/img/logo.png"),
         description: "Malaysian online shop for natural crystal bracelets, pendants and rings.",
-        sameAs: SOCIAL, areaServed: "MY", currenciesAccepted: "MYR",
+        sameAs: SOCIAL, areaServed: ["MY", "SG"], brand: { "@type": "Brand", name: BRAND },
+        parentOrganization: { "@type": "Organization", name: "Soleil Trinity by Jessie Lee", url: "https://soleiltrinitybyjessielee.com/" }, currenciesAccepted: "MYR",
         address: { "@type": "PostalAddress", addressCountry: "MY" },
         ...(cfg && cfg.whatsapp ? { contactPoint: { "@type": "ContactPoint", telephone: "+" + cfg.whatsapp, contactType: "customer service", availableLanguage: ["English", "Malay", "Chinese"] } } : {}),
         hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "MY", returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" },
