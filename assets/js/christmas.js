@@ -104,5 +104,26 @@
       s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.setProperty('--c',C[Math.random()*C.length|0]);s.style.setProperty('--dx',(Math.random()*24-12)+'px');
       document.body.appendChild(s);setTimeout(()=>s.remove(),900)},{passive:true})}
 
-  window.addEventListener('DOMContentLoaded',()=>{snow();trail()});
+
+  /* ---- Christmas music: tries to play at once; browsers that block sound start it on the first tap. Mute button bottom-left, choice remembered. ---- */
+  function music(){
+    const KEY='hq_music';let off=false;try{off=localStorage.getItem(KEY)==='off'}catch(e){}
+    const a=new Audio('/assets/audio/christmas.mp3');a.loop=true;a.preload='auto';a.volume=.35;
+    const b=document.createElement('button');b.type='button';b.className='xm-music';
+    const ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+    const MUTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>';
+    const paint=()=>{const p=!a.paused;b.innerHTML=p?ON:MUTE;b.classList.toggle('on',p);b.setAttribute('aria-label',p?'Mute music':'Play music');b.title=p?'Mute music':'Play music'};
+    const evs=['pointerdown','touchstart','keydown','click'];
+    const unhook=()=>evs.forEach(e=>document.removeEventListener(e,first,true));
+    function first(e){if(e.target.closest&&e.target.closest('.xm-music'))return;unhook();if(!off)a.play().then(paint).catch(()=>{})}
+    const go=()=>{if(off)return paint();a.play().then(()=>{unhook();paint()}).catch(()=>{evs.forEach(e=>document.addEventListener(e,first,{capture:true,passive:true}));paint()})};
+    b.onclick=()=>{if(a.paused){off=false;a.play().catch(()=>{});}else{off=true;a.pause()}try{localStorage.setItem(KEY,off?'off':'on')}catch(e){}unhook();setTimeout(paint,60)};
+    a.addEventListener('play',paint);a.addEventListener('pause',paint);
+    // pause while the tab is in the background, carry on when they come back
+    let was=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){was=!a.paused;a.pause()}else if(was&&!off)a.play().catch(()=>{})});
+    const host=document.getElementById('wafab');(host?host.parentNode:document.body).insertBefore(b,host?host.nextSibling:null);
+    paint();go();
+  }
+
+  window.addEventListener('DOMContentLoaded',()=>{snow();trail();try{music()}catch(e){console.warn(e)}});
 })();

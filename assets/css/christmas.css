@@ -157,3 +157,15 @@ input,textarea{cursor:text}
 .new-tag{background:linear-gradient(180deg,#B3283C,#8E1A2C);color:#FFF4DC;box-shadow:inset 0 0 0 1px rgba(242,212,155,.75),0 4px 10px -4px rgba(110,21,36,.6);border-radius:3px;padding:5px 10px 5px 8px;display:inline-flex;align-items:center;gap:5px}
 .new-tag::before{content:"\2744";font-size:10px;letter-spacing:0;color:#F2D49B;line-height:1}
 .ri-img .new-tag::before{font-size:8px}
+
+/* music on/off button, bottom-left (WhatsApp is bottom-right) */
+.xm-music{position:absolute;z-index:7;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#9B2335;background:#FFF8EE;box-shadow:0 0 0 1.5px #B8283C,0 0 0 3.5px #F6E3B4,0 8px 20px rgba(110,21,36,.3);transition:transform .2s,opacity .25s}
+.xm-music svg{width:22px;height:22px}
+.xm-music.on{color:#FFF4DC;background:linear-gradient(180deg,#B3283C,#8E1A2C)}
+.xm-music.on svg path:not(:first-child){animation:xmWave 1.6s ease-in-out infinite}
+@keyframes xmWave{50%{opacity:.35}}
+.xm-music:active{transform:scale(.92)}
+.cartbar.show~.xm-music{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+#app:has(#sheet.open) .xm-music,#app:has(.screen.in:not(#home)) .xm-music{opacity:0;pointer-events:none}
+@media (min-width:1000px){.xm-music{left:max(32px,env(safe-area-inset-left,0px));bottom:32px;width:52px;height:52px}.cartbar.show~.xm-music{bottom:108px}}
+@media (prefers-reduced-motion:reduce){.xm-music.on svg path{animation:none}}
