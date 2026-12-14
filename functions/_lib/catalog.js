@@ -104,7 +104,36 @@ export function defaultDescription(r, details) {
   return `Natural ${stone} ${r.type.toLowerCase()}${details ? `, ${details.toLowerCase()}` : ""}.${about ? " " + about : ""}${one}`;
 }
 
-export async function buildCatalog(env, origin, { includeHidden = false } = {}) {
+/**
+ * The shop catalogue is read on every page (home, product pages, guides, sitemap, /api/catalog).
+ * Reading the whole stock list from the database each time used up the database's daily read
+ * allowance, so the public catalogue is kept for 60 seconds (in this server instance and in
+ * Cloudflare's cache) and reused. Stock changes therefore show in the shop within about a minute;
+ * checkout always checks live stock itself. The admin (includeHidden) always reads fresh.
+ */
+const TTL = 60_000;
+let memo = null;
+export async function buildCatalog(env, origin, opts = {}) {
+  if (opts.includeHidden || !hasDB(env)) return buildCatalogFresh(env, origin, opts);
+  const now = Date.now();
+  if (memo && memo.origin === origin && now - memo.at < TTL) return structuredClone(memo.data);
+  const key = new Request(`https://catalog-cache.internal/v1?o=${encodeURIComponent(origin)}`);
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  if (cache) {
+    try {
+      const hit = await cache.match(key);
+      if (hit) { const data = await hit.json(); memo = { at: now - (Number(hit.headers.get("x-age")) || 0), origin, data }; return structuredClone(data); }
+    } catch {}
+  }
+  const data = await buildCatalogFresh(env, origin, opts);
+  memo = { at: now, origin, data };
+  if (cache && data.source === "inventory") {
+    try { await cache.put(key, new Response(JSON.stringify(data), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=60" } })); } catch {}
+  }
+  return structuredClone(data);
+}
+
+async function buildCatalogFresh(env, origin, { includeHidden = false } = {}) {
   const settings = await loadSettings(env, origin);
   if (!hasDB(env)) return { ...settings, source: "sample" };
   const D = await db(env);

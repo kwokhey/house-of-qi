@@ -208,7 +208,7 @@ export async function db(env) {
   if (!hasDB(env)) throw new Error("no-db");
   if (!ready) ready = env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s)))
     .then(async () => { for (const sql of ADD_COLUMNS) { try { await env.DB.prepare(sql).run(); } catch { /* already there */ } } })
-    .then(() => fixTypes(env.DB).catch((e) => console.error("fixTypes", e.message)))
+    .then(async () => { try { const last = Number(await getSetting(env.DB, "fixtypes_at")) || 0; if (Date.now() - last > 86400000) { await fixTypes(env.DB); await env.DB.prepare("INSERT INTO settings (k, v) VALUES ('fixtypes_at', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").bind(String(Date.now())).run(); } } catch (e) { console.error("fixTypes", e.message); } })
     .catch((e) => { ready = null; throw e; });
   await ready;
   return env.DB;
