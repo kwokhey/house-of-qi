@@ -6,13 +6,18 @@
    ===================================================================== */
 (function(){
   /* ---- 1. Colour groups for the Christmas collection (the pieces and the % come from the shop: Marketing → Seasonal theme / Sales) ---- */
+  /* grouped by each piece's colour (the shop's colour families); the pieces themselves are the Christmas Sale's list */
   const GROUPS=[
-    {k:'red',  name:'Christmas Red', note:'Garnet, red jasper and rhodochrosite: warmth, love and good fortune', ids:['ALMA-1-5','RGN-11022','RJ-1061','RDCS-1-6']},
-    {k:'green',name:'Evergreen',     note:'Jade, green garnet, peridot and emerald: growth and renewal for the new year', ids:['JADE-1-6','GG-1028','PRD-11013','EMER-1-8']},
-    {k:'snow', name:'Winter Snow',   note:'Clear quartz, moonstone and selenite: calm, clarity and a fresh start', ids:['CQ-1-6','MOON-1-7','MS-1057','CELE-1-6']},
-    {k:'gold', name:'Golden Star',   note:'Citrine, sunstone and golden rutile: abundance and light', ids:['CTR-1058','GRQ-1028','TSS-1035','GOW']},
+    {k:'red',  name:'Christmas Red', note:'Garnet, red jasper, carnelian and sunstone: warmth, love and good fortune'},
+    {k:'green',name:'Evergreen',     note:'Jade, emerald, peridot and green garnet: growth and renewal for the new year'},
+    {k:'white',name:'Winter Snow',   note:'Clear quartz, moonstone and selenite: calm, clarity and a fresh start'},
+    {k:'pink', name:'Rose Pink',     note:'Rose quartz, rhodochrosite and thulite: love, kindness and warm wishes'},
+    {k:'blue', name:'Ice Blue',      note:'Larimar, aquamarine and blue lace agate: peace and calm for the holidays'},
   ];
-  const GROUP={};GROUPS.forEach(g=>g.ids.forEach(id=>GROUP[id]=g.k));
+  const GROUP=new Proxy({},{get:(o,id)=>{const m=(typeof BY!=='undefined'&&BY[id])||null;return m&&m.colour||''}});
+  const LIM=8;let xmAll=false,xmK='';
+  function xmPaint(){let n=0,tot=0;document.querySelectorAll('.xm-grid [data-xg]').forEach(b=>{const hit=!xmK||b.dataset.xg===xmK;b.hidden=!hit;if(hit){tot++;b.classList.toggle('xm-cut',!xmAll&&n>=LIM);n++}});
+    const mb=document.getElementById('xmMore');if(mb){mb.hidden=xmAll||tot<=LIM;mb.textContent=`Show all ${tot} pieces`}}
   /* Tea & Qi online session poster (shown until the session is over) */
   const EVENT={img:'/assets/img/tea-and-qi-2026.webp',fallback:'/assets/img/tea-and-qi-2026.jpg',url:'https://tea-and-qi.soleiltrinitybyjessielee.com/',until:Date.parse('2026-12-16T00:00:00+08:00')};
   const TH=()=>(typeof CFG!=='undefined'&&CFG.theme)||{ids:[],percent:10,saleName:'Christmas Sale'};
@@ -58,7 +63,8 @@
         ${used.length>1?`<div class="xm-chips" role="group" aria-label="Christmas colours"><button class="xm-chip on" data-xg="">All <small>${items.length}</small></button>${used.map(g=>`<button class="xm-chip" data-xg="${g.k}"><i class="xm-dot ${g.k}"></i>${g.name}</button>`).join('')}</div>`:''}
         <p class="xm-note" id="xmNote"></p>
       </div>
-      <div class="gx"><div class="grid2 xm-grid">${items.map(m=>gcard(m,'tall').replace('<button ',`<button data-xg="${GROUP[m.id]||''}" `)).join('')}</div></div>
+      <div class="gx"><div class="grid2 xm-grid">${items.map((m,i)=>gcard(m,'tall').replace('<button ',`<button data-xg="${GROUP[m.id]||''}"${i>=LIM?' class-cut':''} `).replace(' class-cut class="gc"',' class="gc xm-cut"')).join('')}</div>
+      <div class="xm-more-w"><button type="button" class="xm-more" id="xmMore"${items.length>LIM?'':' hidden'}>Show all ${items.length} pieces</button></div></div>
     </section>`}
   function decorate(){
     const hb=$('#homeBody');if(!hb||typeof BY==='undefined'||!Object.keys(BY).length)return;
@@ -81,8 +87,8 @@
   /* ---- 4. Clicks: colour filter, Christmas tab, banner button, checkout off ---- */
   document.addEventListener('click',e=>{
     const c=e.target.closest('.xm-chip');
-    if(c){const k=c.dataset.xg;document.querySelectorAll('.xm-chip').forEach(b=>b.classList.toggle('on',b===c));
-      document.querySelectorAll('.xm-grid [data-xg]').forEach(b=>b.hidden=!!k&&b.dataset.xg!==k);
+    if(e.target.closest('#xmMore')){e.preventDefault();e.stopPropagation();xmAll=true;xmPaint();return}
+    if(c){const k=c.dataset.xg;xmK=k;document.querySelectorAll('.xm-chip').forEach(b=>b.classList.toggle('on',b===c));xmPaint();
       const g=GROUPS.find(g=>g.k===k),n=$('#xmNote');if(n)n.textContent=g?g.note:'';return}
     if(e.target.closest('[data-xgo]')){e.preventDefault();e.stopPropagation();goX();return}
     if(e.target.closest('.ban-btn')){e.preventDefault();e.stopPropagation();goX();return}
