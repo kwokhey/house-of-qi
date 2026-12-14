@@ -999,3 +999,6 @@ body.vid-open{overflow:hidden}
 @media (min-width:1000px) and (max-width:1279px){ .dtab{font-size:10.5px;letter-spacing:.08em} }
 /* on laptop screens the less-used tabs stay in the Shop menu instead (they are still on the page) */
 @media (min-width:1000px) and (max-width:2199px){ .dtab[data-cat=best],.dtab[data-cat=sets],.dtab[data-cat=rings],.dtab[data-cat=earrings]{display:none} }
+
+.gc,.pc,.lead{position:relative}
+.gc>.new-tag,.pc>.new-tag,.lead>.new-tag{z-index:3}
