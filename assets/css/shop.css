@@ -1002,3 +1002,14 @@ body.vid-open{overflow:hidden}
 
 .gc,.pc,.lead{position:relative}
 .gc>.new-tag,.pc>.new-tag,.lead>.new-tag{z-index:3}
+
+/* ---------- desktop "Category" dropdown ---------- */
+.dd{position:relative;display:flex;align-items:stretch}
+.dd[hidden]{display:none}
+.dd-btn svg{width:14px;height:14px;margin-left:3px;vertical-align:-2px;transition:transform .2s}
+.dd-btn.open svg{transform:rotate(180deg)}
+.dd-menu{position:absolute;top:calc(100% - 14px);left:50%;transform:translateX(-50%);z-index:30;min-width:200px;display:flex;flex-direction:column;padding:8px 0;background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 18px 40px -18px rgba(43,31,24,.35)}
+.dd-menu[hidden]{display:none}
+.dd-i{padding:11px 22px;text-align:left;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.dd-i[hidden]{display:none}
+.dd-i:hover,.dd-i.on{color:var(--ink);background:var(--paper-2)}

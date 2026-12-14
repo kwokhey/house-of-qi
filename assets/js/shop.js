@@ -155,6 +155,7 @@ function renderHome(){
     <p>Prices in Malaysian Ringgit.</p><p>Crystal meanings describe traditional beliefs and are not medical advice.</p></footer>`;
   pinH();requestAnimationFrame(pinH);
   document.querySelectorAll('#dnav .tab[data-cat]').forEach(b=>b.hidden=b.dataset.cat==='colls'?!cols.length:!SPY.includes(b.dataset.cat));
+  document.querySelectorAll('#dnav .dd-i').forEach(b=>b.hidden=!SPY.includes(b.dataset.cat));{const d=$('#dnav .dd');if(d)d.hidden=![...d.querySelectorAll('.dd-i')].some(b=>!b.hidden)}
   renderMega();initBan();
   setTab(SPY[0],false);
 }
@@ -214,7 +215,7 @@ function hdrH(){return $('#topbar').offsetHeight+($('#pinTop')?.offsetHeight||0)
 /* announcement bar + strip stay under the header while scrolling; the section tabs sit just below them */
 function pinH(){const p=$('#pinTop');document.documentElement.style.setProperty('--pin',(p?p.offsetHeight:0)+'px')}
 window.addEventListener('resize',pinH);
-function setTab(id,scrollStrip=true){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.cat===id));
+function setTab(id,scrollStrip=true){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.cat===id));{const d=$('.dd-btn');if(d)d.classList.toggle('on',DDCATS.includes(id))}
   const t=document.querySelector(`#tabsIn .tab[data-cat="${id}"]`),ink=$('#tabInk');if(!t||!ink)return;ink.style.width=t.offsetWidth+'px';ink.style.transform=`translateX(${t.offsetLeft}px)`;
   if(scrollStrip){const s=$('#tabsIn');s.scrollTo({left:Math.max(0,t.offsetLeft-s.clientWidth/2+t.offsetWidth/2),behavior:'smooth'})}}
 function spy(){if(Date.now()<spyLock)return;const home=$('#home'),top=home.getBoundingClientRect().top+hdrH()+24;let cur=SPY[0];
@@ -508,7 +509,8 @@ function closeSearch(){window.__fv=null;$('#topbar').classList.remove('searching
 const ACT={
   top(){$('#home').scrollTo({top:0,behavior:'smooth'})},
   search:openSearch,searchClose:closeSearch,
-  mega(el){const m=$('#mega'),open=m.hidden;m.hidden=!open;el.setAttribute('aria-expanded',open);el.classList.toggle('open',open)},
+  catdd(el){closeMega();const m=el.parentNode.querySelector('.dd-menu'),open=m.hidden;m.hidden=!open;el.setAttribute('aria-expanded',open);el.classList.toggle('open',open)},
+  mega(el){closeDD();const m=$('#mega'),open=m.hidden;m.hidden=!open;el.setAttribute('aria-expanded',open);el.classList.toggle('open',open)},
   colour(el){closeMega();const c=(CFG.colours||[]).find(x=>x.id===el.dataset.k);if(!c)return;$('#q').value=c.name;showFiltered(`<em>${esc(c.name)}</em> beads`,'',CAT.filter(m=>m.colour===c.id))},
   colls(){closeMega();const ids=[...new Set((CFG.curated||[]).flatMap(c=>c.ids))];showFiltered('Premium <em>Collectibles</em>','',byIds(ids))},
   coll(el){closeMega();const c=(CFG.curated||[]).find(x=>String(x.id)===el.dataset.id);if(!c)return;$('#q').value=c.name;showFiltered(esc(c.name)+(c.zh?` <span class="zh">${esc(c.zh)}</span>`:''),c.blurb?esc(c.blurb):'',byIds(c.ids))},
@@ -571,6 +573,11 @@ const ACT={
 ['colour','colls','coll','birth','chakra','intent'].forEach(k=>{const f=ACT[k];ACT[k]=(el,e)=>{const r=f(el,e);window.__fv=[k,Object.assign({},el&&el.dataset||{})];return r}});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o&&!o.closest('[hidden]')){openDetail(o.dataset.open);return}
   const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]&&!a.disabled)ACT[a.dataset.act](a,e)});
+/* desktop "Category" dropdown: the product-type sections */
+const DDCATS=['bracelets','pendants','necklaces','rings','earrings','decor'];
+function closeDD(){const m=$('#dnav .dd-menu');if(m&&!m.hidden){m.hidden=true;const b=$('.dd-btn');if(b){b.setAttribute('aria-expanded','false');b.classList.remove('open')}}}
+document.addEventListener('click',e=>{if(!e.target.closest('.dd-btn'))closeDD()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDD()});
 function closeMega(){const m=$('#mega');if(m&&!m.hidden){m.hidden=true;const b=$('.mg-btn');if(b){b.setAttribute('aria-expanded','false');b.classList.remove('open')}}}
 document.addEventListener('click',e=>{if(!e.target.closest('#mega')&&!e.target.closest('.mg-btn'))closeMega()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMega()});
@@ -598,7 +605,10 @@ function restoreView(){let nav='';try{nav=(performance.getEntriesByType('navigat
 /* boot */
 (async()=>{
   try{await loadCatalog()}catch(e){$('#homeBody').innerHTML='<p class="empty-q gx">The shop is unavailable right now. Please refresh in a moment.</p>';return}
-  $('#dnav').innerHTML=`<button class="tab dtab mg-btn" data-act="mega" aria-expanded="false" aria-controls="mega">Shop<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m7 10 5 5 5-5"/></svg></button><button class="tab dtab" data-act="colls" data-cat="colls" hidden>Collectibles</button>`+TABS.map(([id,n])=>`<button class="tab dtab" data-act="tab" data-cat="${id}">${esc(n)}</button>`).join('');
+  $('#dnav').innerHTML=`<button class="tab dtab mg-btn" data-act="mega" aria-expanded="false" aria-controls="mega">Shop<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m7 10 5 5 5-5"/></svg></button><button class="tab dtab" data-act="colls" data-cat="colls" hidden>Collectibles</button>`+TABS.filter(([id])=>!DDCATS.includes(id)).map(([id,n])=>`<button class="tab dtab" data-act="tab" data-cat="${id}">${esc(n)}</button>`).join('')
+    +(TABS.some(([id])=>DDCATS.includes(id))?`<span class="dd"><button class="tab dtab dd-btn" data-act="catdd" aria-expanded="false" aria-haspopup="true">Category<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m7 10 5 5 5-5"/></svg></button><div class="dd-menu" hidden>${TABS.filter(([id])=>DDCATS.includes(id)).map(([id,n])=>`<button class="dd-i" data-act="tab" data-cat="${id}">${esc(n)}</button>`).join('')}</div></span>`:'');
+  // "Category" goes right after New Arrivals
+  {const dd=$('#dnav .dd'),na=$('#dnav .dtab[data-cat="new"]');if(dd&&na)na.after(dd)}
   $('#topbar').insertAdjacentHTML('beforeend','<div class="mega" id="mega" hidden></div>');
   pruneCart();renderHome();updateBagUI();
   { const q=new URLSearchParams(location.search).get('p');const want=window.OPEN_P||q;
