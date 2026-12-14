@@ -56,6 +56,8 @@
   async function load() {
     try {
       D = await api("/api/admin/marketing");
+      // every piece for the pickers; D.items = pieces the shop shows (published; sold-out ones show as sold out)
+      D.all = D.items || []; D.items = D.all.filter((i) => i.published);
       $("#mSetup").hidden = true;
       render();
     } catch (e) {
@@ -293,7 +295,7 @@
     const rule0 = () => scope() === "price" ? { scope: "price", targets: range.map((x) => String(+x || 0)), max_price: 0 } : { scope: scope(), targets: [...targets], max_price: +$("#kMax").value || 0 };
     const sum = () => {
       const items = inColl(rule());
-      $("#kSum").textContent = `${items.length} piece${items.length === 1 ? "" : "s"} in stock will show in this collection.`;
+      $("#kSum").textContent = `${items.length} piece${items.length === 1 ? "" : "s"} will show in this collection (sold-out ones are marked sold out). Hidden pieces you tick appear once they are shown in the shop.`;
       const cur = $("#kCover").value || c.cover;
       $("#kCover").innerHTML = `<option value="">Automatic (first piece with a photo)</option>` + items.map((i) => `<option value="${esc(i.id)}"${i.id === cur ? " selected" : ""}>${esc(`${i.stone} ${i.type}${i.size_mm ? ` · ${+i.size_mm} mm` : ""}${i.variant ? ` · ${i.variant}` : ""} (${i.id})${i.image_v ? " · photo" : ""}`)}</option>`).join("");
     };
@@ -309,7 +311,7 @@
       let opts;
       if (sc === "collection") opts = COLLECTIONS.map(([v, l]) => [v, l, D.items.filter((i) => collectionOf(i) === v).length]).filter((o) => o[2]);
       else if (sc === "stones") opts = D.stones.map((x) => [x.stone, x.stone, x.n]);
-      else opts = D.items.filter((i) => !q || `${i.id} ${i.stone} ${i.variant} ${i.size_mm}`.toLowerCase().includes(q)).map((i) => [i.id, `${i.stone} ${i.type}${i.size_mm ? ` · ${+i.size_mm} mm` : ""}${i.variant ? ` · ${i.variant}` : ""}`, `${i.id} · ${RM(i.price)}`]);
+      else opts = D.all.filter((i) => !q || `${i.id} ${i.stone} ${i.type} ${i.variant} ${i.size_mm}`.toLowerCase().includes(q)).map((i) => [i.id, `${i.stone} ${i.type}${i.size_mm ? ` · ${+i.size_mm} mm` : ""}${i.variant ? ` · ${i.variant}` : ""}`, `${i.id} · ${RM(i.price)}${!i.published ? " · Hidden" : !(i.stock > 0 || i.preorder) ? " · Sold out" : ""}`]);
       $("#kPick").innerHTML = `${sc === "items" ? `<input type="search" id="kQ" placeholder="Search ID, stone, size…" value="${esc(q)}">` : ""}
         <div class="pick-h"><small>${targets.size} chosen</small><span><button type="button" class="link" data-all>Select all${sc === "items" && q ? " shown" : ""}</button> · <button type="button" class="link" data-none>Clear</button></span></div>
         <div class="pick">${opts.map(([v, l, n]) => `<label><input type="checkbox" value="${esc(v)}"${targets.has(v) ? " checked" : ""}><span>${esc(l)}</span><small>${esc(n)}</small></label>`).join("")}</div>`;
@@ -417,7 +419,7 @@
       let opts;
       if (sc === "collection") opts = COLLECTIONS.map(([v, l]) => [v, l, D.items.filter((i) => collectionOf(i) === v).length]).filter((o) => o[2]);
       else if (sc === "stones") opts = D.stones.map((x) => [x.stone, x.stone, x.n]);
-      else opts = D.items.filter((i) => !q || `${i.id} ${i.stone} ${i.variant} ${i.size_mm}`.toLowerCase().includes(q)).map((i) => [i.id, `${i.stone} ${i.type}${i.size_mm ? ` · ${+i.size_mm} mm` : ""}${i.variant ? ` · ${i.variant}` : ""}`, `${i.id} · ${RM(i.price)}`]);
+      else opts = D.all.filter((i) => !q || `${i.id} ${i.stone} ${i.type} ${i.variant} ${i.size_mm}`.toLowerCase().includes(q)).map((i) => [i.id, `${i.stone} ${i.type}${i.size_mm ? ` · ${+i.size_mm} mm` : ""}${i.variant ? ` · ${i.variant}` : ""}`, `${i.id} · ${RM(i.price)}${!i.published ? " · Hidden" : !(i.stock > 0 || i.preorder) ? " · Sold out" : ""}`]);
       $("#sPick").innerHTML = `${sc === "items" ? `<input type="search" id="sQ" placeholder="Search ID, stone, size…" value="${esc(q)}">` : ""}
         <div class="pick-h"><small>${targets.size} chosen</small><span><button type="button" class="link" data-all>Select all${sc === "items" && q ? " shown" : ""}</button> · <button type="button" class="link" data-none>Clear</button></span></div>
         <div class="pick">${opts.map(([v, l, n]) => `<label><input type="checkbox" value="${esc(v)}"${targets.has(v) ? " checked" : ""}><span>${esc(l)}</span><small>${esc(n)}</small></label>`).join("")}</div>`;
