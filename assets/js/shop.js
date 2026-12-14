@@ -137,8 +137,8 @@ function renderHome(){
     return`<section class="sec gx${few?' few':''}" id="sec-${id}">${head(esc(name),zh,items.length,id==='sets'?'sets':'pieces')}${prices(id,items)}<div class="list">${items.map((m,i)=>row(m,W?(few?'lead':'tall'):'sq').replace('<button ',`<button${hid(i)}${prA(m)} `)).join('')}</div><p class="sz-none" hidden>No pieces match right now.</p>${more(id,items.length)}</section>`}).filter(Boolean);
   secs.splice(1,0,intents+spot);
   $('#homeBody').innerHTML=`
-  ${CFG.announce?`<div class="ann-bar">${CFG.announce.link?`<a href="${esc(CFG.announce.link)}">${esc(CFG.announce.text)}</a>`:`<span>${esc(CFG.announce.text)}</span>`}</div>`:''}
-  <div class="strip gx"><span class="dia"></span><span>Jewellery with frequencies</span><span class="dia"></span><span>Delivery across Malaysia · Worldwide on request</span></div>
+  ${CFG.announce?'<div class="pin" id="pinTop">':''}${CFG.announce?`<div class="ann-bar">${CFG.announce.link?`<a href="${esc(CFG.announce.link)}">${esc(CFG.announce.text)}</a>`:`<span>${esc(CFG.announce.text)}</span>`}</div>`:''}
+  <div class="strip gx"><span class="dia"></span><span>Jewellery with frequencies</span><span class="dia"></span><span>Delivery across Malaysia · Worldwide on request</span></div>${CFG.announce?'</div>':''}
   ${banHTML()||`  <button class="feature" data-open="${feat.id}" aria-label="${esc(feat.name)}">
     <span class="feature-img"><img src="${img(feat.id,W?'banner':'wide')}" alt="" decoding="async"></span>
     <span class="feature-meta gx"><span class="eyebrow"><i></i>${esc(h.eyebrow||'Featured')}</span><h2 class="disp">${esc(t1)}${t2?`<br><em>${esc(t2)}</em>`:''}</h2>${h.text?`<p>${esc(h.text)}</p>`:''}
@@ -152,6 +152,7 @@ function renderHome(){
     <nav class="foot-links"><a href="/crystals">Crystal meanings</a><a href="/bracelets">Bracelets</a><a href="/policies">Shipping &amp; returns</a><a href="/policies#privacy">Privacy</a>${CFG.whatsapp?`<a href="https://wa.me/${encodeURIComponent(CFG.whatsapp)}" target="_blank" rel="noopener">WhatsApp us</a>`:''}</nav>
     <p class="foot-gem"><b>Please Note:</b> Due to the natural characteristics of gemstones, variations in colour, tone, clarity and patterns may occur. Actual product colours may also differ slightly from photographs due to lighting conditions, photography and individual screen settings. These natural variations contribute to the unique beauty and individuality of each piece.</p>
     <p>Prices in Malaysian Ringgit.</p><p>Crystal meanings describe traditional beliefs and are not medical advice.</p></footer>`;
+  pinH();requestAnimationFrame(pinH);
   document.querySelectorAll('#dnav .tab[data-cat]').forEach(b=>b.hidden=b.dataset.cat==='colls'?!cols.length:!SPY.includes(b.dataset.cat));
   renderMega();initBan();
   setTab(SPY[0],false);
@@ -208,7 +209,10 @@ function faqHTML(){const Q=CFG.faqs||[];if(!Q.length)return'';
   <div class="faq-list">${Q.map(([q,a])=>`<details class="faq-i"><summary>${esc(q)}<i aria-hidden="true"></i></summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>`}
 let spyLock=0;
 let SPY=[];
-function hdrH(){return $('#topbar').offsetHeight+($('.tabs')?.offsetHeight||0)}
+function hdrH(){return $('#topbar').offsetHeight+($('#pinTop')?.offsetHeight||0)+($('.tabs')?.offsetHeight||0)}
+/* announcement bar + strip stay under the header while scrolling; the section tabs sit just below them */
+function pinH(){const p=$('#pinTop');document.documentElement.style.setProperty('--pin',(p?p.offsetHeight:0)+'px')}
+window.addEventListener('resize',pinH);
 function setTab(id,scrollStrip=true){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.cat===id));
   const t=document.querySelector(`#tabsIn .tab[data-cat="${id}"]`),ink=$('#tabInk');if(!t||!ink)return;ink.style.width=t.offsetWidth+'px';ink.style.transform=`translateX(${t.offsetLeft}px)`;
   if(scrollStrip){const s=$('#tabsIn');s.scrollTo({left:Math.max(0,t.offsetLeft-s.clientWidth/2+t.offsetWidth/2),behavior:'smooth'})}}
