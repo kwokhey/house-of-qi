@@ -154,7 +154,7 @@ async function buildCatalogFresh(env, origin, { includeHidden = false } = {}) {
   // New Arrivals: pieces added on or after the date set in the "new_arrivals" setting ({ since: ms })
   try {
     const na = JSON.parse((await getSetting(D, "new_arrivals")) || "null");
-    if (na && na.since) { const fresh = new Set(results.filter((r) => r.created_at >= na.since).map((r) => r.id)); for (const p of products) if (fresh.has(p.id)) p.isNew = true; }
+    if (na && na.since) { const fresh = new Set(results.filter((r) => r.created_at >= na.since).map((r) => r.id)); for (const p of products) if (fresh.has(p.id) && p.collection !== "newyear") p.isNew = true; /* New Year Series pieces stay only in their own section */ }
   } catch {}
   // pieces someone is paying for right now are held for them (checkout reservation, up to 30 min)
   if (!includeHidden) {
