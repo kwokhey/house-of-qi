@@ -157,7 +157,7 @@ button:disabled,[disabled],[aria-disabled=true],input:disabled{cursor:url("/asse
 #sec-xmas,#sec-teaqi{scroll-margin-top:calc(var(--top,60px) + 56px)}
 
 /* NEW tag: Christmas corner ribbon artwork (holly, gold edges, curled ends) over the photo's top-left corner */
-.new-tag{width:62%;max-width:180px;height:auto;aspect-ratio:599/446;overflow:visible;left:0;top:0;background:url("/assets/img/new-ribbon-xmas.webp?v=6") left top/contain no-repeat;filter:drop-shadow(0 3px 5px rgba(60,10,15,.28))}
+.new-tag{width:46%;max-width:140px;height:auto;aspect-ratio:314/281;overflow:visible;left:0;top:0;background:url("/assets/img/new-ribbon-xmas.webp?v=7") left top/contain no-repeat;filter:drop-shadow(0 3px 5px rgba(60,10,15,.28))}
 .new-tag>span{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip:rect(0 0 0 0);padding:0!important;background:none!important;box-shadow:none!important}
 .new-tag::after{content:none}
 .ri-img .new-tag{width:80%;max-width:100px}
