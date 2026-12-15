@@ -51,6 +51,10 @@ export async function onRequestPost({ request, env }) {
   if (!hasDB(env)) return json({ ok: true, paid: true });
   const D = await db(env);
   try { await recordSession(D, s); } catch (e) { console.error("stock", e.message); }
+  if ((s.metadata || {}).marketing === "yes") {
+    const c = s.customer_details || {}, em = String(c.email || "").trim().toLowerCase();
+    try { if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) await D.prepare("INSERT INTO subscribers (email, name, source, created_at, ip_country) VALUES (?, ?, 'checkout', ?, ?) ON CONFLICT(email) DO UPDATE SET name = CASE WHEN subscribers.name = '' THEN excluded.name ELSE subscribers.name END").bind(em.slice(0, 200), String(c.name || "").slice(0, 120), Date.now(), String((c.address || {}).country || "")).run(); } catch (e) { console.error("subscriber", e.message); }
+  }
   let sent = false;
   try { sent = await notifyOrder(env, D, s); } catch (e) { console.error("notify", e.message); }
   return json({ ok: true, emailed: sent });

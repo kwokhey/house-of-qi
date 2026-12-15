@@ -75,6 +75,8 @@ const SCHEMA = [
     updated_at INTEGER NOT NULL
   )`,
   `CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT NOT NULL)`,
+  // email sign-ups: website footer and checkout tick box (source = footer | checkout)
+  `CREATE TABLE IF NOT EXISTS subscribers (email TEXT PRIMARY KEY, name TEXT NOT NULL DEFAULT '', source TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL, ip_country TEXT NOT NULL DEFAULT '')`,
   `CREATE TABLE IF NOT EXISTS printed (item_id TEXT PRIMARY KEY, qty INTEGER NOT NULL, at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS notified (sid TEXT PRIMARY KEY, at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS coupons (

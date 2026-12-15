@@ -72,6 +72,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   const orderNo = orderNumber();
+  order.marketing = body?.marketing === true;
   const params = buildSessionParams(catalog, order, origin, orderNo);
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
@@ -156,6 +157,7 @@ function buildSessionParams(catalog, order, origin, orderNo) {
   // Stripe allows 50 metadata keys; with 20 bag lines × 2 keys, the code uses 2 at most
   if (order.promo && !order.promo.aff) { meta.coupon = order.promo.code; meta.coupon_off = order.promo.freeShip ? "free delivery" : String(order.promo.discount); }
   if (order.promo?.aff && order.promo.discount) meta.coupon_off = String(order.promo.discount);
+  if (order.marketing) meta.marketing = "yes"; // customer ticked "Send me news and offers" in the bag
   if (order.aff) { meta.aff = String(order.aff.id); meta.aff_code = order.aff.code; }
   if (order.preorder) { meta.preorder = "1"; meta.balance = String(order.balance); meta.balance_ship = String(order.balanceFee); meta.full_total = String(order.fullSubtotal); meta.balance_status = "due"; }
   // what each piece actually sold for after sale + code (for profit figures on the Stock page)

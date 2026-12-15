@@ -8,7 +8,7 @@
 <meta name="description" content="Shipping, returns, crystal care and privacy for House of Qi.">
 <link rel="icon" href="/assets/img/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/css/page.css?v=2">
+<link rel="stylesheet" href="/assets/css/page.css?v=3">
 </head>
 <body>
 <div class="wrap">
@@ -53,11 +53,14 @@
 
   <h2 id="privacy">Privacy</h2>
   <p>Payments are processed securely by Stripe. We never see or store your card details. We use your name, contact and delivery details only to fulfil your order and keep you updated about it, and we do not sell or share them for marketing.</p>
+  <p>If you sign up for our emails, or tick “Send me news and offers from House of Qi” at checkout, we also use your email address to send you crystal tips, new arrivals and offers from House of Qi. Every email has an unsubscribe link, and you can ask us to remove you at any time.</p>
   <p>Your shopping bag is saved in your own browser so it is still there when you come back.</p>
 
   <h2 id="meanings">About crystal meanings</h2>
   <p>The meanings we share describe traditional and spiritual beliefs about each stone. They are not medical advice or a substitute for professional care.</p>
 
+  <form class="signup" id="signup" method="post" action="/api/subscribe"><p class="su-h">Get crystal tips, new arrivals and members-only offers</p><div class="su-row"><input type="email" name="email" placeholder="Your email address" autocomplete="email" aria-label="Email address" required><input type="text" name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Sign up</button></div><p class="su-msg" id="suMsg" role="status"></p><p class="su-fine">Unsubscribe anytime. See our <a href="/policies#privacy">privacy policy</a>.</p></form>
+  <script>try{var q=new URLSearchParams(location.search).get('subscribed');if(q){var m=document.getElementById('suMsg');m.textContent=q==='1'?'Thank you, you\u2019re on the list.':'Please enter a valid email address.';m.className='su-msg '+(q==='1'?'ok':'bad');history.replaceState(null,'',location.pathname+'#signup')}}catch(e){}</script>
   <footer>House of Qi · Crystals<br>by Soleil Trinity Infinite Resources Sdn.&nbsp;Bhd.<br>202201006345 (1452042-H)</footer>
 </div>
 </body>

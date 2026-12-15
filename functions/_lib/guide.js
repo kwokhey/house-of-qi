@@ -75,7 +75,7 @@ function page({ title, description, path, h1, body, schema = [], image, noindex 
 <meta name="theme-color" content="#F0E0D3">
 <link rel="icon" href="/assets/img/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/css/page.css?v=2">
+<link rel="stylesheet" href="/assets/css/page.css?v=3">
 <style>
 .wrap{max-width:980px}.lede{font-size:17px;color:var(--ink-2)}
 .g-grid{list-style:none;padding:0;margin:18px 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
@@ -101,6 +101,8 @@ ${schema.map(ld).join("\n")}
   </main>
   <script src="/assets/js/art.js?v=30"></script>
   <script>try{document.querySelectorAll('img[data-art]').forEach(function(i){var a=JSON.parse(i.dataset.art);i.src=ART.get(a[0],'sq',a[1])})}catch(e){}</script>
+  <form class="signup" id="signup" method="post" action="/api/subscribe"><p class="su-h">Get crystal tips, new arrivals and members-only offers</p><div class="su-row"><input type="email" name="email" placeholder="Your email address" autocomplete="email" aria-label="Email address" required><input type="text" name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Sign up</button></div><p class="su-msg" id="suMsg" role="status"></p><p class="su-fine">Unsubscribe anytime. See our <a href="/policies#privacy">privacy policy</a>.</p></form>
+  <script>try{var q=new URLSearchParams(location.search).get('subscribed');if(q){var m=document.getElementById('suMsg');m.textContent=q==='1'?'Thank you, you\\u2019re on the list.':'Please enter a valid email address.';m.className='su-msg '+(q==='1'?'ok':'bad');history.replaceState(null,'',location.pathname+'#signup')}}catch(e){}</script>
   <footer>${BRAND} · Crystals<br>by ${esc(COMPANY).replace("Sdn. Bhd.", "Sdn.&nbsp;Bhd.")}<br>202201006345 (1452042-H)</footer>
 </div>
 </body>

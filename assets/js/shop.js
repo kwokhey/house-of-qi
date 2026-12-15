@@ -153,6 +153,7 @@ function renderHome(){
   <nav class="tabs" aria-label="Collections"><div class="tabs-in gx" id="tabsIn">${cols.length?'<button class="tab" data-act="colls" data-cat="colls">Collectibles</button>':''}${TABS.filter(([id])=>SPY.includes(id)).map(([id,n])=>`<button class="tab" data-act="tab" data-cat="${id}">${esc(n)}</button>`).join('')}<span class="tab-ink" id="tabInk"></span></div></nav>
   ${secs.join('\n')}
   ${faqHTML()}
+  <form class="signup gx" id="signup" novalidate><p class="su-h">Get crystal tips, new arrivals and members-only offers</p><div class="su-row"><input type="email" name="email" placeholder="Your email address" autocomplete="email" aria-label="Email address" required><input type="text" name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="su-btn">Sign up</button></div><p class="su-msg" role="status" aria-live="polite"></p><p class="su-fine">Unsubscribe anytime. See our <a href="/policies#privacy">privacy policy</a>.</p></form>
   <footer class="foot gx"><span class="mark" aria-hidden="true"></span><p class="co">by Soleil Trinity Infinite Resources Sdn.&nbsp;Bhd.<span>202201006345 (1452042-H)</span></p>
     <nav class="foot-links"><a href="/crystals">Crystal meanings</a><a href="/bracelets">Bracelets</a><a href="/policies">Shipping &amp; returns</a><a href="/policies#privacy">Privacy</a>${CFG.whatsapp?`<a href="https://wa.me/${encodeURIComponent(CFG.whatsapp)}" target="_blank" rel="noopener">WhatsApp us</a>`:''}</nav>
     <p class="foot-gem"><b>Please Note:</b> Due to the natural characteristics of gemstones, variations in colour, tone, clarity and patterns may occur. Actual product colours may also differ slightly from photographs due to lighting conditions, photography and individual screen settings. These natural variations contribute to the unique beauty and individuality of each piece.</p>
@@ -455,6 +456,7 @@ function renderCheckout(){
   ${codeHTML()}
   <p class="wt-note" id="wtNote"${wtHide()?' hidden':''}>Shipping fee covers parcels up to 500 g only. If your order is over 500 g, our team will contact you about any extra charges.</p>
   <div class="fs" id="payFs"><div class="fs-h"><b>Payment</b></div><div class="pay-box">${IC.lock}<div><b>Secure payment by Stripe</b><p id="payText">${payText()}</p><div class="pay-marks"><span class="pay-ic">VISA</span><span class="pay-ic">MASTERCARD</span><span class="pay-ic">FPX</span></div></div></div></div>
+  <label class="mk-opt"><input type="checkbox" id="mkOpt"${MK?' checked':''}><span>Send me news and offers from House of Qi</span></label>
   <div class="co-mob" id="coTot">${totHTML()}</div>
   <p class="co-err" id="coErr" hidden></p></div>
   <aside class="col-side co-sum" id="coSum">${coSum()}</aside></div>`;
@@ -465,7 +467,12 @@ function setShip(k){if(!SHIP[k])return;S.ship=k;save();vib(6);document.querySele
 /* =====================================================================
    PAYMENT → STRIPE → THANK YOU
    ===================================================================== */
-let placing=false;
+let placing=false;let MK=false;document.addEventListener('change',e=>{if(e.target&&e.target.id==='mkOpt')MK=e.target.checked});
+document.addEventListener('submit',async e=>{const f=e.target;if(!f||f.id!=='signup')return;e.preventDefault();const msg=f.querySelector('.su-msg'),b=f.querySelector('.su-btn'),em=f.email.value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){msg.textContent='Please enter a valid email address.';msg.className='su-msg bad';f.email.focus();return}
+  b.disabled=true;msg.textContent='';try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,hp:f.hp.value})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Something went wrong. Please try again.');
+  f.reset();msg.textContent='Thank you, you’re on the list.';msg.className='su-msg ok'}catch(x){msg.textContent=x.message;msg.className='su-msg bad'}b.disabled=false});
+
 function resetPlaceBtn(){placing=false;const pb=$('#placeBtn');pb.classList.remove('sending','press')}
 function intlEnquiry(){const t=totals();const lines=S.cart.map(l=>{const m=BY[l.id];return m?`• ${l.qty}× ${m.name}${m.details?` (${m.details})`:''} [${m.id}] ${RM(lineTotal(l))}`:''}).filter(Boolean).join('\n');
   const msg=`Hi House of Qi, I'm outside Malaysia and Singapore and would like to order:\n${lines}\nSubtotal: ${RM(t.sub)}\n\nCountry: \nCould you quote the delivery and how to pay? Thank you!`;
@@ -473,7 +480,7 @@ function intlEnquiry(){const t=totals();const lines=S.cart.map(l=>{const m=BY[l.
 async function startCheckout(){if(isIntl()){vib(10);intlEnquiry();return}if(placing||!S.cart.length)return;placing=true;const pb=$('#placeBtn'),err=$('#coErr');err.hidden=true;vib(15);
   pb.classList.add('press');await wait(120);pb.classList.remove('press');pb.classList.add('sending');
   try{
-    const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prev:(()=>{try{return localStorage.getItem('hq-pending')||undefined}catch(e){}})(),ship:S.ship,coupon:promoOK()?S.promo.code:undefined,ref:getRef()||undefined,items:S.cart.map(l=>({id:l.id,sel:l.sel,qty:l.qty,note:l.note||''}))})});
+    const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prev:(()=>{try{return localStorage.getItem('hq-pending')||undefined}catch(e){}})(),ship:S.ship,coupon:promoOK()?S.promo.code:undefined,marketing:MK||undefined,ref:getRef()||undefined,items:S.cart.map(l=>({id:l.id,sel:l.sel,qty:l.qty,note:l.note||''}))})});
     const d=await r.json().catch(()=>({}));
     if(d.coupon===false){S.promo=null;refreshCo()}
     if(!r.ok||!d.url)throw new Error(d.error||'We couldn’t open the payment page. Please try again.');

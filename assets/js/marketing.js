@@ -60,9 +60,20 @@
       D.all = D.items || []; D.items = D.all.filter((i) => i.published);
       $("#mSetup").hidden = true;
       render();
+      renderSubs();
     } catch (e) {
       if (e.setup) { $("#mSetup").hidden = false; $("#mSetup").textContent = e.message; } else toast(e.message);
     }
+  }
+
+  async function renderSubs() {
+    const box = $("#mSubsBody"); if (!box) return;
+    try {
+      const r = await api("/api/admin/subscribers");
+      box.innerHTML = r.count ? `<p><b>${r.count}</b> ${r.count === 1 ? "person" : "people"} · ${r.footer} from the footer · ${r.checkout} from checkout</p>
+        <ul class="hist">${r.recent.map((x) => `<li><b>${esc(x.email)}</b>${x.name ? ` · ${esc(x.name)}` : ""}<small>${x.source === "checkout" ? "Checkout" : "Footer"} · ${esc(x.at)}</small></li>`).join("")}</ul>${r.count > r.recent.length ? `<small class="muted">Showing the latest ${r.recent.length}. Export to see everyone.</small>` : ""}`
+        : '<small class="muted">No sign-ups yet.</small>';
+    } catch (e) { box.innerHTML = `<small class="muted">${esc(e.message)}</small>`; }
   }
 
   function render() {

@@ -79,6 +79,11 @@
     <div class="titlebar"><h1>Marketing</h1><button class="link" id="mRefresh">Refresh</button></div>
     <div class="sum-tiles" id="mTiles"></div>
     <div class="m-sec m-theme" id="mTheme"></div>
+    <div class="m-sec" id="mSubs">
+      <div class="m-h"><h2>Email sign-ups</h2><a class="btn ghost" id="mSubsCsv" href="/api/admin/subscribers?csv=1" download>Export for Mailchimp</a></div>
+      <p class="m-lede">People who signed up in the shop footer, or ticked “Send me news and offers” at checkout. Export the file and import it into Mailchimp (Audience → Add contacts → Import contacts → Upload a file).</p>
+      <div id="mSubsBody"><small class="muted">Loading…</small></div>
+    </div>
     <div class="m-sec">
       <div class="m-h"><h2>Home page banner</h2></div>
       <p class="m-lede">The big photo with a headline at the top of the shop. Add several photos and they fade from one to the next behind the headline.</p>
@@ -128,7 +133,7 @@
 <script src="/assets/js/admin.js?v=19"></script>
 <script src="/assets/js/stock.js?v=54"></script>
 <script src="/assets/js/invoices.js?v=8"></script>
-<script src="/assets/js/marketing.js?v=19"></script>
+<script src="/assets/js/marketing.js?v=20"></script>
 <script src="/assets/js/affiliates.js?v=3"></script>
 </body>
 </html>
