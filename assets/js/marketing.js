@@ -70,9 +70,11 @@
     const box = $("#mSubsBody"); if (!box) return;
     try {
       const r = await api("/api/admin/subscribers");
-      box.innerHTML = r.count ? `<p><b>${r.count}</b> ${r.count === 1 ? "person" : "people"} · ${r.footer} from the footer · ${r.checkout} from checkout</p>
+      const mcLine = r.mailchimp ? `<p class="mc-st"><b>Mailchimp: connected.</b> New sign-ups go straight into Mailchimp${r.waiting ? ` · ${r.waiting} not sent yet <button type="button" class="link" id="mSubsSync">Send now</button>` : " · everyone is in Mailchimp"}.</p>` : `<p class="mc-st"><b>Mailchimp: not connected.</b> Sign-ups are kept here. Export them, or add the MAILCHIMP_API_KEY secret in Cloudflare to send them automatically.</p>`;
+      box.innerHTML = mcLine + (r.count ? `<p><b>${r.count}</b> ${r.count === 1 ? "person" : "people"} · ${r.footer} from the footer · ${r.checkout} from checkout</p>
         <ul class="hist">${r.recent.map((x) => `<li><b>${esc(x.email)}</b>${x.name ? ` · ${esc(x.name)}` : ""}<small>${x.source === "checkout" ? "Checkout" : "Footer"} · ${esc(x.at)}</small></li>`).join("")}</ul>${r.count > r.recent.length ? `<small class="muted">Showing the latest ${r.recent.length}. Export to see everyone.</small>` : ""}`
-        : '<small class="muted">No sign-ups yet.</small>';
+        : '<small class="muted">No sign-ups yet.</small>');
+      const sy = $("#mSubsSync"); if (sy) sy.onclick = async () => { sy.disabled = true; try { let x; do { x = await api("/api/admin/subscribers", { method: "POST", body: JSON.stringify({ sync: true }) }); if (x.error) throw new Error(x.error); } while (x.left && x.sent); toast(x.left ? `Some didn't send: ${x.error || "please try again"}` : "Everyone is in Mailchimp"); } catch (e) { toast(e.message); } renderSubs(); };
     } catch (e) { box.innerHTML = `<small class="muted">${esc(e.message)}</small>`; }
   }
 

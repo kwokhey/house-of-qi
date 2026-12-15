@@ -5,6 +5,7 @@
  * (whsec_…, from the webhook destination in Stripe), and the event is then re-fetched from Stripe
  * with the shop's own key, so a fake request can't trigger anything.
  */
+import { hasMailchimp, pushSubscriber } from "../_lib/mailchimp.js";
 import { stripe, json } from "../_lib/stripe.js";
 import { db, hasDB } from "../_lib/db.js";
 import { recordSession } from "../_lib/inventory.js";
@@ -12,7 +13,7 @@ import { notifyOrder, balancePaidAlert } from "../_lib/notify.js";
 
 const TYPES = ["checkout.session.completed", "checkout.session.async_payment_succeeded"];
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.STRIPE_SECRET_KEY) return json({ ok: false }, 503);
   const raw = await request.text();
   // one signing secret per Stripe account (House of Qi's own, and the earlier shared one)
@@ -54,6 +55,7 @@ export async function onRequestPost({ request, env }) {
   if ((s.metadata || {}).marketing === "yes") {
     const c = s.customer_details || {}, em = String(c.email || "").trim().toLowerCase();
     try { if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) await D.prepare("INSERT INTO subscribers (email, name, source, created_at, ip_country) VALUES (?, ?, 'checkout', ?, ?) ON CONFLICT(email) DO UPDATE SET name = CASE WHEN subscribers.name = '' THEN excluded.name ELSE subscribers.name END").bind(em.slice(0, 200), String(c.name || "").slice(0, 120), Date.now(), String((c.address || {}).country || "")).run(); } catch (e) { console.error("subscriber", e.message); }
+    if (hasMailchimp(env) && em) { const p = pushSubscriber(env, D, { email: em, name: c.name || "", source: "checkout" }).catch((e) => console.error("mailchimp", e.message)); if (waitUntil) waitUntil(p); else await p; }
   }
   let sent = false;
   try { sent = await notifyOrder(env, D, s); } catch (e) { console.error("notify", e.message); }
