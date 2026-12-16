@@ -252,7 +252,7 @@ export const stoneMeaning = (stone) => MEANINGS[textKey(stone)] || stoneBelief(s
 const BASE_RULES = [
   [/golden rutil|gold rutil/, "golden rutile"], [/copper rutil/, "copper rutilated quartz"], [/multi.*rutil/, "multi-colour rutilated quartz"],
   [/tourmalinated/, "tourmalinated quartz"], [/rutil/, "rutilated quartz"], [/rabbit hair/, "rabbit hair quartz"],
-  [/rose quartz/, "rose quartz"], [/lavender amethyst/, "lavender amethyst"], [/ametrine/, "ametrine"], [/amethyst/, "amethyst"],
+  [/strawberry quartz/, "strawberry quartz"], [/smoky quartz/, "smoky quartz"], [/tridacna/, "tridacna"], [/mixed crystal/, "rose quartz"], [/rose quartz/, "rose quartz"], [/lavender amethyst/, "lavender amethyst"], [/ametrine/, "ametrine"], [/amethyst/, "amethyst"],
   [/citrine/, "citrine"], [/clear quartz/, "clear quartz"], [/koi/, "koi quartz"],
   [/green phantom/, "green phantom quartz"], [/white.*phantom|thousand.*phantom|half-bowl/, "white phantom quartz"], [/phantom/, "multicolour phantom quartz"],
   [/super seven/, "super seven"], [/azeztulite/, "azeztulite"], [/tanzania sun/, "tanzania sunstone"], [/sun ?stone|rainbow lattice/, "sunstone"],
@@ -266,7 +266,7 @@ const BASE_RULES = [
   [/serpentine/, "serpentine"], [/rhodochrosite/, "rhodochrosite"], [/rhodonite/, "rhodonite"], [/thulite/, "thulite (norway)"], [/larimar/, "larimar"],
   [/lapis/, "lapis lazuli"], [/angelite/, "angelite"], [/blue apatite/, "blue apatite"], [/blue lace/, "blue lace agate"], [/blue onyx/, "blue onyx"],
   [/boulder opal/, "boulder opal"], [/blue opal/, "blue opal"], [/black tourmaline/, "black tourmaline"], [/tourmaline/, "tourmaline"],
-  [/amber/, "baltic amber"], [/moss agate/, "moss agate"], [/fluorite/, "fluorite"], [/morganite/, "morganite"], [/aquamarine/, "aquamarine"], [/purple radiance/, "amethyst"],
+  [/amber/, "baltic amber"], [/moss agate/, "moss agate"], [/fluorite/, "fluorite"], [/morganite/, "morganite"], [/aquamarine/, "aquamarine"], [/purple radiance|purple gemstone/, "amethyst"],
 ];
 export function stoneBases(stone) {
   const parts = String(stone || "").toLowerCase().split(/\s*(?:&|,|\+|\band\b)\s*/).filter(Boolean);
