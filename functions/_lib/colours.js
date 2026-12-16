@@ -22,7 +22,7 @@ export const isColour = (k) => KEYS.has(k);
 const WORDS = [
   [/purple|violet|lavender|lilac/i, "purple"], [/blue|aqua|teal/i, "blue"], [/green/i, "green"], [/pink|rose\b/i, "pink"],
   [/\bred\b|orange|cherry/i, "red"], [/gold|golden|yellow|honey|champagne/i, "gold"], [/brown|coffee|chocolate/i, "brown"],
-  [/black|grey|gray|smoky/i, "black"], [/white|clear|snow|ice/i, "white"],
+  [/black|grey|gray|smoky/i, "black"], [/white|clear|snow|\bice\b/i, "white"],
 ];
 const STONES = {
   purple: ["amethyst", "lavender amethyst", "auralite", "lepidolite", "charoite", "phosphosiderite", "kunzite", "ametrine", "sugilite", "super seven"],
@@ -39,15 +39,37 @@ const STONES = {
 const BY_STONE = {};
 for (const [k, list] of Object.entries(STONES)) for (const s of list) BY_STONE[s] = k;
 
-/** Automatic colour for a stock row { stone, variant } */
+/**
+ * Automatic colour for a stock row { stone, variant }.
+ * 1. A colour word in the details ("Deep purple", "Size 11, pink") — but not metal ("18k gold", "silver"),
+ *    string colour ("pink string") or accents after "with" ("with aquamarine beads").
+ * 2. Names that say multicolour / candy / four seasons → Multi-colour.
+ * 3. The FIRST stone in the name decides ("Rose Quartz & Red-Brown Mica" → pink): a colour word at its start
+ *    ("Red Garnet", "Yellow Koi"), else the stone list, else a stone named in brackets ("Sea Bracelet (Larimar)").
+ */
+const clean = (t) => String(t || "").toLowerCase().replace(/['’]/g, "");
+const findStone = (t) => {
+  if (!t) return "";
+  if (BY_STONE[t]) return BY_STONE[t];
+  const hit = Object.keys(BY_STONE).sort((a, b) => b.length - a.length).find((k) => t.includes(k));
+  return hit ? BY_STONE[hit] : "";
+};
+const wordColour = (t, skipSmoky) => { for (const [re, k] of WORDS) { if (skipSmoky && k === "black" && !/black|grey|gray/.test(t)) continue; if (re.test(t)) return k; } return ""; };
+
 export function autoColour(r) {
-  for (const [re, k] of WORDS) if (re.test(r.variant || "")) return k;
-  const s = String(r.stone || "").toLowerCase().replace(/\s*\(.*\)\s*/g, "").replace(/['’]/g, "").trim();
-  if (BY_STONE[s]) return BY_STONE[s];
-  // partial match, longest first ("green garnet" before "garnet")
-  const hit = Object.keys(BY_STONE).sort((a, b) => b.length - a.length).find((k) => s.includes(k));
-  if (hit) return BY_STONE[hit];
-  for (const [re, k] of WORDS) if (re.test(s)) return k;
-  return "multi";
+  const det = clean(r.variant)
+    .replace(/\b(with|w\/)\b.*$/, " ")                                   // accents: "with aquamarine beads"
+    .replace(/\b\w+\s+(string|cord|thread|rope)\b/g, " ")                  // "pink string"
+    .replace(/\b(\d+k\s*)?(white |rose |yellow )?(gold|silver|platinum)\b|\bdiamonds?\b/g, " "); // metal
+  const fromDet = wordColour(det);
+  if (fromDet) return fromDet;
+  const name = clean(r.stone).replace(/black currant/g, "currant");
+  if (/multi-?colou?r(ed)?\b|candy|four seasons|mixed colou?r/.test(name + " " + clean(r.variant))) return "multi";
+  const paren = (name.match(/\(([^)]*)\)/) || [])[1] || "";
+  const bare = name.replace(/\s*\(.*?\)\s*/g, " ").replace(/\s+/g, " ").trim();
+  const first = bare.split(/\s*(?:&|,|\+)\s*/)[0] || bare;
+  return wordColour(first.split(" ").slice(0, 2).join(" "), true)
+    || findStone(first) || findStone(paren.trim()) || findStone(bare)
+    || wordColour(bare, true) || "multi";
 }
 export const colourOf = (r) => (isColour(r.colour) ? r.colour : autoColour(r));
