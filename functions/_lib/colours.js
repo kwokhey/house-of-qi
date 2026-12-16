@@ -28,10 +28,10 @@ const STONES = {
   purple: ["amethyst", "lavender amethyst", "auralite", "lepidolite", "charoite", "phosphosiderite", "kunzite", "ametrine", "sugilite", "super seven"],
   blue: ["larimar", "blue opal", "boulder opal", "blue lace agate", "blue apatite", "angelite", "blue onyx", "lapis lazuli", "chrysocolla", "aquamarine", "blue topaz", "kyanite", "sodalite", "amazonite"],
   green: ["green garnet", "diopside", "emerald", "variscite", "seraphinite", "jade", "moss agate", "green aventurine", "serpentine", "malachite", "peridot", "unakite", "prehnite", "green phantom", "moldavite", "chrysoprase", "epidote"],
-  pink: ["rose quartz", "strawberry quartz", "rhodochrosite", "rhodonite", "morganite", "thulite", "pink opal", "pink calcite"],
+  pink: ["mixed crystal", "rose quartz", "strawberry quartz", "rhodochrosite", "rhodonite", "morganite", "thulite", "pink opal", "pink calcite"],
   red: ["almandine", "hessonite", "garnet", "tanzania sunstone", "sunstone", "eudialyte", "carnelian", "red jasper", "south red agate", "ruby", "koi", "sun stone", "rainbow lattice"],
   gold: ["golden rutile", "golden healer", "yellow calcite", "amber", "baltic amber", "mica", "golden labradorite", "citrine", "libyan glass", "pyrite", "rabbit hair", "rutilated quartz", "azeztulite", "yellow koi"],
-  brown: ["tiger eye", "tigers eye", "smoky quartz", "bronzite", "petrified wood", "copper rutilated"],
+  brown: ["tiger eye", "tigers eye", "smoky quartz", "bronzite", "petrified wood", "copper rutilated quartz"],
   black: ["black tourmaline", "tektite", "labradorite", "obsidian", "onyx", "black onyx", "hematite", "nuummite", "eclipsite"],
   white: ["clear quartz", "selenite", "moonstone", "howlite", "tridacna", "tourmalinated quartz", "white jade", "pearl", "white phantom", "thousands layer phantom", "half-bowl phantom"],
   multi: ["fluorite", "multi-colour rutilated quartz", "tourmaline", "rainbow tourmaline", "ocean jasper", "mookaite jasper", "petersite", "picture jasper", "4 seasons phantom", "multicolour phantom", "four seasons phantom", "ammolite"],
@@ -58,7 +58,7 @@ const wordColour = (t, skipSmoky) => { for (const [re, k] of WORDS) { if (skipSm
 
 export function autoColour(r) {
   const det = clean(r.variant)
-    .replace(/\b(with|w\/)\b.*$/, " ")                                   // accents: "with aquamarine beads"
+    .replace(/(\bwith\b|\bw\/).*$/, " ")                                   // accents: "with aquamarine beads"
     .replace(/\b\w+\s+(string|cord|thread|rope)\b/g, " ")                  // "pink string"
     .replace(/\b(\d+k\s*)?(white |rose |yellow )?(gold|silver|platinum)\b|\bdiamonds?\b/g, " "); // metal
   const fromDet = wordColour(det);
