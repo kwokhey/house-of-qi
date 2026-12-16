@@ -1368,7 +1368,8 @@
         "Amethyst",
         "Lavender Amethyst",
         "Rose Quartz",
-        "Auralite"
+        "Auralite",
+        "Ametrine"
       ]
     },
     {
@@ -1393,7 +1394,8 @@
         "Clear Quartz",
         "Tanzania Sunstone",
         "Tiger Eye",
-        "Golden Healer"
+        "Golden Healer",
+        "White Phantom Quartz"
       ]
     },
     {
@@ -1407,7 +1409,9 @@
         "Malachite",
         "Variscite",
         "Seraphinite",
-        "Green Aventurine"
+        "Green Aventurine",
+        "Chrysoprase",
+        "Green Phantom Quartz"
       ]
     },
     {
@@ -1431,7 +1435,8 @@
         "Almandine (Red Garnet)",
         "Rhodochrosite",
         "Eudialyte",
-        "Thulite (Norway)"
+        "Thulite (Norway)",
+        "South Red Agate"
       ]
     },
     {
@@ -1443,7 +1448,8 @@
         "Peridot",
         "Golden Rutile",
         "Tiger Eye",
-        "Diopside"
+        "Diopside",
+        "Sunstone"
       ]
     },
     {
@@ -1482,7 +1488,11 @@
         "Golden Rutile",
         "Amber",
         "Baltic Amber",
-        "Green Aventurine"
+        "Green Aventurine",
+        "Citrine",
+        "Topaz",
+        "Rutilated Quartz",
+        "Ametrine"
       ]
     },
     {
@@ -1494,7 +1504,8 @@
         "Auralite",
         "Lapis Lazuli",
         "Larimar",
-        "Angelite"
+        "Angelite",
+        "Topaz"
       ]
     }
   ],
@@ -1515,7 +1526,13 @@
         "Tektite",
         "Eudialyte",
         "Tourmalinated Quartz",
-        "Blue Onyx"
+        "Blue Onyx",
+        "Red Jasper",
+        "South Red Agate",
+        "Obsidian",
+        "Eclipsite",
+        "Ammolite",
+        "Koi Quartz"
       ]
     },
     {
@@ -1533,7 +1550,10 @@
         "Amber",
         "Baltic Amber",
         "Moonstone",
-        "Ocean Jasper"
+        "Ocean Jasper",
+        "Sunstone",
+        "Koi Quartz",
+        "Copper Rutilated Quartz"
       ]
     },
     {
@@ -1553,7 +1573,15 @@
         "Golden Labradorite",
         "Mica",
         "Libyan Glass",
-        "Peridot"
+        "Peridot",
+        "Citrine",
+        "Rutilated Quartz",
+        "Copper Rutilated Quartz",
+        "Azeztulite",
+        "Ametrine",
+        "Topaz",
+        "Sunstone",
+        "Golden Rutilated Quartz"
       ]
     },
     {
@@ -1582,7 +1610,11 @@
         "Seraphinite",
         "Moss Agate",
         "Unakite",
-        "Serpentine"
+        "Serpentine",
+        "Pink Calcite",
+        "Chrysoprase",
+        "Epidote",
+        "Green Phantom Quartz"
       ]
     },
     {
@@ -1601,7 +1633,8 @@
         "Angelite",
         "Chrysocolla",
         "Blue Opal",
-        "Boulder Opal"
+        "Boulder Opal",
+        "Aquamarine"
       ]
     },
     {
@@ -1618,7 +1651,10 @@
         "Labradorite",
         "Fluorite",
         "Petersite",
-        "Auralite"
+        "Auralite",
+        "Sugilite",
+        "Charoite",
+        "Super Seven"
       ]
     },
     {
@@ -1637,7 +1673,15 @@
         "Selenite",
         "Phosphosiderite",
         "Multi-colour Rutilated Quartz",
-        "Tourmaline"
+        "Tourmaline",
+        "Sugilite",
+        "Charoite",
+        "Super Seven",
+        "Azeztulite",
+        "White Phantom Quartz",
+        "Multicolour Phantom Quartz",
+        "Rabbit Hair Quartz",
+        "Ametrine"
       ]
     }
   ],

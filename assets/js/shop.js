@@ -245,7 +245,8 @@ function defaults(m){const s={};for(const g of m.groups)s[g.id]=g.type==='many'?
 const labNote=m=>/labradorite/i.test((m.stone||'')+' '+(m.name||''))&&/pendant/i.test(((m.art&&m.art.type)||'')+' '+(m.name||''));
 const mto=m=>/rose quartz/i.test(m.stone||'')&&/ring/i.test((m.art&&m.art.type)||'');
 /* ---------- product sheet: choose the exact piece, gift card with live preview ---------- */
-const chakraOf=m=>(CFG.chakras||[]).map((c,i)=>({...c,i})).filter(c=>c.stones.some(x=>x.toLowerCase()===String(m.stone).toLowerCase()));
+const basesOf=m=>(m.bases&&m.bases.length?m.bases:[String(m.stone||'').toLowerCase()]);
+const chakraOf=m=>{const b=basesOf(m);return(CFG.chakras||[]).map((c,i)=>({...c,i})).filter(c=>c.stones.some(x=>b.includes(x.toLowerCase())))};
 const isSample=m=>/\/samples\//.test(m.image||'');
 function cardOptOf(m){for(const g of m.groups)if(g.type==='many')for(const o of g.opts)if(/card/i.test(o[1]))return[g.id,o[0]];return null}
 const cardOn=()=>{const c=DR&&cardOptOf(DR.m);return!!(c&&DR.sel[c[0]]&&DR.sel[c[0]].includes(c[1]))};
@@ -527,11 +528,11 @@ const ACT={
   colls(){closeMega();const ids=[...new Set((CFG.curated||[]).flatMap(c=>c.ids))];showFiltered('Premium <em>Collectibles</em>','',byIds(ids))},
   coll(el){closeMega();const c=(CFG.curated||[]).find(x=>String(x.id)===el.dataset.id);if(!c)return;$('#q').value=c.name;showFiltered(esc(c.name)+(c.zh?` <span class="zh">${esc(c.zh)}</span>`:''),c.blurb?esc(c.blurb):'',byIds(c.ids))},
   birth(el){closeMega();const b=(CFG.birthstones||[])[+el.dataset.i];if(!b)return;const want=new Set(b.stones.map(x=>x.toLowerCase()));$('#q').value=`${b.m} · ${b.gem}`;
-    const items=CAT.filter(m=>want.has(String(m.stone).toLowerCase()));
+    const items=CAT.filter(m=>basesOf(m).some(x=>want.has(x)));
     showFiltered(`<i class="bs-res"><img src="/assets/img/birth/${b.img}.webp" alt="">${esc(b.m)} <em>${esc(b.gem)}</em></i>`,esc(b.note),items);
     if(!items.length&&CFG.whatsapp)$('#results').insertAdjacentHTML('beforeend',`<p class="empty-q"><a class="wa" href="https://wa.me/${encodeURIComponent(CFG.whatsapp)}?text=${encodeURIComponent('Hi House of Qi, do you have any '+b.m+' birthstone ('+b.gem+') pieces?')}" target="_blank" rel="noopener">${IC.wa}Ask us about ${esc(b.gem)} on WhatsApp</a></p>`)},
   chakra(el){closeMega();if($("#sheet").classList.contains("open"))closeDetail();const c=(CFG.chakras||[])[+el.dataset.i];if(!c)return;const want=new Set(c.stones.map(x=>x.toLowerCase()));$('#q').value=`${c.name} chakra`;
-    const items=CAT.filter(m=>want.has(String(m.stone).toLowerCase()));
+    const items=CAT.filter(m=>basesOf(m).some(x=>want.has(x)));
     showFiltered(`<i class="bs-res"><img src="/assets/img/chakra/${c.k}.svg" alt="">${esc(c.name)} <em>chakra</em></i>`,`${esc(c.sk)} · ${esc(c.where)}`,items);
     const r=$('#results');const head=r.querySelector('.res-head');const box=`<div class="ck-about" style="--ck:${c.colour}"><b>${esc(c.theme)}</b><p>${esc(c.about)}</p><small>Stones: ${c.stones.map(esc).join(' · ')}</small></div>`;
     if(head)head.insertAdjacentHTML('afterend',box);else r.insertAdjacentHTML('afterbegin',box)},

@@ -243,3 +243,35 @@ const extraMeaning = (stone) => { const k = stoneKey(stone); for (const n of Obj
 
 /** The meaning shown on a product: the long meaning if written, otherwise the one-line belief, otherwise a matching house meaning */
 export const stoneMeaning = (stone) => MEANINGS[textKey(stone)] || stoneBelief(stone) || extraMeaning(stone);
+
+/**
+ * The plain stone(s) a piece is made of, for Shop by chakra / birthstone.
+ * "Bolivian Amethyst" → ["amethyst"], "Aventurine & Rose Quartz" → ["green aventurine", "rose quartz"],
+ * "Sun Stone Grade 6AA" → ["sunstone"]. Names match the stone lists in data/catalog.json (lower case).
+ */
+const BASE_RULES = [
+  [/golden rutil|gold rutil/, "golden rutile"], [/copper rutil/, "copper rutilated quartz"], [/multi.*rutil/, "multi-colour rutilated quartz"],
+  [/tourmalinated/, "tourmalinated quartz"], [/rutil/, "rutilated quartz"], [/rabbit hair/, "rabbit hair quartz"],
+  [/rose quartz/, "rose quartz"], [/lavender amethyst/, "lavender amethyst"], [/ametrine/, "ametrine"], [/amethyst/, "amethyst"],
+  [/citrine/, "citrine"], [/clear quartz/, "clear quartz"], [/koi/, "koi quartz"],
+  [/green phantom/, "green phantom quartz"], [/white.*phantom|thousand.*phantom|half-bowl/, "white phantom quartz"], [/phantom/, "multicolour phantom quartz"],
+  [/super seven/, "super seven"], [/azeztulite/, "azeztulite"], [/tanzania sun/, "tanzania sunstone"], [/sun ?stone|rainbow lattice/, "sunstone"],
+  [/hessonite|orange garnet/, "hessonite (orange garnet)"], [/green garnet/, "green garnet"], [/garnet|almandine/, "almandine (red garnet)"],
+  [/red jasper/, "red jasper"], [/mookaite/, "mookaite jasper"], [/ocean jasper/, "ocean jasper"], [/red agate/, "south red agate"],
+  [/jade/, "jade"], [/aventurine/, "green aventurine"], [/tiger.?s? ?eye/, "tiger eye"], [/obsidian/, "obsidian"],
+  [/golden labradorite/, "golden labradorite"], [/labradorite/, "labradorite"], [/moonstone/, "moonstone"], [/selenite/, "selenite"],
+  [/peridot/, "peridot"], [/emerald/, "emerald"], [/malachite/, "malachite"], [/chrysocolla/, "chrysocolla"], [/chrysoprase/, "chrysoprase"],
+  [/sugilite/, "sugilite"], [/charoite/, "charoite"], [/epidote/, "epidote"], [/ammolite/, "ammolite"], [/eclipsite/, "eclipsite"],
+  [/pink calcite/, "pink calcite"], [/yellow calcite/, "yellow calcite"], [/topaz/, "topaz"], [/tektite/, "tektite"], [/unakite/, "unakite"],
+  [/serpentine/, "serpentine"], [/rhodochrosite/, "rhodochrosite"], [/rhodonite/, "rhodonite"], [/thulite/, "thulite (norway)"], [/larimar/, "larimar"],
+  [/lapis/, "lapis lazuli"], [/angelite/, "angelite"], [/blue apatite/, "blue apatite"], [/blue lace/, "blue lace agate"], [/blue onyx/, "blue onyx"],
+  [/boulder opal/, "boulder opal"], [/blue opal/, "blue opal"], [/black tourmaline/, "black tourmaline"], [/tourmaline/, "tourmaline"],
+  [/amber/, "baltic amber"], [/moss agate/, "moss agate"], [/fluorite/, "fluorite"], [/morganite/, "morganite"], [/aquamarine/, "aquamarine"], [/purple radiance/, "amethyst"],
+];
+export function stoneBases(stone) {
+  const parts = String(stone || "").toLowerCase().split(/\s*(?:&|,|\+|\band\b)\s*/).filter(Boolean);
+  const out = new Set();
+  for (const p of parts) { const hit = BASE_RULES.find(([re]) => re.test(p)); if (hit) out.add(hit[1]); }
+  const whole = stoneKey(stone); if (whole) out.add(whole);
+  return [...out];
+}
