@@ -28,7 +28,7 @@ const STONES = {
   purple: ["amethyst", "lavender amethyst", "auralite", "lepidolite", "charoite", "phosphosiderite", "kunzite", "ametrine", "sugilite", "super seven"],
   blue: ["larimar", "blue opal", "boulder opal", "blue lace agate", "blue apatite", "angelite", "blue onyx", "lapis lazuli", "chrysocolla", "aquamarine", "blue topaz", "kyanite", "sodalite", "amazonite"],
   green: ["green garnet", "diopside", "emerald", "variscite", "seraphinite", "jade", "moss agate", "green aventurine", "serpentine", "malachite", "peridot", "unakite", "prehnite", "green phantom", "moldavite", "chrysoprase", "epidote"],
-  pink: ["mixed crystal", "rose quartz", "strawberry quartz", "rhodochrosite", "rhodonite", "morganite", "thulite", "pink opal", "pink calcite"],
+  pink: ["rose quartz", "strawberry quartz", "rhodochrosite", "rhodonite", "morganite", "thulite", "pink opal", "pink calcite"],
   red: ["almandine", "hessonite", "garnet", "tanzania sunstone", "sunstone", "eudialyte", "carnelian", "red jasper", "south red agate", "ruby", "koi", "sun stone", "rainbow lattice"],
   gold: ["golden rutile", "golden healer", "yellow calcite", "amber", "baltic amber", "mica", "golden labradorite", "citrine", "libyan glass", "pyrite", "rabbit hair", "rutilated quartz", "azeztulite", "yellow koi"],
   brown: ["tiger eye", "tigers eye", "smoky quartz", "bronzite", "petrified wood", "copper rutilated quartz"],
