@@ -159,5 +159,28 @@
     }
   }
 
-  window.addEventListener('DOMContentLoaded',()=>{petals();trail();try{music()}catch(e){console.warn(e)}});
+
+  /* ---- 8. Firecracker strings: shorter as you scroll down (crackers pop off), longer again as you scroll up ---- */
+  function crackers(){
+    const home=document.getElementById('home');if(!home)return;
+    const wide=()=>innerWidth>=1100;
+    const mk=side=>{const N=side==='l'||wide()?16:10;const w=document.createElement('div');w.className='cn-crk '+side;w.setAttribute('aria-hidden','true');
+      w.innerHTML='<span class="ck-knot"></span><span class="ck-rope"></span>'+Array.from({length:N},(_,i)=>`<i class="${i%2?'b':'a'}" style="--i:${i}"></i>`).join('')+'<span class="ck-fuse"></span>';
+      document.body.appendChild(w);return{w,N,n:N,items:[...w.querySelectorAll('i')]}};
+    let S=[];const build=()=>{S.forEach(o=>o.w.remove());S=[mk('r')];if(wide())S.push(mk('l'))};build();
+    let lw=wide();addEventListener('resize',()=>{if(wide()!==lw){lw=wide();build();upd()}});
+    const pop=(o,i)=>{const it=o.items[i];if(!it)return;const r=it.getBoundingClientRect();
+      for(let k=0;k<9;k++){const b=document.createElement('b');b.className='ck-bit';const a=Math.random()*6.283,d=14+Math.random()*26;
+        b.style.left=r.left+r.width/2+'px';b.style.top=r.top+r.height/2+'px';b.style.setProperty('--dx',Math.cos(a)*d+'px');b.style.setProperty('--dy',Math.sin(a)*d+'px');
+        b.style.setProperty('--c',k%3?'#C8283F':(k%2?'#F3D98B':'#FF8A4A'));b.style.setProperty('--r',(Math.random()*360|0)+'deg');document.body.appendChild(b);setTimeout(()=>b.remove(),700)}
+      const f=document.createElement('b');f.className='ck-flash';f.style.left=r.left+r.width/2+'px';f.style.top=r.top+r.height/2+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),420)};
+    function upd(){const max=home.scrollHeight-home.clientHeight;const p=max>0?Math.min(1,Math.max(0,home.scrollTop/max)):0;
+      S.forEach(o=>{const n=Math.round(o.N*(1-p));if(n===o.n)return;
+        if(n<o.n&&!calm){for(let i=n;i<o.n;i++)pop(o,i)}
+        o.items.forEach((it,i)=>it.classList.toggle('gone',i>=n));o.w.style.setProperty('--n',n);o.w.classList.toggle('empty',n===0);o.n=n})}
+    let tk=0;home.addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;upd()})}},{passive:true});
+    S.forEach(o=>o.w.style.setProperty('--n',o.N));upd();
+  }
+
+  window.addEventListener('DOMContentLoaded',()=>{petals();trail();try{music()}catch(e){console.warn(e)}try{crackers()}catch(e){console.warn(e)}});
 })();

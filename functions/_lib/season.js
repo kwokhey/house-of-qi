@@ -66,9 +66,9 @@ const CNY_INTRO = `<div id="cnIntro" class="cn-intro" aria-hidden="true"><i clas
 
 export function cnyTags(html, demo) {
   return html
-    .replace(/(<link rel="stylesheet" href="\/assets\/css\/shop\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="/assets/css/cny.css?v=1">`)
+    .replace(/(<link rel="stylesheet" href="\/assets\/css\/shop\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="/assets/css/cny.css?v=2">`)
     .replace(/<meta name="theme-color" content="[^"]*">/, '<meta name="theme-color" content="#B3121F">')
-    .replace(/(<script src="\/assets\/js\/art\.js)/, `${demo ? "<script>window.__CNY_DEMO=1</script>\n" : ""}<script src="/assets/js/cny.js?v=1"></script>\n$1`)
+    .replace(/(<script src="\/assets\/js\/art\.js)/, `${demo ? "<script>window.__CNY_DEMO=1</script>\n" : ""}<script src="/assets/js/cny.js?v=2"></script>\n$1`)
     .replace(/<body>/, `<body>\n${CNY_INTRO}<script>try{if(${demo ? "false" : 'sessionStorage.getItem("hq_intro_cny")'})document.getElementById("cnIntro").remove();else document.documentElement.classList.add("cn-intro-on")}catch(e){}</script>`);
 }
 
