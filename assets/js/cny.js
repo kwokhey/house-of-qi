@@ -69,7 +69,7 @@
       const x=cnySection()||'<i id="sec-cny" hidden></i>', tb=hb.querySelector('.tabs');
       if(tb)tb.insertAdjacentHTML('afterend',x);else anchor.insertAdjacentHTML('afterend',x);
     }
-    const st=hb.querySelector('.strip');if(st&&!st.dataset.cn){st.dataset.cn=1;st.innerHTML='<span class="dia"></span><span>恭喜发财 · Gong Xi Fa Cai from House of Qi</span><span class="dia"></span><span>Wishing you luck and prosperity in the Year of the Goat</span>'}
+    const st=hb.querySelector('.strip');if(st&&!st.dataset.cn){st.dataset.cn=1;st.classList.add('cn-marq');st.innerHTML='<div class="cn-track"><span><i class="dia"></i>恭喜发财 · Gong Xi Fa Cai from House of Qi<i class="dia"></i>Wishing you luck and prosperity in the Year of the Goat<i class="dia"></i>新年快乐 · Happy Chinese New Year</span><span><i class="dia"></i>恭喜发财 · Gong Xi Fa Cai from House of Qi<i class="dia"></i>Wishing you luck and prosperity in the Year of the Goat<i class="dia"></i>新年快乐 · Happy Chinese New Year</span></div>'}
     const tabs=$('#tabsIn');if(tabs&&!tabs.querySelector('.cn-tab'))tabs.insertAdjacentHTML('afterbegin','<button class="tab cn-tab" data-cgo="1">🧧 CNY</button>');
     const ft=hb.querySelector('.foot');if(ft&&!ft.querySelector('.cn-foot'))ft.insertAdjacentHTML('afterbegin','<p class="cn-foot">Gong Xi Fa Cai<span>恭喜发财 · 新年快乐 · 万事如意</span></p>');
   }
@@ -164,14 +164,16 @@
   function crackers(){
     const home=document.getElementById('home');if(!home)return;
     const wide=()=>innerWidth>=1100;
+    const tabsH=()=>{const t=document.querySelector('#home .tabs');return t&&t.offsetHeight?t.offsetHeight:0};
+    const place=()=>document.documentElement.style.setProperty('--ck-top',`calc(var(--top,60px) + var(--pin,0px) + ${tabsH()+6}px)`);
     // as many crackers as fit from under the top bars to the bottom of the screen
     const fit=(side)=>{const top=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||60)+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pin'))||0);
-      const sc=innerWidth<768?.78:1;const keep=side==='l'?24:(innerWidth>=1000?118:128); /* the right string stops above the WhatsApp button */
-      return Math.max(8,Math.floor(((innerHeight-top-keep)/sc-34)/15))};
+      const sc=innerWidth<768?.78:1;const keep=(side==='l'?24:(innerWidth>=1000?118:128))+tabsH(); /* the right string stops above the WhatsApp button */
+      return Math.max(8,Math.floor(((innerHeight-top-keep)/sc-28)/12))};
     const mk=side=>{const N=fit(side);const w=document.createElement('div');w.className='cn-crk '+side;w.setAttribute('aria-hidden','true');
       w.innerHTML='<span class="ck-knot"></span><span class="ck-rope"></span>'+Array.from({length:N},(_,i)=>`<i class="${i%2?'b':'a'}" style="--i:${i}"></i>`).join('')+'<span class="ck-fuse"></span>';
       document.body.appendChild(w);return{w,N,n:N,items:[...w.querySelectorAll('i')]}};
-    let S=[];const build=()=>{S.forEach(o=>o.w.remove());S=[mk('r')];if(wide())S.push(mk('l'))};build();
+    let S=[];const build=()=>{place();S.forEach(o=>o.w.remove());S=[mk('r')];if(wide())S.push(mk('l'))};build();
     let lw=wide(),lf=fit('r');addEventListener('resize',()=>{if(wide()!==lw||Math.abs(fit('r')-lf)>1){lw=wide();lf=fit('r');build();S.forEach(o=>o.w.style.setProperty('--n',o.N));upd()}});
     const pop=(o,i)=>{const it=o.items[i];if(!it)return;const r=it.getBoundingClientRect();
       for(let k=0;k<9;k++){const b=document.createElement('b');b.className='ck-bit';const a=Math.random()*6.283,d=14+Math.random()*26;
@@ -184,6 +186,8 @@
         o.items.forEach((it,i)=>it.classList.toggle('gone',i>=n));o.w.style.setProperty('--n',n);o.w.classList.toggle('empty',n===0);o.n=n})}
     let tk=0;home.addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;upd()})}},{passive:true});
     S.forEach(o=>o.w.style.setProperty('--n',o.N));upd();
+    // the section tabs appear once the shop has loaded: re-hang the strings below them
+    let th=tabsH();new MutationObserver(()=>{const h=tabsH();if(h!==th){th=h;build();S.forEach(o=>o.w.style.setProperty('--n',o.N));upd()}}).observe(home,{childList:true,subtree:true});
   }
 
   window.addEventListener('DOMContentLoaded',()=>{petals();trail();try{music()}catch(e){console.warn(e)}try{crackers()}catch(e){console.warn(e)}});
