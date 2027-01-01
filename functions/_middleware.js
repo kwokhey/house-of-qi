@@ -35,6 +35,10 @@ export async function onRequest({ request, next, env }) {
     url.hostname = "houseofqi.shop"; url.protocol = "https:"; url.port = "";
     return Response.redirect(url.toString(), 301);
   }
+  // /CNY (any capitals) → the Chinese New Year preview at /cny
+  if (/^\/cny\/?$/i.test(url.pathname) && url.pathname !== "/cny" && (request.method === "GET" || request.method === "HEAD")) {
+    url.pathname = "/cny"; return Response.redirect(url.toString(), 302);
+  }
   if (crossSiteAdminWrite(request, url)) {
     return new Response(JSON.stringify({ error: "Request blocked." }), { status: 403, headers: { "Content-Type": "application/json" } });
   }

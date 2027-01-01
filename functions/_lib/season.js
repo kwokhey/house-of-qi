@@ -61,7 +61,19 @@ export async function setTheme(D, on) {
 }
 
 /** Add the theme's stylesheet and script to a shop page */
+/** Chinese New Year welcome (red lanterns, fireworks, gold greeting) — shown once per visit, every visit on the /cny demo */
+const CNY_INTRO = `<div id="cnIntro" class="cn-intro" aria-hidden="true"><i class="ci-up" style="--x:6%;--w:22px;--t:5.2s;--d:0.2s"></i><i class="ci-up" style="--x:14%;--w:16px;--t:6s;--d:1.1s"></i><i class="ci-up" style="--x:23%;--w:26px;--t:4.8s;--d:0.6s"></i><i class="ci-up" style="--x:33%;--w:18px;--t:5.6s;--d:1.6s"></i><i class="ci-up" style="--x:44%;--w:14px;--t:6.2s;--d:0.3s"></i><i class="ci-up" style="--x:56%;--w:24px;--t:5s;--d:1.2s"></i><i class="ci-up" style="--x:64%;--w:16px;--t:5.8s;--d:0.8s"></i><i class="ci-up" style="--x:73%;--w:28px;--t:4.6s;--d:0.1s"></i><i class="ci-up" style="--x:82%;--w:18px;--t:5.4s;--d:1.4s"></i><i class="ci-up" style="--x:91%;--w:22px;--t:5s;--d:0.5s"></i><i class="ci-up" style="--x:39%;--w:20px;--t:5.6s;--d:2.1s"></i><i class="ci-up" style="--x:68%;--w:14px;--t:6s;--d:2.4s"></i><i class="ci-up" style="--x:18%;--w:20px;--t:5.2s;--d:2.6s"></i><i class="ci-up" style="--x:87%;--w:16px;--t:5.8s;--d:2.2s"></i><canvas class="ci-fx"></canvas><span class="ci-hang l"><b></b><i></i><b></b><u></u></span><span class="ci-hang r"><b></b><i></i><b></b><u></u></span><span class="ci-c"><span class="ci-fu"><span>福</span></span><span class="ci-zh">恭喜发财</span><span class="ci-t">Happy Chinese New Year</span><span class="ci-s">from House of Qi</span><span class="ci-line"></span><span class="ci-tap">Tap to enter</span></span></div>`;
+
+export function cnyTags(html, demo) {
+  return html
+    .replace(/(<link rel="stylesheet" href="\/assets\/css\/shop\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="/assets/css/cny.css?v=1">`)
+    .replace(/<meta name="theme-color" content="[^"]*">/, '<meta name="theme-color" content="#B3121F">')
+    .replace(/(<script src="\/assets\/js\/art\.js)/, `${demo ? "<script>window.__CNY_DEMO=1</script>\n" : ""}<script src="/assets/js/cny.js?v=1"></script>\n$1`)
+    .replace(/<body>/, `<body>\n${CNY_INTRO}<script>try{if(${demo ? "false" : 'sessionStorage.getItem("hq_intro_cny")'})document.getElementById("cnIntro").remove();else document.documentElement.classList.add("cn-intro-on")}catch(e){}</script>`);
+}
+
 export function themeTags(html, theme) {
+  if (theme && theme.name === "cny") return cnyTags(html, false);
   if (!theme || theme.name !== "christmas") return html;
   return html
     .replace(/(<link rel="stylesheet" href="\/assets\/css\/shop\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="/assets/css/christmas.css?v=23">`)

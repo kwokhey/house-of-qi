@@ -1,0 +1,173 @@
+/* HOUSE OF QI · Chinese New Year theme (same features as the Christmas theme) */
+:root{
+  --cred:#B3121F; --cred-deep:#7A0A12; --cred-soft:#C8283F; --cgold:#D4A647; --cgold-hi:#F3D98B; --cgold-deep:#9C7426;
+  --paper:#F6E7DA; --card:#FCF4EC;
+}
+/* cursors: the owner's Chinese New Year set will be added here (assets/img/cursor-cny/…) */
+
+/* ---- sparkle trail + falling petals ---- */
+.cn-spark{position:fixed;z-index:2147483646;width:7px;height:7px;margin:-3px 0 0 -3px;pointer-events:none;background:var(--c);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:cnSpark .9s ease-out forwards}
+@keyframes cnSpark{0%{opacity:1;transform:translate(0,0) scale(1.3) rotate(0)}100%{opacity:0;transform:translate(var(--dx),26px) scale(.2) rotate(140deg)}}
+#cnFall{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483640}
+
+/* ---- top bar: a string of little red lanterns ---- */
+.topbar{background:linear-gradient(180deg,var(--paper),var(--paper))}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-26px;height:30px;pointer-events:none;z-index:2;transform-origin:50% 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 30'%3E%3Cpath d='M0 1.5Q45 8 90 1.5' stroke='%239C7426' stroke-width='.7' fill='none'/%3E%3Cg transform='translate(45 4.6)'%3E%3Cpath d='M0 0v2.6' stroke='%239C7426' stroke-width='.7'/%3E%3Crect x='-3.2' y='2.4' width='6.4' height='1.8' rx='.4' fill='%23D4A647'/%3E%3Cellipse cy='9.6' rx='7' ry='6.2' fill='%23C8283F'/%3E%3Cellipse cy='9.6' rx='7' ry='6.2' fill='url(%23g)'/%3E%3Cpath d='M0 3.6v12M-3.8 4.6q-2 5 0 10M3.8 4.6q2 5 0 10' stroke='%23E9C46A' stroke-width='.5' fill='none' opacity='.8'/%3E%3Crect x='-3.2' y='15' width='6.4' height='1.8' rx='.4' fill='%23D4A647'/%3E%3Cpath d='M0 16.8v7M-1.4 16.8v6M1.4 16.8v6' stroke='%23C8283F' stroke-width='.7'/%3E%3C/g%3E%3Cdefs%3E%3CradialGradient id='g' cx='.4' cy='.35' r='.7'%3E%3Cstop offset='0' stop-color='%23FF9C7A' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%237A0A12' stop-opacity='.35'/%3E%3C/radialGradient%3E%3C/defs%3E%3C/svg%3E") 0 0/90px 30px repeat-x;
+  filter:drop-shadow(0 2px 3px rgba(122,10,18,.25));animation:cnSwing 4s ease-in-out infinite}
+@keyframes cnSwing{0%,100%{transform:rotate(0)}25%{transform:skewX(1.2deg)}75%{transform:skewX(-1.2deg)}}
+.brand{position:relative}
+/* a small lantern hangs beside the logo */
+.brand::before{content:"";position:absolute;left:-6px;top:calc(50% - 30px);width:15px;height:26px;z-index:2;pointer-events:none;transform-origin:50% 0;animation:cnLan 3.2s ease-in-out infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 28'%3E%3Cpath d='M8 0v3' stroke='%239C7426' stroke-width='.8'/%3E%3Crect x='4.6' y='2.8' width='6.8' height='1.9' rx='.4' fill='%23D4A647'/%3E%3Cellipse cx='8' cy='10.4' rx='7.4' ry='6.6' fill='%23C8283F'/%3E%3Cpath d='M8 4v13M4 5q-2 5.4 0 10.8M12 5q2 5.4 0 10.8' stroke='%23F3D98B' stroke-width='.55' fill='none'/%3E%3Crect x='4.6' y='16.2' width='6.8' height='1.9' rx='.4' fill='%23D4A647'/%3E%3Cpath d='M8 18v9M6.6 18v7.5M9.4 18v7.5' stroke='%23C8283F' stroke-width='.8'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter:drop-shadow(0 1px 2px rgba(122,10,18,.35))}
+@keyframes cnLan{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@media (min-width:768px){.brand::before{left:-8px;top:calc(50% - 34px);width:17px;height:30px}}
+
+/* ---- announcement bar: imperial red with gold ---- */
+.ann-bar{background:linear-gradient(90deg,var(--cred-deep),var(--cred) 50%,var(--cred-deep));color:var(--cgold-hi);font-weight:500;letter-spacing:.1em}
+
+/* ---- banner: warm red-gold tint ---- */
+.ban-shade{background:linear-gradient(180deg,rgba(122,10,18,.22) 0%,rgba(28,19,14,0) 24%,rgba(90,10,16,.55) 50%,rgba(60,8,12,.92) 100%)}
+.ban-eye{color:var(--cgold-hi)}
+.ban-h em{color:var(--cgold-hi)}
+.ban-btn{background:var(--cred);color:#FFF6EA}
+.ban-btn:hover{background:var(--cred-deep);color:#fff}
+
+/* ---- sale price / tags: festive red ---- */
+.off{background:var(--cred);color:#FFF4E6}
+.tag.sale,.d-tags span.sale{color:var(--cred)}
+.price.now{color:var(--cred)}
+.cn-tab{color:var(--cred)!important;font-weight:600}
+
+/* ---- Prosperity Collection ---- */
+.cn-sec{position:relative;margin:26px 0 8px;padding:44px 0 36px;color:var(--ink);
+  background:
+    radial-gradient(120% 60% at 50% 0,rgba(255,250,240,.85),rgba(255,250,240,0) 70%),
+    linear-gradient(180deg,#FBEDE2 0%,#F6E0D2 100%);
+  border-top:1px solid rgba(179,18,31,.2);border-bottom:1px solid rgba(179,18,31,.2)}
+/* red band with a gold cloud-and-coin pattern, top and bottom */
+.cn-sec::before,.cn-sec::after{content:"";position:absolute;left:0;right:0;height:12px;pointer-events:none;
+  background:radial-gradient(circle at 10px 6px,var(--cgold-hi) 0 2.2px,transparent 2.6px) 0 0/40px 12px repeat-x,
+    radial-gradient(circle at 30px 6px,transparent 0 3px,var(--cgold) 3.2px 3.9px,transparent 4.2px) 0 0/40px 12px repeat-x,
+    linear-gradient(var(--cred),var(--cred))}
+.cn-sec::before{top:0}.cn-sec::after{bottom:0}
+.cn-head{text-align:center;display:flex;flex-direction:column;align-items:center;margin-bottom:22px}
+.cn-eye{display:inline-flex;align-items:center;gap:10px;color:var(--cred);font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+.cn-eye svg{width:18px;height:18px;color:var(--cgold-deep)}
+.cn-head h3{font-size:clamp(34px,9vw,52px);margin:12px 0 2px;color:var(--cred-deep)}
+.cn-head h3 em{color:var(--cgold-deep)}
+.cn-head .zh{color:var(--cred);letter-spacing:.34em;font-size:14px}
+.cn-head p{max-width:520px;font-size:14px;line-height:1.6;color:var(--ink-2);margin:12px auto 0}
+.cn-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.cn-chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 16px;border-radius:18px;border:1px solid rgba(179,18,31,.28);background:#FFFBF5;font-size:12.5px;letter-spacing:.04em;color:var(--cred-deep);transition:background-color .25s,color .25s,border-color .25s}
+.cn-chip small{font-size:10.5px;opacity:.65}
+.cn-chip .zh2{letter-spacing:.12em}
+.cn-chip.on{background:var(--cred);border-color:var(--cred);color:#FFF3DC}
+.cn-dot{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.cn-dot.red{background:#C8283F}.cn-dot.gold{background:linear-gradient(135deg,#F3D98B,#B48A3A)}.cn-dot.green{background:#3C8A5E}
+.cn-note{min-height:1.4em;font-style:italic;font-family:var(--f-display);font-size:16px!important;color:var(--cred-deep)!important}
+.cn-grid .gc-img{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(212,166,71,.35),0 10px 24px -14px rgba(122,10,18,.45)}
+.cn-grid .gc[hidden]{display:none}
+.cn-badge{display:inline-flex;align-items:center;gap:6px;margin-top:12px;height:32px;padding:0 16px;border-radius:16px;background:var(--cred);color:var(--cgold-hi);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.cn-badge.soon{background:#FFFBF5;color:var(--cred);box-shadow:inset 0 0 0 1px rgba(179,18,31,.45)}
+.cn-badge.soon::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cred);animation:cnPulse 1.6s ease-in-out infinite}
+@keyframes cnPulse{50%{opacity:.25}}
+.cn-more-w{display:none;justify-content:center;margin-top:22px}
+.cn-more{height:42px;padding:0 26px;border-radius:21px;border:1px solid var(--cred);color:var(--cred);background:#FFFBF5;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.cn-more[hidden]{display:none}
+@media (min-width:768px){.cn-sec{padding:58px 0 48px}.cn-grid{grid-template-columns:repeat(4,1fr)}.cn-grid .cn-cut{display:none}.cn-more-w{display:flex}}
+@media (max-width:767px){
+  .cn-sec{padding:32px 0 28px;margin-top:14px}
+  .cn-grid{display:flex!important;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+  .cn-grid::-webkit-scrollbar{display:none}
+  .cn-grid>*{flex:0 0 46%;scroll-snap-align:start;min-width:0}
+}
+#sec-cny{scroll-margin-top:calc(var(--top,60px) + 56px)}
+
+/* red-packet (ang pao) badge on every discounted piece (not on sold-out ones) */
+.lead:has(.was) .lead-img,.gc:has(.was) .gc-img,.pc:has(.was) .pc-img,.ri:has(.was) .ri-img{position:relative}
+.gc:not([data-out]):has(.was) .gc-img::after,.pc:not([data-out]):has(.was) .pc-img::after,
+.lead:not([data-out]):has(.was) .lead-img::after,.ri:not([data-out]):has(.was) .ri-img::after{content:"";position:absolute;z-index:2;top:8px;left:8px;width:22px;height:28px;border-radius:4px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 28'%3E%3Crect width='22' height='28' rx='3' fill='%23C8283F'/%3E%3Cpath d='M0 3a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v5c-5 4-17 4-22 0z' fill='%23A8121F'/%3E%3Ccircle cx='11' cy='9.4' r='3.6' fill='%23F3D98B'/%3E%3Ctext x='11' y='21.5' font-family='serif' font-size='8' text-anchor='middle' fill='%23F3D98B'%3E%E7%A6%8F%3C/text%3E%3C/svg%3E") center/contain no-repeat;
+  box-shadow:0 2px 6px rgba(122,10,18,.3)}
+.ri:not([data-out]):has(.was) .ri-img::after{top:5px;left:5px;width:16px;height:21px}
+
+/* NEW tag: red sash with gold edges */
+.new-tag>span{background:linear-gradient(180deg,#C8283F,#9E1424);color:var(--cgold-hi);box-shadow:0 0 0 1px var(--cgold) inset,0 3px 8px -3px rgba(122,10,18,.55)}
+
+/* section headings get a little gold diamond */
+.sec-head h3.disp::before{content:"◆";font-size:.42em;color:var(--cgold);vertical-align:.5em;margin-right:8px}
+.cn-head h3.disp::before{content:none}
+
+/* footer greeting */
+.cn-foot{font-family:var(--f-display);font-size:24px!important;color:var(--cred)!important;display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.cn-foot span{font-family:var(--f-body);font-size:12px;letter-spacing:.3em;color:var(--cgold-deep)}
+
+/* WhatsApp button: gold and red ring + a tiny lantern */
+.wafab{overflow:visible;box-shadow:0 0 0 2px var(--cred-soft),0 0 0 4.5px var(--cgold-hi),0 10px 26px rgba(122,10,18,.35)}
+.wafab::before{content:"";position:absolute;right:-4px;top:-20px;width:16px;height:28px;z-index:2;pointer-events:none;transform-origin:50% 0;animation:cnLan 3s ease-in-out infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 28'%3E%3Cpath d='M8 0v3' stroke='%239C7426' stroke-width='.8'/%3E%3Crect x='4.6' y='2.8' width='6.8' height='1.9' rx='.4' fill='%23D4A647'/%3E%3Cellipse cx='8' cy='10.4' rx='7.4' ry='6.6' fill='%23C8283F'/%3E%3Cpath d='M8 4v13M4 5q-2 5.4 0 10.8M12 5q2 5.4 0 10.8' stroke='%23F3D98B' stroke-width='.55' fill='none'/%3E%3Crect x='4.6' y='16.2' width='6.8' height='1.9' rx='.4' fill='%23D4A647'/%3E%3Cpath d='M8 18v9M6.6 18v7.5M9.4 18v7.5' stroke='%23C8283F' stroke-width='.8'/%3E%3C/svg%3E") center/contain no-repeat}
+.wa-badge{box-shadow:0 0 0 2.5px var(--cgold-hi)}
+
+/* music on/off button, bottom-left (only shown once the song is added) */
+.cn-music{position:absolute;z-index:7;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--cred);background:#FFF8EE;box-shadow:0 0 0 1.5px var(--cred-soft),0 0 0 3.5px var(--cgold-hi),0 8px 20px -6px rgba(122,10,18,.45)}
+.cn-music svg{width:22px;height:22px}
+.cn-music.on{color:var(--cgold-hi);background:linear-gradient(180deg,#C8283F,#8E0F1C)}
+.cn-music.on svg path:not(:first-child){animation:cnPulse 1.6s ease-in-out infinite}
+.cartbar.show~.cn-music{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+#app:has(#sheet.open) .cn-music,#app:has(.screen.in:not(#home)) .cn-music{opacity:0;pointer-events:none}
+@media (min-width:1000px){.cn-music{left:max(32px,env(safe-area-inset-left,0px));bottom:32px;width:52px;height:52px}.cartbar.show~.cn-music{bottom:108px}}
+
+/* demo label */
+.cn-preview{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483641;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 16px;border-radius:12px;
+  background:rgba(122,10,18,.94);color:#FBEBD6;font-size:11px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
+.cn-preview b{color:var(--cgold-hi);font-size:12px;letter-spacing:.04em}
+@media (max-width:767px){.cn-preview{left:12px;transform:none;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:5px 11px;font-size:9.5px;align-items:flex-start}.cn-preview b{font-size:10.5px}}
+
+@media (prefers-reduced-motion:reduce){.topbar::after,.brand::before,.wafab::before{animation:none}}
+
+/* ================= Welcome: red lanterns rise, fireworks burst, gold greeting (once per visit; every visit on the demo) ================= */
+.cn-intro{position:fixed;inset:0;z-index:9999;overflow:hidden;cursor:pointer;animation:ciOut .6s ease 4.6s forwards;
+  background:radial-gradient(70% 55% at 50% 38%,rgba(200,40,63,.55),transparent 70%),radial-gradient(130% 120% at 50% 110%,#3A0509 0%,#1C0305 65%),#1C0305}
+.cn-intro .ci-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* two big lanterns swing in from the top corners */
+.cn-intro .ci-hang{position:absolute;top:-10px;width:clamp(70px,11vw,120px);aspect-ratio:.62;transform-origin:50% 0;animation:ciDrop 1s cubic-bezier(.3,1.35,.5,1) .15s both,ciSway 3s ease-in-out 1.15s infinite}
+.cn-intro .ci-hang.l{left:7%}.cn-intro .ci-hang.r{right:7%;animation-delay:.3s,1.3s}
+.cn-intro .ci-hang::before{content:"";position:absolute;left:50%;top:0;width:2px;height:22%;margin-left:-1px;background:#9C7426}
+.cn-intro .ci-hang i{position:absolute;left:0;right:0;top:22%;height:62%;border-radius:46%/50%;
+  background:radial-gradient(circle at 42% 38%,#FF8A6A 0%,#E0303F 30%,#B3121F 62%,#7A0A12 100%);
+  box-shadow:0 0 40px 10px rgba(255,90,60,.35),inset 0 0 0 1px rgba(243,217,139,.3)}
+.cn-intro .ci-hang i::before{content:"";position:absolute;inset:6% 18%;border-radius:46%/50%;border-left:1.5px solid rgba(243,217,139,.55);border-right:1.5px solid rgba(243,217,139,.55)}
+.cn-intro .ci-hang i::after{content:"福";position:absolute;inset:0;display:grid;place-items:center;font:600 clamp(22px,3.6vw,40px)/1 serif;color:#F3D98B;text-shadow:0 0 10px rgba(255,220,140,.5)}
+.cn-intro .ci-hang b{position:absolute;left:24%;right:24%;height:5%;background:linear-gradient(90deg,#9C7426,#F3D98B,#9C7426);border-radius:2px}
+.cn-intro .ci-hang b:first-of-type{top:19%}.cn-intro .ci-hang b:last-of-type{top:82%}
+.cn-intro .ci-hang u{position:absolute;left:50%;top:87%;width:6%;height:14%;margin-left:-3%;background:repeating-linear-gradient(90deg,#C8283F 0 2px,#E0303F 2px 3px);border-radius:0 0 3px 3px;text-decoration:none}
+/* small lanterns floating up */
+.cn-intro .ci-up{position:absolute;bottom:-60px;left:var(--x);width:var(--w);aspect-ratio:.7;border-radius:42%/48%;
+  background:radial-gradient(circle at 45% 35%,#FFC98A 0%,#F05A3A 40%,#B3121F 80%);box-shadow:0 0 22px 6px rgba(255,140,70,.35);opacity:.9;
+  animation:ciRise var(--t) ease-in var(--d) both}
+.cn-intro .ci-up::before,.cn-intro .ci-up::after{content:"";position:absolute;left:28%;right:28%;height:8%;background:#D4A647;border-radius:1px}
+.cn-intro .ci-up::before{top:-4%}.cn-intro .ci-up::after{bottom:-4%}
+/* greeting */
+.cn-intro .ci-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;width:min(92vw,640px)}
+.cn-intro .ci-fu{width:clamp(74px,12vw,104px);aspect-ratio:1;display:grid;place-items:center;transform:rotate(45deg);border-radius:10px;
+  background:linear-gradient(135deg,#D0303F,#9E1424);box-shadow:0 0 0 2px #F3D98B,0 0 0 6px rgba(243,217,139,.18),0 0 50px rgba(255,120,80,.45);animation:ciFu .9s cubic-bezier(.3,1.4,.5,1) .5s both}
+.cn-intro .ci-fu span{transform:rotate(-45deg);font:600 clamp(40px,6.6vw,58px)/1 serif;color:#F3D98B;text-shadow:0 0 12px rgba(255,220,140,.5)}
+.cn-intro .ci-zh{margin-top:14px;font:600 clamp(26px,6vw,44px)/1.1 serif;letter-spacing:.2em;padding-left:.2em;
+  background:linear-gradient(115deg,#9C7426 0%,#F3D98B 35%,#FFF6D6 50%,#E0B962 65%,#9C7426 100%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:ciUp .8s ease 1.05s both}
+.cn-intro .ci-t{font-family:var(--f-display,'Cormorant Garamond',serif);font-style:italic;font-size:clamp(28px,6vw,48px);line-height:1;color:#FBEBD6;animation:ciUp .8s ease 1.3s both}
+.cn-intro .ci-s{font:500 11px var(--f-body,sans-serif);letter-spacing:.32em;text-transform:uppercase;color:#E9C46A;animation:ciUp .7s ease 1.55s both}
+.cn-intro .ci-line{width:70px;height:1px;background:linear-gradient(90deg,transparent,#E9C46A,transparent);animation:ciUp .7s ease 1.65s both}
+.cn-intro .ci-tap{font:400 10.5px var(--f-body,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:rgba(251,235,214,.55);animation:ciUp .6s ease 1.9s both}
+.cn-intro.go{animation:ciOut .5s ease forwards}
+@keyframes ciDrop{from{transform:translateY(-110%)}}
+@keyframes ciSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes ciRise{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.9}100%{transform:translate3d(calc(var(--w) * .8),-120vh,0);opacity:.55}}
+@keyframes ciFu{from{opacity:0;transform:rotate(45deg) scale(.4)}}
+@keyframes ciUp{from{opacity:0;transform:translateY(10px)}}
+@keyframes ciOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+html.cn-intro-on,html.cn-intro-on body{overflow:hidden}
+@media (max-width:767px){.cn-intro .ci-hang{width:68px}.cn-intro .ci-hang.l{left:4%}.cn-intro .ci-hang.r{right:4%}}
+@media (prefers-reduced-motion:reduce){.cn-intro *{animation:none!important}.cn-intro{animation:ciOut .5s ease 1.3s forwards}}
