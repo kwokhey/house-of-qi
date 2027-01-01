@@ -40,13 +40,21 @@ export async function setTheme(D, on) {
   if (on) {
     if (saleId) await D.prepare("UPDATE sales SET active = 1, updated_at = ? WHERE id = ?").bind(now, saleId).run();
     else {
+      // the sale was deleted: rebuild it from the copy saved when Christmas was switched off (setting "xmas_sale_backup")
+      let b = null; try { b = JSON.parse((await getSetting(D, "xmas_sale_backup")) || "null"); } catch {}
+      const name = (b && b.name) || XMAS.saleName, pct = (b && b.percent) || XMAS.percent, ids = (b && Array.isArray(b.targets) && b.targets.length) ? b.targets : XMAS.ids;
       const r = await D.prepare("INSERT INTO sales (name, percent, scope, targets, starts_at, ends_at, active, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?)")
-        .bind(XMAS.saleName, XMAS.percent, "items", JSON.stringify(XMAS.ids), 0, 0, 1, now, now).run();
+        .bind(name, pct, "items", JSON.stringify(ids), 0, 0, 1, now, now).run();
       saleId = r.meta.last_row_id;
     }
     await setSetting(D, "theme", JSON.stringify({ name: "christmas", saleId, since: now }));
   } else {
-    if (saleId) await D.prepare("UPDATE sales SET active = 0, updated_at = ? WHERE id = ?").bind(now, saleId).run();
+    if (saleId) {
+      await D.prepare("UPDATE sales SET active = 0, updated_at = ? WHERE id = ?").bind(now, saleId).run();
+      // keep a copy of the sale's pieces and % so next Christmas brings back the same sale
+      const sv = await D.prepare("SELECT name, percent, targets FROM sales WHERE id = ?").bind(saleId).first();
+      if (sv) { let t = []; try { t = JSON.parse(sv.targets || "[]"); } catch {} if (t.length) await setSetting(D, "xmas_sale_backup", JSON.stringify({ name: sv.name, percent: sv.percent, targets: t, saved: new Date(now).toISOString().slice(0, 10) })); }
+    }
     await setSetting(D, "theme", JSON.stringify({ name: "", saleId, endedAt: now }));
   }
   return getTheme(D);
