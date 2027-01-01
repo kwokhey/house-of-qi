@@ -164,11 +164,15 @@
   function crackers(){
     const home=document.getElementById('home');if(!home)return;
     const wide=()=>innerWidth>=1100;
-    const mk=side=>{const N=side==='l'||wide()?16:10;const w=document.createElement('div');w.className='cn-crk '+side;w.setAttribute('aria-hidden','true');
+    // as many crackers as fit from under the top bars to the bottom of the screen
+    const fit=(side)=>{const top=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||60)+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pin'))||0);
+      const sc=innerWidth<768?.78:1;const keep=side==='l'?24:(innerWidth>=1000?118:128); /* the right string stops above the WhatsApp button */
+      return Math.max(8,Math.floor(((innerHeight-top-keep)/sc-34)/15))};
+    const mk=side=>{const N=fit(side);const w=document.createElement('div');w.className='cn-crk '+side;w.setAttribute('aria-hidden','true');
       w.innerHTML='<span class="ck-knot"></span><span class="ck-rope"></span>'+Array.from({length:N},(_,i)=>`<i class="${i%2?'b':'a'}" style="--i:${i}"></i>`).join('')+'<span class="ck-fuse"></span>';
       document.body.appendChild(w);return{w,N,n:N,items:[...w.querySelectorAll('i')]}};
     let S=[];const build=()=>{S.forEach(o=>o.w.remove());S=[mk('r')];if(wide())S.push(mk('l'))};build();
-    let lw=wide();addEventListener('resize',()=>{if(wide()!==lw){lw=wide();build();upd()}});
+    let lw=wide(),lf=fit('r');addEventListener('resize',()=>{if(wide()!==lw||Math.abs(fit('r')-lf)>1){lw=wide();lf=fit('r');build();S.forEach(o=>o.w.style.setProperty('--n',o.N));upd()}});
     const pop=(o,i)=>{const it=o.items[i];if(!it)return;const r=it.getBoundingClientRect();
       for(let k=0;k<9;k++){const b=document.createElement('b');b.className='ck-bit';const a=Math.random()*6.283,d=14+Math.random()*26;
         b.style.left=r.left+r.width/2+'px';b.style.top=r.top+r.height/2+'px';b.style.setProperty('--dx',Math.cos(a)*d+'px');b.style.setProperty('--dy',Math.sin(a)*d+'px');

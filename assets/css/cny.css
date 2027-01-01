@@ -122,7 +122,7 @@
 
 /* ---- lion dance beside the logo ---- */
 .brand::after{content:"";flex:none;align-self:flex-end;width:40px;height:47px;margin-left:-2px;margin-bottom:-4px;pointer-events:none;
-  background:url("/assets/img/lion-dance.webp?v=1") center bottom/contain no-repeat;transform-origin:50% 100%;animation:cnLion 2.4s ease-in-out infinite;filter:drop-shadow(0 2px 3px rgba(122,10,18,.25))}
+  background:url("/assets/img/lion-dance.webp?v=1") center bottom/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(122,10,18,.25))}
 @keyframes cnLion{0%,100%{transform:translateY(0) rotate(0)}15%{transform:translateY(-3px) rotate(-5deg)}30%{transform:translateY(0) rotate(0)}45%{transform:translateY(-2px) rotate(4deg)}60%{transform:translateY(0) rotate(0)}}
 @media (min-width:768px){.brand::after{width:48px;height:56px;margin-left:2px}}
 @media (max-width:380px){.brand::after{width:34px;height:40px}}
